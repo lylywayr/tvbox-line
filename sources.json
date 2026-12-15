@@ -1,0 +1,915 @@
+{
+ "updated": "",
+ "sources": [
+  {
+   "name": "影视仓官方多仓",
+   "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvboxmuti.json",
+   "kind": "multi"
+  },
+  {
+   "name": "影视仓官方多仓(GitHub镜像)",
+   "url": "https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json",
+   "kind": "multi"
+  },
+  {
+   "name": "光影聚合多仓",
+   "url": "https://ztha.top/TVBox/GYCK.json",
+   "kind": "multi"
+  },
+  {
+   "name": "威龙影视多仓",
+   "url": "http://tv.weidonglong.com/ysc5.json",
+   "kind": "multi"
+  },
+  {
+   "name": "云星聚合多仓",
+   "url": "https://fastly.jsdelivr.net/gh/tv189ymail/ku2023@main/A1/ck.json",
+   "kind": "multi"
+  },
+  {
+   "name": "拾光精选多仓",
+   "url": "https://raw.githubusercontent.com/xmbjm/xmbjm.github.io/main/ck.json",
+   "kind": "multi"
+  },
+  {
+   "name": "小微精选多仓",
+   "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/xwck.json",
+   "kind": "multi"
+  },
+  {
+   "name": "小盒子精品多仓",
+   "url": "http://xhztv.top/DC.txt",
+   "kind": "multi"
+  },
+  {
+   "name": "刘备综合多仓",
+   "url": "https://raw.liucn.cc/box/dm.txt",
+   "kind": "multi"
+  },
+  {
+   "name": "Kstore精选多仓",
+   "url": "https://12586.kstore.space/123.json",
+   "kind": "multi"
+  },
+  {
+   "name": "新微精选多仓",
+   "url": "https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
+   "kind": "multi"
+  },
+  {
+   "name": "牛虎自用仓库",
+   "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/tv8.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xianyuyimu多仓",
+   "url": "https://raw.githubusercontent.com/xianyuyimu/TVBOX-/main/TVBox/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "yangxiaoge多仓",
+   "url": "https://raw.githubusercontent.com/yangxiaoge/tvbox_cust/main/tvbox/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "Lightconer多仓订阅",
+   "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/多仓订阅.json",
+   "kind": "multi"
+  },
+  {
+   "name": "lyqnihao自有多仓",
+   "url": "https://raw.githubusercontent.com/lyqnihao/m3u8/main/自有多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "owen10086多仓线路",
+   "url": "https://raw.githubusercontent.com/owen10086/tvbox/main/多仓线路.json",
+   "kind": "multi"
+  },
+  {
+   "name": "lishuncai多仓",
+   "url": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "夏夜多仓",
+   "url": "https://raw.githubusercontent.com/2124662895/yydhj/main/夏夜多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "1280283789多仓",
+   "url": "https://raw.githubusercontent.com/1280283789/TVBOX/main/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "欧歌仓库11号",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/直流电/欧歌仓库11号多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "欧歌仓库8号",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/直流电/欧歌仓库8号多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "欧歌仓库6号",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/直流电/欧歌仓库6号多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "mybox多仓",
+   "url": "https://raw.githubusercontent.com/iuse63/mybox/main/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "666tv多仓",
+   "url": "https://raw.githubusercontent.com/666tv/v3/main/by/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "多仓影视",
+   "url": "https://raw.githubusercontent.com/huangxinyueus/dby/main/DG/多仓影视.json",
+   "kind": "multi"
+  },
+  {
+   "name": "gggdeng多仓",
+   "url": "https://raw.githubusercontent.com/dragon9098/gggdeng/main/多仓/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "wff0325多仓",
+   "url": "https://raw.githubusercontent.com/wff0325/jk/main/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "jyj0912多仓",
+   "url": "https://raw.githubusercontent.com/jyj0912/jyj0912.github.io/main/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "影视仓库",
+   "url": "https://raw.githubusercontent.com/adminouyang/231006/main/tvbox/影视仓库.json",
+   "kind": "multi"
+  },
+  {
+   "name": "guot55仓库",
+   "url": "https://raw.githubusercontent.com/guot55/yg/main/h/黄仓库.json",
+   "kind": "multi"
+  },
+  {
+   "name": "自用仓库(tvboxzy)",
+   "url": "https://raw.githubusercontent.com/zhanghong1983/tvboxzy/main/自用仓库.json",
+   "kind": "multi"
+  },
+  {
+   "name": "游魂主仓库",
+   "url": "https://raw.githubusercontent.com/fishforks/ol/main/游魂主仓库.json",
+   "kind": "multi"
+  },
+  {
+   "name": "hd9211多仓",
+   "url": "https://raw.githubusercontent.com/hd9211/Tvbox1/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "cliya多仓",
+   "url": "https://raw.githubusercontent.com/cliya/TVBox/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "yutian81多仓",
+   "url": "https://raw.githubusercontent.com/yutian81/data-source/main/txbox/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "ku2023多仓",
+   "url": "https://raw.githubusercontent.com/tv189ymail/ku2023/main/A1/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "hebijunge多仓",
+   "url": "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/stores/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tang多仓",
+   "url": "https://raw.githubusercontent.com/a97083435/tang/main/tvbox/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "jiyi039多仓库",
+   "url": "https://raw.githubusercontent.com/jiyi039/jiyi039.github.io/main/duocangku/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "gggdeng多仓2",
+   "url": "https://raw.githubusercontent.com/dragon9098/gggdeng/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "mytv多仓",
+   "url": "https://raw.githubusercontent.com/hyf1966/mytv/main/tvbox/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "q309972108多仓",
+   "url": "https://raw.githubusercontent.com/q309972108/tv/main/tv/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "kongguojun多仓",
+   "url": "https://raw.githubusercontent.com/kongguojun/668/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "dimaston多仓",
+   "url": "https://raw.githubusercontent.com/dimaston/dimaston.github.io/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tvyuan多仓",
+   "url": "https://raw.githubusercontent.com/25175/tvyuan/main/tvbox_multi.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tvbox-master-aggregator",
+   "url": "https://raw.githubusercontent.com/jipinwa/tvbox-master-aggregator/main/tvbox_multi.json",
+   "kind": "multi"
+  },
+  {
+   "name": "TVBOX官仓",
+   "url": "https://raw.githubusercontent.com/dokilwss/tvbox-s/main/TVBOX官仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "YM多仓",
+   "url": "https://raw.githubusercontent.com/M-ichae-l/TV-self/main/source/YM/多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "TVboxOSC self-multi",
+   "url": "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/legacy/self-multi.json",
+   "kind": "multi"
+  },
+  {
+   "name": "ku2023仓库TVBOX",
+   "url": "https://raw.githubusercontent.com/tv189ymail/ku2023/main/B2/仓库TVBOX.json",
+   "kind": "multi"
+  },
+  {
+   "name": "s14685多仓09",
+   "url": "https://raw.githubusercontent.com/s14685/tv/main/dc/dc09.json",
+   "kind": "multi"
+  },
+  {
+   "name": "s14685多仓10",
+   "url": "https://raw.githubusercontent.com/s14685/tv/main/dc/dc10.json",
+   "kind": "multi"
+  },
+  {
+   "name": "吾爱多仓",
+   "url": "https://raw.githubusercontent.com/piperTang/iptv-list/main/vbox配置/吾爱多仓.json",
+   "kind": "multi"
+  },
+  {
+   "name": "noimank多仓合集",
+   "url": "https://raw.githubusercontent.com/noimank/tvbox/master/tvbox1.json",
+   "kind": "multi"
+  },
+  {
+   "name": "18多仓",
+   "url": "https://raw.githubusercontent.com/zhbjzhql1/TVBox/main/18/18duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "liu673cn/dd.json",
+   "url": "https://raw.githubusercontent.com/liu673cn/bug/main/vod/dd.json",
+   "kind": "multi"
+  },
+  {
+   "name": "ju0632/StoreHouse.json",
+   "url": "https://raw.githubusercontent.com/ju0632/box/main/TvBox/StoreHouse/StoreHouse.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xiaoran67/storeHouse.json",
+   "url": "https://raw.githubusercontent.com/xiaoran67/update/main/assets/subscribe/tvbox/json/duo/storeHouse.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xiongjian83/DC.json",
+   "url": "https://raw.githubusercontent.com/xiongjian83/TvBox/main/DC.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xiongjian83/DC.json",
+   "url": "https://raw.githubusercontent.com/xiongjian83/TvBox/main/js/DC.json",
+   "kind": "multi"
+  },
+  {
+   "name": "hd9211/wuheng18_ysc.json",
+   "url": "https://raw.githubusercontent.com/hd9211/Tvbox1/main/wuheng18_ysc.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xiaoran67/storeHouse.json",
+   "url": "https://raw.githubusercontent.com/xiaoran67/1314/main/assets/subscribe/tvbox/json/duo/storeHouse.json",
+   "kind": "multi"
+  },
+  {
+   "name": "cliya/18duocang.json",
+   "url": "https://raw.githubusercontent.com/cliya/TVBox/main/18duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "hd9211/ouge.json",
+   "url": "https://raw.githubusercontent.com/hd9211/maotv/main/ouge.json",
+   "kind": "multi"
+  },
+  {
+   "name": "ju0632/S2.json",
+   "url": "https://raw.githubusercontent.com/ju0632/box/main/TvBox/StoreHouse/%E5%BD%92%E6%A1%A3/S2.json",
+   "kind": "multi"
+  },
+  {
+   "name": "ju0632/S1.json",
+   "url": "https://raw.githubusercontent.com/ju0632/box/main/TvBox/StoreHouse/%E5%BD%92%E6%A1%A3/S1.json",
+   "kind": "multi"
+  },
+  {
+   "name": "guot55/ygbh.json",
+   "url": "https://raw.githubusercontent.com/guot55/yg/main/ygbh.json",
+   "kind": "multi"
+  },
+  {
+   "name": "kukuqi666/18duocang.json",
+   "url": "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/18/18duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "yw88075/ywdc.json",
+   "url": "https://raw.githubusercontent.com/yw88075/tvbox/main/ywdc.json",
+   "kind": "multi"
+  },
+  {
+   "name": "shichuanenhui/api.json",
+   "url": "https://raw.githubusercontent.com/shichuanenhui/TvBox/main/api.json",
+   "kind": "multi"
+  },
+  {
+   "name": "hd9211/duocang1.json",
+   "url": "https://raw.githubusercontent.com/hd9211/Tvbox1/main/duocang1.json",
+   "kind": "multi"
+  },
+  {
+   "name": "kukuqi666/DC.json",
+   "url": "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/sources/xiongjian83/DC.json",
+   "kind": "multi"
+  },
+  {
+   "name": "kukuqi666/duocang.json",
+   "url": "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/sources/cliya/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "mcp2016/house.json",
+   "url": "https://raw.githubusercontent.com/mcp2016/TVBox/main/house.json",
+   "kind": "multi"
+  },
+  {
+   "name": "guxiangbin/tvbox.json",
+   "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/tvbox.json",
+   "kind": "multi"
+  },
+  {
+   "name": "kukuqi666/DC.json",
+   "url": "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/sources/xiongjian83/js/DC.json",
+   "kind": "multi"
+  },
+  {
+   "name": "kukuqi666/18duocang.json",
+   "url": "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/sources/cliya/18duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "lyqnihao/欧歌多仓.json",
+   "url": "https://raw.githubusercontent.com/lyqnihao/m3u8/main/collect/%E6%AC%A7%E6%AD%8C%E5%A4%9A%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "yan55/tvbox_02.json",
+   "url": "https://raw.githubusercontent.com/yan55/tvbox_01/main/tvbox_02.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/小蜜蜂多仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/BDB/DY1/%E5%B0%8F%E8%9C%9C%E8%9C%82%E5%A4%9A%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "1280283789/多仓lc.json",
+   "url": "https://raw.githubusercontent.com/1280283789/TVBOX/main/LC18/%E5%A4%9A%E4%BB%93lc.json",
+   "kind": "multi"
+  },
+  {
+   "name": "huangxinyueus/小C多仓影视.json",
+   "url": "https://raw.githubusercontent.com/huangxinyueus/dby/main/DG/%E5%B0%8FC%E5%A4%9A%E4%BB%93%E5%BD%B1%E8%A7%86.json",
+   "kind": "multi"
+  },
+  {
+   "name": "clover168/多多多仓.json",
+   "url": "https://raw.githubusercontent.com/clover168/ysjk/main/%E5%A4%9A%E5%A4%9A%E5%A4%9A%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库5号多多多仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/%E7%9B%B4%E6%B5%81%E7%94%B5/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%935%E5%8F%B7%E5%A4%9A%E5%A4%9A%E5%A4%9A%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "caonimagfw/duocang.json",
+   "url": "https://raw.githubusercontent.com/caonimagfw/tv-box/main/18/hd9211_tvbox1/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "dream432523523/duocang.json",
+   "url": "https://raw.githubusercontent.com/dream432523523/dream9/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xtv1/duocang.json",
+   "url": "https://raw.githubusercontent.com/xtv1/xtv/main/hd9211/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "xtv1/duocang1.json",
+   "url": "https://raw.githubusercontent.com/xtv1/xtv/main/hd9211/duocang1.json",
+   "kind": "multi"
+  },
+  {
+   "name": "q309972108/duocang1.json",
+   "url": "https://raw.githubusercontent.com/q309972108/tv/main/tv/duocang1.json",
+   "kind": "multi"
+  },
+  {
+   "name": "oliverzp/duocang.json",
+   "url": "https://raw.githubusercontent.com/oliverzp/File/main/tv/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "twnf/duocang.json",
+   "url": "https://raw.githubusercontent.com/twnf/999/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "XFYJR/duocang.json",
+   "url": "https://raw.githubusercontent.com/XFYJR/zxmyt2/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tvbw/duocang.json",
+   "url": "https://raw.githubusercontent.com/tvbw/js/main/duocang.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/仓库TVBOX (1).json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/ku2023/main/B2/%E4%BB%93%E5%BA%93TVBOX%20%281%29.json",
+   "kind": "multi"
+  },
+  {
+   "name": "libinghui123/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/libinghui123/tvbox/main/tvbox/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "libinghui123/自定义本地仓库.json",
+   "url": "https://raw.githubusercontent.com/libinghui123/tvbox/main/tvbox/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "ZHOUYU86/影视仓库.json",
+   "url": "https://raw.githubusercontent.com/ZHOUYU86/tvbox-sources/main/ouyang/tvbox/%E5%BD%B1%E8%A7%86%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "Nekopazo/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/Nekopazo/tvbox/main/TVBox/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "libinghui123/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/libinghui123/tvbox/main/tvbox/lib/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "libinghui123/本地仓库1.json",
+   "url": "https://raw.githubusercontent.com/libinghui123/tvbox/main/tvbox/lib/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%931.json",
+   "kind": "multi"
+  },
+  {
+   "name": "qlmgg/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/qlmgg/MyTVBox/main/TVBox/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "Nekopazo/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/Nekopazo/tvbox/main/TVBox/lib/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "skzcd/仓库.json",
+   "url": "https://raw.githubusercontent.com/skzcd/output/main/tvbox/%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "qcfree/自用仓库.json",
+   "url": "https://raw.githubusercontent.com/qcfree/tvboxzy/main/%E8%87%AA%E7%94%A8%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "yohaa0/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/yohaa0/yscang/main/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "yuanwangokk/1号仓库.json",
+   "url": "https://raw.githubusercontent.com/yuanwangokk/subscription/main/hiker-main/1%E5%8F%B7%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "woshishiq1/本地仓库.json",
+   "url": "https://raw.githubusercontent.com/woshishiq1/hipy-drpy2/main/aa999ok/CK/%E6%97%A0%E5%BF%A7/lib/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "woshishiq1/本地仓库1.json",
+   "url": "https://raw.githubusercontent.com/woshishiq1/hipy-drpy2/main/aa999ok/CK/%E6%97%A0%E5%BF%A7/lib/%E6%9C%AC%E5%9C%B0%E4%BB%93%E5%BA%931.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库1单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%931%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库8单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%938%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库9单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%939%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库4单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%934%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库3单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%933%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库2单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%932%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库6单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%936%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库20单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%9320%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "tv189ymail/欧歌仓库26单仓.json",
+   "url": "https://raw.githubusercontent.com/tv189ymail/2023/main/CK/dd/%E6%AC%A7%E6%AD%8C%E4%BB%93%E5%BA%9326%E5%8D%95%E4%BB%93.json",
+   "kind": "multi"
+  },
+  {
+   "name": "高天流云 js",
+   "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+   "kind": "single"
+  },
+  {
+   "name": "高天流云 XYQ",
+   "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/XYQ.json",
+   "kind": "single"
+  },
+  {
+   "name": "高天流云 0827",
+   "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0827.json",
+   "kind": "single"
+  },
+  {
+   "name": "心魔在线",
+   "url": "https://raw.githubusercontent.com/yw88075/tvbox/main/yw.json",
+   "kind": "single"
+  },
+  {
+   "name": "香雅情",
+   "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+   "kind": "single"
+  },
+  {
+   "name": "牛虎旗舰",
+   "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json",
+   "kind": "single"
+  },
+  {
+   "name": "猫友 meow",
+   "url": "https://raw.githubusercontent.com/YuanHsing/freed/master/TVBox/meow.json",
+   "kind": "single"
+  },
+  {
+   "name": "Clun box",
+   "url": "https://clun.top/box.json",
+   "kind": "single"
+  },
+  {
+   "name": "qist 0707",
+   "url": "https://raw.githubusercontent.com/qist/tvbox/master/0707.json",
+   "kind": "single"
+  },
+  {
+   "name": "fswws 聚合",
+   "url": "https://raw.githubusercontent.com/fswws/tvbox-source/main/tvbox.json",
+   "kind": "single"
+  },
+  {
+   "name": "anbola 多仓",
+   "url": "https://raw.githubusercontent.com/anbola/tvbox/main/tvbox_multisource.json",
+   "kind": "single"
+  },
+  {
+   "name": "Nekopazo tvbox",
+   "url": "https://raw.githubusercontent.com/Nekopazo/tvbox/main/tvbox.json",
+   "kind": "single"
+  },
+  {
+   "name": "lhw828 tvbox",
+   "url": "https://raw.githubusercontent.com/lhw828/tvbox-sources/main/subscriptions/tvbox.json",
+   "kind": "single"
+  },
+  {
+   "name": "king4107 白菜",
+   "url": "https://raw.githubusercontent.com/king4107/suju/main/baicai/tvbox_config.json",
+   "kind": "single"
+  },
+  {
+   "name": "Alan IPTV",
+   "url": "https://raw.githubusercontent.com/Alan-Alana/IPTV/main/TVBOX.json",
+   "kind": "single"
+  },
+  {
+   "name": "woniuxs",
+   "url": "https://raw.githubusercontent.com/woniuxs/TVBOX/main/TV/tvbox.json",
+   "kind": "single"
+  },
+  {
+   "name": "老刘线路",
+   "url": "https://raw.githubusercontent.com/liu673cn/box/main/m.json",
+   "kind": "single"
+  },
+  {
+   "name": "dongliTV",
+   "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
+   "kind": "single"
+  },
+  {
+   "name": "饭太硬备用",
+   "url": "http://www.饭太硬.net/tv",
+   "kind": "auto"
+  },
+  {
+   "name": "摸鱼儿",
+   "url": "http://www.y456y.com",
+   "kind": "auto"
+  },
+  {
+   "name": "饭太硬",
+   "url": "http://www.饭太硬.cc/tv",
+   "kind": "auto"
+  },
+  {
+   "name": "王二小",
+   "url": "http://new.王二小放牛娃.top",
+   "kind": "auto"
+  },
+  {
+   "name": "肥猫",
+   "url": "http://肥猫.net/",
+   "kind": "auto"
+  },
+  {
+   "name": "小盒子4K",
+   "url": "http://xhztv.top/4k.json",
+   "kind": "auto"
+  },
+  {
+   "name": "创享影视",
+   "url": "https://ys.cxkjg.cn/api/provide/tvbox",
+   "kind": "auto"
+  },
+  {
+   "name": "影仓",
+   "url": "http://124.71.19.220/c/1",
+   "kind": "auto"
+  },
+  {
+   "name": "老刘备",
+   "url": "https://raw.liucn.cc/box/m.json",
+   "kind": "auto"
+  },
+  {
+   "name": "小马",
+   "url": "https://szyyds.cn/tv/x.json",
+   "kind": "auto"
+  },
+  {
+   "name": "小盒子单仓",
+   "url": "http://xhztv.top/xhz",
+   "kind": "auto"
+  },
+  {
+   "name": "小盒子多仓",
+   "url": "http://xhztv.top/dc",
+   "kind": "auto"
+  },
+  {
+   "name": "拾光多仓",
+   "url": "http://xmbjm.fh4u.org/dc.txt",
+   "kind": "auto"
+  },
+  {
+   "name": "挺好分享多仓",
+   "url": "http://ztha.top/TVBox/GYCK.json",
+   "kind": "auto"
+  },
+  {
+   "name": "心魔在线",
+   "url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json",
+   "kind": "auto"
+  },
+  {
+   "name": "FongMI线路",
+   "url": "https://gh-proxy.com/raw.githubusercontent.com//gaotianliuyun/gao/master/0827.json",
+   "kind": "auto"
+  },
+  {
+   "name": "高天流云js",
+   "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+   "kind": "auto"
+  },
+  {
+   "name": "高天流云XYQ",
+   "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/XYQ.json",
+   "kind": "auto"
+  },
+  {
+   "name": "健康家用",
+   "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json",
+   "kind": "auto"
+  },
+  {
+   "name": "南风",
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀7-香雅情",
+   "url": "https://gh-proxy.org/https:/raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀8-巧计线路",
+   "url": "http://pandown.pro/tvbox/tvbox.json",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀9-欧歌4K",
+   "url": "http://tv.nxog.top/m/",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀12-影探线路",
+   "url": "http://www.lyyytv.cn/yt/yt.json",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀14-无意线路",
+   "url": "https://www.wya6.cn/tv/yc.json",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀4-星光影库",
+   "url": "https://xkykmovie.com/api/maccms",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-幸福年年",
+   "url": "http://47.96.82.41:5188/svip/svip.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-软件小哥",
+   "url": "https://www.cttv.vip/ys/json/ctys.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-刺桐娱乐",
+   "url": "https://www.yingm.cc/dm/dm.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-动漫专属",
+   "url": "http://home.jundie.top:81/top98.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-短剧频道",
+   "url": "https://9763.kstore.vip/aowu.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-宝盒线路2026",
+   "url": "https://11405.kstore.space/xiaye/qk4k.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-夏夏影视",
+   "url": "https://9280.kstore.vip/aiwex.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-王二小备用",
+   "url": "https://jihulab.com/jyqhkd/kd/-/raw/main/kai.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-机缘巧盒凯弟1",
+   "url": "https://9280.kstore.space/wex.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-嗷呜2线",
+   "url": "https://ztha.top/TVBox/thdjk.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-挺好分享",
+   "url": "https://9280.kstore.vip/newwex.json",
+   "kind": "auto"
+  },
+  {
+   "name": "橘丸-bbm.json",
+   "url": "http://150.158.52.248/tgyg/bbm.json",
+   "kind": "auto"
+  },
+  {
+   "name": "挺好分享",
+   "url": "https://jiekou.netlify.app/svip.json",
+   "kind": "auto"
+  },
+  {
+   "name": "金鱼box接口",
+   "url": "http://zhangqun1818.serv00.net/zq/api.json",
+   "kind": "auto"
+  },
+  {
+   "name": "🚀 TVBox-Hub 纯净电视精选主仓 (本地镜像维护)",
+   "url": "https://raw.githubusercontent.com/sylvan97/tvbox-hub/main/dist/index.json",
+   "kind": "multi"
+  },
+  {
+   "name": "🍚 饭太硬 官方主力线",
+   "url": "http://饭太硬.top/tv",
+   "kind": "multi"
+  },
+  {
+   "name": "🐱 肥猫 官方主力线",
+   "url": "http://肥猫.live",
+   "kind": "multi"
+  },
+  {
+   "name": "📦 Qist 开源维护整合仓",
+   "url": "https://raw.githubusercontent.com/qist/tvbox/master/0821.json",
+   "kind": "multi"
+  },
+  {
+   "name": "☁️ 高天流云 精选配置仓",
+   "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0821.json",
+   "kind": "multi"
+  },
+  {
+   "name": "🚗 运输车 聚合专线",
+   "url": "https://weixine.net/ysc.json",
+   "kind": "multi"
+  }
+ ]
+}
