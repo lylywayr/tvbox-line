@@ -619,13 +619,15 @@ def main():
         sites.sort(key=rank)
         rname = (lv[0][0] if len(lv) == 1 else c['name']) or c['name'] or lv[0][0]
         rname = re.sub(r'[^\w\u4e00-\u9fff·\-— ：:()+&.]+', '', rname).strip()[:30] or f'仓库{i}'
-        repos.append({'idx': i, 'name': rname, 'sites': sites[:400], 'stat': stat, 'leafs': lv, 'total': len(sites)})
+        pub = sites[:400]
+        alive_pub = sum(1 for s in pub if DECISION.get(fp_site(s), ('builtin', ''))[0] == 'alive')
+        repos.append({'idx': i, 'name': rname, 'sites': pub, 'stat': stat, 'leafs': lv, 'total': len(sites), 'alive_pub': alive_pub})
         for s in sites:
             fp = fp_site(s)
             if fp not in consumed:
                 consumed.add(fp); merged_pool.append(s)
 
-    repos.sort(key=lambda r: (r['stat']['alive'] + r['stat']['builtin'], len(r['sites'])), reverse=True)
+    repos.sort(key=lambda r: (r['alive_pub'], len(r['sites'])), reverse=True)
 
     # 合并单仓：alive 优先
     merged_pool.sort(key=lambda s: 0 if DECISION.get(fp_site(s), ('builtin', ''))[0] == 'alive' else 1)
@@ -662,8 +664,7 @@ def main():
         rurl = f'{PUBLIC}/{key}'
         label = r['name'][:24]
         urls.append({'name': f"{i+1}. {label} · {len(r['sites'])}站", 'url': rurl})
-        repo_stats.append({'name': label, 'url': rurl, 'sites': len(r['sites']),
-                           'alive': r['stat']['alive'] + r['stat']['builtin']})
+        repo_stats.append({'name': label, 'url': rurl, 'sites': len(r['sites']), 'alive': r['alive_pub']})
         kept += 1
     files['multi.json'] = json.dumps({'urls': urls}, ensure_ascii=False, separators=(',', ':'))
 

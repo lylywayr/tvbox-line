@@ -15,7 +15,7 @@
 
 - jsDelivr：`https://cdn.jsdelivr.net/gh/lylywayr/tvbox-auto@main/docs/multi.json`
 - raw：`https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/multi.json`
-- ghfast：`https://ghfast.top/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/multi.json`
+- gh-proxy：`https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/multi.json`
 
 > 多仓索引里的每条分仓配置都指向本仓库 `docs/repo/*.json`，所以只要这一个订阅地址即可。
 
