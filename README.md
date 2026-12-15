@@ -10,7 +10,8 @@
 | 合并且探活的**单仓**配置 | `https://lylywayr.github.io/tvbox-auto/config.json` |
 | 家庭宽带实测优选（本地探活排序） | `https://lylywayr.github.io/tvbox-auto/local.json` |
 | 极速榜（家庭宽带实测下载速度排序） | `https://lylywayr.github.io/tvbox-auto/fast.json` |
-| 测速明细 | `https://lylywayr.github.io/tvbox-auto/speed.json` |
+| 测速明细（API + 爬虫源） | `https://lylywayr.github.io/tvbox-auto/speed.json` |
+| 爬虫源测速明细（drpy/py） | `https://lylywayr.github.io/tvbox-auto/speed_drpy.json` |
 | 体检面板 | `https://lylywayr.github.io/tvbox-auto/` |
 | 统计 JSON | `https://lylywayr.github.io/tvbox-auto/stats.json` |
 
@@ -57,7 +58,18 @@ python3 pipeline.py --out-dir docs            # 完整一轮
 python3 pipeline.py --limit-sources 5 --no-discovery --out-dir /tmp/t  # 调试
 ```
 
-家庭网络二次探活与测速：`python3 probe_local.py`、`python3 speed_test.py`（均在 Ubuntu 家用宽带上跑，产出 local.json / fast.json / speed.json 并推回仓库）。
+家庭网络二次探活与测速：`python3 probe_local.py`、`python3 speed_test.py`（家用宽带直测 maccms 接口源，288 源）、`python3 spider_speed.py`（模拟影视仓环境跑爬虫源）。
+
+### 影视仓环境模拟（爬虫源测速）
+
+- 运行时：[drpy-node](https://github.com/Hululu007/drpy-node)（`/root/drpy-node`，端口 5757；`./sim_env.sh` 启动）
+  - drpyS 引擎：`spider/js/*.js`（drpy2/drpy3 规则），接口 `/api/<module>`
+  - hipy 引擎 + T4 python 守护：`spider/py/*.py`（`.py` 蜘蛛），接口 `/api/<module>?do=py`
+  - 安装：`apk add nodejs npm py3-requests py3-lxml py3-beautifulsoup4 py3-cryptography py3-pycryptodome`；`npm install --ignore-scripts`
+  - 两处兼容补丁：`spider/py/base/spider.py` 的 `localProxy/isVideoFormat/manualVideoCheck` 改为默认实现；`spider/py/core/t4_daemon.py` 的 `Spider(t4_api=...)` 加无参构造 fallback
+- 测速脚本 `spider_speed.py`：type3 中 `.py` / `drpy JS` 源 → 写规则/蜘蛛 → 首页→分类→详情→播放地址→拉流测速，断点续跑 `state/spider_speed_state.json`
+- 覆盖：`.py` 350 源测出 59 个可播，drpy JS 322 源测出 7 个（drpy2 旧语法在 drpy3 引擎上兼容有限），`csp_*`（Android dex，568 个）需真机 ART 才能跑，未模拟
+- 合并后总榜：989 源试速、176 源测出速度，中位 9.5 Mbps
 
 可选参数：`--deadline 1500`、`--max-merged 1500`、`--max-probe 12000`、`--publish-kv`（额外推送 Cloudflare KV 镜像）。
 
