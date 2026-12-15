@@ -3,3 +3,10 @@ logs/
 dist/
 *.pyc
 .venv/
+
+# local-only helpers
+worker.js
+deploy.py
+progress_poller.py
+run.sh
+state/cf.json
