@@ -163,9 +163,31 @@ def norm_site(s):
     out['key'] = str(s.get('key') or '').strip()
     return out
 
+def canon_url(u):
+    """URL 规范化：scheme 统一、host 小写去 www.、去尾斜杠、丢弃分页/格式参数（保留 url/key 等业务参数）"""
+    try:
+        p = urllib.parse.urlsplit((u or '').strip())
+        host = (p.netloc or '').lower()
+        if host.startswith('www.'): host = host[4:]
+        if host.endswith(':80') or host.endswith(':443'): host = host.rsplit(':', 1)[0]
+        path = re.sub(r'/+', '/', p.path or '/').rstrip('/')
+        drop = {'ac', 'pg', 'wd', 'ids', 't', 'h', 'from', 'at'}
+        q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if k.lower() not in drop]
+        qs = urllib.parse.urlencode(sorted(q))
+        return f'{host}{path}' + (('?' + qs) if qs else '')
+    except Exception:
+        return (u or '').strip().lower()
+
+def name_key(name):
+    """品牌名规范化：去 emoji/符号/空格，小写"""
+    return re.sub(r'[^\w\u4e00-\u9fff]+', '', name or '').lower()
+
 def fp_site(s):
-    """探活/去重指纹（相同 api+ext 本轮只探一次）"""
-    return (s['type'], s['api'].strip(), norm_ext(s.get('ext')))
+    """探活/去重指纹：type0/1/2/4 按规范化 API，type3 按 api+ext"""
+    t = s['type']; api = s['api'].strip(); ext = norm_ext(s.get('ext'))
+    if t in (0, 1, 2, 4) and api.startswith('http'):
+        return (t, 'u:' + canon_url(api), '')
+    return (t, api, ext)
 
 def ext_url(ext):
     if isinstance(ext, str):
@@ -257,7 +279,8 @@ def collect(candidates):
 # ---------------------------------------------------------------- 探活
 
 PROBE = {}
-def probe(site):
+PROBE_MS = {}
+def _probe_site(site):
     """返回 (state, info): alive=可验证存活 / builtin=内嵌爬虫无需验证 / dead=确认失效"""
     k = fp_site(site)
     if k in PROBE: return PROBE[k]
@@ -317,6 +340,14 @@ def probe(site):
     PROBE[k] = res
     return res
 
+def probe(site):
+    k = fp_site(site)
+    if k in PROBE: return PROBE[k]
+    t0 = time.time()
+    res = _probe_site(site)
+    PROBE_MS[k] = int((time.time() - t0) * 1000)
+    return res
+
 def probe_many(sites, workers=64):
     todo = []; seen = set()
     for s in sites:
@@ -370,7 +401,7 @@ def uniq_key(site, used):
     return k
 
 def clean_sites(raw_sites, health):
-    stat = {'raw': 0, 'dup': 0, 'dead': 0, 'alive': 0, 'builtin': 0, 'grace': 0}
+    stat = {'raw': 0, 'dup': 0, 'dup_name': 0, 'dead': 0, 'alive': 0, 'builtin': 0, 'grace': 0}
     seen = set(); picked = []
     for rs in raw_sites:
         s = norm_site(rs)
@@ -383,10 +414,23 @@ def clean_sites(raw_sites, health):
         if status == 'dead':
             stat['dead'] += 1; continue
         stat[status] = stat.get(status, 0) + 1
-        picked.append(s)
+        ms = PROBE_MS.get(fp, 99999) if status != 'builtin' else 99999
+        picked.append((s, status, ms))
+    # 品牌名去重 + 选优（alive 优先 → 延迟低 → 名字短）
+    def q(x):
+        s, st, ms = x
+        return (0 if st == 'alive' else (1 if st == 'builtin' else 2), ms, len(s['name']))
+    picked.sort(key=q)
+    kept = []; seen_nm = set()
+    for s, st, ms in picked:
+        nk = name_key(s['name'])
+        if nk and nk in seen_nm:
+            stat['dup_name'] += 1; continue
+        if nk: seen_nm.add(nk)
+        kept.append(s)
     # 名称/Key 唯一化
     used_names = set(); used_keys = set(); out = []
-    for s in picked:
+    for s in kept:
         nm = s['name']
         if nm in used_names:
             i = 2
@@ -404,7 +448,7 @@ def merge_parses(leafs, cap=80):
             if not isinstance(p, dict): continue
             u = str(p.get('url') or '').strip(); nm = str(p.get('name') or '').strip()
             if not u or not nm: continue
-            k = (u, p.get('type'))
+            k = (canon_url(u), p.get('type'))
             if k in seen: continue
             seen.add(k)
             q = {x: p[x] for x in ('name', 'type', 'url', 'ext', 'header', 'flag') if x in p and p[x] not in (None, '')}
@@ -421,7 +465,7 @@ def merge_lives(leafs, cap=500):
             if not isinstance(lv, dict): continue
             u = str(lv.get('url') or '').strip(); nm = str(lv.get('name') or '').strip()
             if not u: continue
-            k = (nm, u)
+            k = (nm, canon_url(u))
             if k in seen: continue
             seen.add(k)
             out.append({x: lv[x] for x in ('group', 'name', 'url', 'ua', 'epg', 'logo', 'playerType', 'tv', 'headers') if x in lv and lv[x] not in (None, '')})
@@ -479,6 +523,10 @@ input.search{width:100%;background:#0d1117;color:var(--tx);border:1px solid var(
 <div class="box"><h2>③ 家庭宽带实测优选（本地二次探活）</h2>
 <div class="urow"><div class="url" id="u-local"></div><button onclick="cp('u-local')">复制</button></div>
 <div class="hint">从家里 Ubuntu 实测延迟排序，剔除本机不可达的站点。</div></div>
+<div class="box"><h2>④ 极速榜（家庭宽带实测播放速度）</h2>
+<div class="urow"><div class="url" id="u-fast"></div><button onclick="cp('u-fast')">复制</button></div>
+<div class="hint">对每个源实测「取片单 → 解析播放地址 → 拉首片」的下载速度，快的排前面。</div>
+<div id="speedbox" class="hint">加载测速数据…</div></div>
 <div class="box"><h2>③ 分仓配置列表</h2><input class="search" id="q" placeholder="搜索仓名…" oninput="flt()">
 <div class="sbox"><table><thead><tr><th>#</th><th>仓库</th><th>站点</th><th>探活通过</th><th>订阅地址</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </div>
@@ -490,11 +538,13 @@ document.getElementById('ts').textContent = D.generated_at || '-';
 document.getElementById('u-multi').textContent = D.multi_url;
 document.getElementById('u-single').textContent = D.single_url;
 document.getElementById('u-local').textContent = D.single_url.replace(/config\.json$/,'local.json');
+document.getElementById('u-fast').textContent = D.single_url.replace(/config\.json$/,'fast.json');
 const cards=[['有效站点',D.sites_alive+D.sites_builtin],['多仓数量',D.repos.length],['可用来源',D.sources_ok+' / '+D.sources_total],['剔除失效',D.sites_dead],['抓取站点',D.sites_raw]];
 document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card"><div class="v">${c[1]}</div><div class="l">${c[0]}</div></div>`).join('');
 function flt(){const q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(tr=>{tr.style.display=(!q||tr.innerText.toLowerCase().includes(q))?'':'none'})}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 document.getElementById('rows').innerHTML = D.repos.map((r,i)=>`<tr><td class="num mut">${i+1}</td><td>${esc(r.name)}</td><td class="num">${r.sites}</td><td><span class="b">${r.alive}</span></td><td><a href="${r.url}" style="color:var(--acc)">${esc(r.url)}</a></td></tr>`).join('');
+fetch('speed.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(s=>{if(!s)return;const box=document.getElementById('speedbox');const ok=(s.results||[]).filter(x=>x.ok).slice(0,12);if(!ok.length){box.textContent='暂无测速数据';return}const rows=ok.map((x,i)=>`${i+1}. ${esc(x.name)} · <b>${x.kbps} kbps</b> · TTFB ${x.ttfb_ms}ms`).join('<br>');box.innerHTML=`<div style="margin-top:8px">测速 ${esc(s.generated_at)} · 达标 ${s.ok}/${s.tested} · 中位 ${s.median_kbps||'-'} kbps</div><div style="margin-top:6px;font-size:13px;line-height:1.9">${rows}</div>`}).catch(()=>{});
 </script></body></html>'''
 
 # ---------------------------------------------------------------- 发布
@@ -608,7 +658,12 @@ def main():
         try: health = json.loads(hf.read_text())
         except Exception: health = {}
 
-    repos = []; merged_pool = []; consumed = set()
+    def srank(s):
+        st = DECISION.get(fp_site(s), ('builtin', ''))[0]
+        ms = PROBE_MS.get(fp_site(s), 99999) if st != 'builtin' else 99999
+        return (0 if st == 'alive' else (1 if st == 'builtin' else 2), ms, len(s['name']))
+
+    repos = []
     for i in sorted(leaves.keys()):
         lv = leaves[i]; c = cands[i]
         rs = []
@@ -616,25 +671,27 @@ def main():
         if not rs: continue
         sites, stat = clean_sites(rs, health)
         if not sites: continue
-        # 排序：探活通过(alive)优先，其次 builtin
-        def rank(s):
-            d = DECISION.get(fp_site(s), ('builtin', ''))[0]
-            return 0 if d == 'alive' else 1
-        sites.sort(key=rank)
+        sites.sort(key=srank)
         rname = (lv[0][0] if len(lv) == 1 else c['name']) or c['name'] or lv[0][0]
         rname = re.sub(r'[^\w\u4e00-\u9fff·\-— ：:()+&.]+', '', rname).strip()[:30] or f'仓库{i}'
         pub = sites[:400]
         alive_pub = sum(1 for s in pub if DECISION.get(fp_site(s), ('builtin', ''))[0] == 'alive')
         repos.append({'idx': i, 'name': rname, 'sites': pub, 'stat': stat, 'leafs': lv, 'total': len(sites), 'alive_pub': alive_pub})
-        for s in sites:
-            fp = fp_site(s)
-            if fp not in consumed:
-                consumed.add(fp); merged_pool.append(s)
 
     repos.sort(key=lambda r: (r['alive_pub'], len(r['sites'])), reverse=True)
 
-    # 合并单仓：alive 优先
-    merged_pool.sort(key=lambda s: 0 if DECISION.get(fp_site(s), ('builtin', ''))[0] == 'alive' else 1)
+    # 合并单仓：全局按 API 指纹 + 品牌名去重，alive → 延迟 → 名称长度 排序
+    allc = []
+    for r in repos:
+        for s in r['sites']:
+            allc.append(s)
+    allc.sort(key=srank)
+    merged_pool = []; seen_fp = set(); seen_nm = set(); gdup_api = 0; gdup_nm = 0
+    for s in allc:
+        fp = fp_site(s); nk = name_key(s['name'])
+        if fp in seen_fp: gdup_api += 1; continue
+        if nk and nk in seen_nm: gdup_nm += 1; continue
+        seen_fp.add(fp); seen_nm.add(nk); merged_pool.append(s)
     merged_pool = merged_pool[:args.max_merged]
     merged_sites = []; used_names = set(); used_keys = set()
     for s in merged_pool:
@@ -683,6 +740,8 @@ def main():
         'sites_alive': sum(1 for s in merged_sites if DECISION.get(fp_site(s), ('builtin', ''))[0] == 'alive'),
         'sites_builtin': sum(1 for s in merged_sites if DECISION.get(fp_site(s), ('builtin', ''))[0] != 'alive'),
         'sites_dead': stat['dead'], 'sites_grace': stat['grace'],
+        'dup_api': sum(r['stat'].get('dup', 0) for r in repos) + gdup_api,
+        'dup_name': sum(r['stat'].get('dup_name', 0) for r in repos) + gdup_nm,
         'merged_sites': len(merged_sites), 'repos_total': len(repos), 'repos_published': kept,
         'repos': repo_stats, 'multi_url': f'{PUBLIC}/multi.json', 'single_url': f'{PUBLIC}/config.json',
     }

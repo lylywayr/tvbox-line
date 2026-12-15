@@ -9,6 +9,8 @@
 | 🎯 影视仓 / TVBox **多仓**（推荐） | `https://lylywayr.github.io/tvbox-auto/multi.json` |
 | 合并且探活的**单仓**配置 | `https://lylywayr.github.io/tvbox-auto/config.json` |
 | 家庭宽带实测优选（本地探活排序） | `https://lylywayr.github.io/tvbox-auto/local.json` |
+| 极速榜（家庭宽带实测下载速度排序） | `https://lylywayr.github.io/tvbox-auto/fast.json` |
+| 测速明细 | `https://lylywayr.github.io/tvbox-auto/speed.json` |
 | 体检面板 | `https://lylywayr.github.io/tvbox-auto/` |
 | 统计 JSON | `https://lylywayr.github.io/tvbox-auto/stats.json` |
 
@@ -45,7 +47,7 @@ docs/index.html          体检面板
    - `type 4`（远程 jar）：Range 取前 4 字节校验 ZIP 头。
    - `type 3`（csp 爬虫）：`ext`/`api` 若是 URL 则探测可达性；内嵌爬虫标记为「内嵌」，不误杀。
    - 连续 2 轮失败才剔除（`state/health.json`），单轮波动保留。
-4. **合并**：按 `(type, api, ext)` 指纹去重、站点名/Key 冲突自动加后缀、合并 parses / lives / flags、保留各分仓 `spider`。
+4. **合并**：两级去重 —— API 指纹（type 0/1/2/4 按规范化 API：scheme/host/www/尾斜杠统一、丢弃 ac/pg/wd 等分页参数，保留 url 类业务参数；type 3 按 `api+ext`）+ 品牌名（去 emoji/符号/空格/大小写，同品牌只留探活最好、延迟最低的一条）；parses/lives 按规范化 URL 去重；合并 flags、保留各分仓 `spider`。
 5. **发布**：写入 `docs/`，Actions 自动 commit，GitHub Pages 直接托底；整轮有 25 分钟时间预算，超时自动降级收尾。
 
 ## 本地运行
@@ -54,6 +56,8 @@ docs/index.html          体检面板
 python3 pipeline.py --out-dir docs            # 完整一轮
 python3 pipeline.py --limit-sources 5 --no-discovery --out-dir /tmp/t  # 调试
 ```
+
+家庭网络二次探活与测速：`python3 probe_local.py`、`python3 speed_test.py`（均在 Ubuntu 家用宽带上跑，产出 local.json / fast.json / speed.json 并推回仓库）。
 
 可选参数：`--deadline 1500`、`--max-merged 1500`、`--max-probe 12000`、`--publish-kv`（额外推送 Cloudflare KV 镜像）。
 
