@@ -9,7 +9,7 @@ import urllib.request, urllib.error, urllib.parse
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-BASE = Path('/opt/tvbox-auto')
+BASE = Path(__file__).resolve().parent
 DIST = BASE / 'dist'
 STATE = BASE / 'state'
 PUBLIC = os.environ.get('TVBOX_PUBLIC_BASE', 'https://lylywayr.github.io/tvbox-auto').rstrip('/')
@@ -558,7 +558,7 @@ def main():
     args = ap.parse_args()
     global DEADLINE
     t_start = time.time(); DEADLINE = t_start + args.deadline
-    out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True); (out / 'repo').mkdir(exist_ok=True); STATE.mkdir(exist_ok=True)
+    out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True); (out / 'repo').mkdir(parents=True, exist_ok=True); STATE.mkdir(parents=True, exist_ok=True)
 
     seed = json.loads((BASE / 'sources.json').read_text())
     cands = []; seen_u = set()
