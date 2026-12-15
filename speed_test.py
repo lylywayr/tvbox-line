@@ -23,14 +23,15 @@ def http(url, timeout=8, max_bytes=300000, headers=None):
     req = __import__('urllib.request').request.Request(P.qurl(url), headers=h)
     t0 = time.time()
     with P._opener().open(req, timeout=timeout) as r:
-        ttfb = int((time.time() - t0) * 1000)
-        data = b''
+        ttfb_t = time.time() - t0
+        first = r.read(1)
+        data = first
         while len(data) < max_bytes:
             chunk = r.read(min(65536, max_bytes - len(data)))
             if not chunk: break
             data += chunk
         total = time.time() - t0
-        return r.status, data, ttfb, total
+        return r.status, data, ttfb_t, total
 
 def extract_play_urls(cfg_item):
     urls = []
@@ -111,8 +112,9 @@ def test_site(site):
                 st, data, ttfb, tot = http(target, timeout=9, max_bytes=262144, headers={'Range': 'bytes=0-262143', 'Referer': origin})
             if st not in (200, 206) or not data:
                 r['note'] = f'直链 http{st}'; return r
-        kbps = int(len(data) * 8 / max(tot, 0.001) / 1000)
-        r.update({'ok': True, 'ttfb_ms': ttfb, 'kbps': kbps, 'note': f'{len(data)//1024}KB'})
+        dl = max(tot - ttfb, 0.001)
+        kbps = int(len(data) * 8 / dl / 1000)
+        r.update({'ok': True, 'ttfb_ms': int(ttfb * 1000), 'kbps': kbps, 'note': f'{len(data)//1024}KB'})
     except Exception as e:
         r['note'] = P.short(e, 60)
     return r
