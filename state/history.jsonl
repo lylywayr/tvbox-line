@@ -1,3 +1,4 @@
 {"at": "2026-12-15 16:22:11", "sources_ok": 66, "merged_sites": 1500, "repos": 60, "alive": 1500, "builtin": 0, "dead": 0, "elapsed": 368.5}
 {"at": "2026-12-15 16:32:50", "sources_ok": 66, "merged_sites": 1500, "repos": 60, "alive": 1500, "builtin": 0, "dead": 3163, "elapsed": 336.8}
 {"at": "2026-12-15 16:43:07", "sources_ok": 66, "merged_sites": 1500, "repos": 60, "alive": 1500, "builtin": 0, "dead": 3194, "elapsed": 363.9}
+{"at": "2026-12-15 22:50:03", "sources_ok": 66, "merged_sites": 1500, "repos": 60, "alive": 1211, "builtin": 289, "dead": 2496, "elapsed": 335.4}
