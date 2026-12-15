@@ -157,7 +157,10 @@ def norm_site(s):
     out = {}
     for k in SITE_KEEP:
         if k in s and s[k] not in (None, ''): out[k] = s[k]
-    out['name'] = re.sub(r'[\x00-\x1f]', '', name)[:40]
+    nm = re.sub(r'[\x00-\x1f]', '', name)[:40]
+    if any(w in nm for w in ('🔞', '成人', '色情', '里番', '无码', '福利姬', '偷拍')):
+        return None
+    out['name'] = nm
     out['type'] = t
     out['api'] = api
     out['key'] = str(s.get('key') or '').strip()
@@ -419,7 +422,8 @@ def clean_sites(raw_sites, health):
     # 品牌名去重 + 选优（alive 优先 → 延迟低 → 名字短）
     def q(x):
         s, st, ms = x
-        return (0 if st == 'alive' else (1 if st == 'builtin' else 2), ms, len(s['name']))
+        if st == 'alive': return (0, ms, 0)
+        return (1, 0, 0)  # builtin 保持输入顺序（稳定排序）
     picked.sort(key=q)
     kept = []; seen_nm = set()
     for s, st, ms in picked:
@@ -539,7 +543,7 @@ document.getElementById('u-multi').textContent = D.multi_url;
 document.getElementById('u-single').textContent = D.single_url;
 document.getElementById('u-local').textContent = D.single_url.replace(/config\.json$/,'local.json');
 document.getElementById('u-fast').textContent = D.single_url.replace(/config\.json$/,'fast.json');
-const cards=[['有效站点',D.sites_alive+D.sites_builtin],['多仓数量',D.repos.length],['可用来源',D.sources_ok+' / '+D.sources_total],['剔除失效',D.sites_dead],['抓取站点',D.sites_raw]];
+const cards=[['有效站点',D.sites_alive+D.sites_builtin],['多仓数量',D.repos.length],['可用来源',D.sources_ok+' / '+D.sources_total],['去重剔除',(D.dup_api||0)+(D.dup_name||0)],['剔除失效',D.sites_dead],['抓取站点',D.sites_raw]];
 document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card"><div class="v">${c[1]}</div><div class="l">${c[0]}</div></div>`).join('');
 function flt(){const q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(tr=>{tr.style.display=(!q||tr.innerText.toLowerCase().includes(q))?'':'none'})}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -660,8 +664,8 @@ def main():
 
     def srank(s):
         st = DECISION.get(fp_site(s), ('builtin', ''))[0]
-        ms = PROBE_MS.get(fp_site(s), 99999) if st != 'builtin' else 99999
-        return (0 if st == 'alive' else (1 if st == 'builtin' else 2), ms, len(s['name']))
+        if st == 'alive': return (0, PROBE_MS.get(fp_site(s), 99999), 0)
+        return (1, 0, 0)
 
     repos = []
     for i in sorted(leaves.keys()):
