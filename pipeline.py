@@ -476,6 +476,9 @@ input.search{width:100%;background:#0d1117;color:var(--tx);border:1px solid var(
 <div class="box"><h2>② 合并单仓地址（全部有效站点合为一份）</h2>
 <div class="urow"><div class="url" id="u-single"></div><button onclick="cp('u-single')">复制</button></div>
 <div class="hint">适合不支持多仓的壳（TVBox 单仓 / FongMi 配置）。</div></div>
+<div class="box"><h2>③ 家庭宽带实测优选（本地二次探活）</h2>
+<div class="urow"><div class="url" id="u-local"></div><button onclick="cp('u-local')">复制</button></div>
+<div class="hint">从家里 Ubuntu 实测延迟排序，剔除本机不可达的站点。</div></div>
 <div class="box"><h2>③ 分仓配置列表</h2><input class="search" id="q" placeholder="搜索仓名…" oninput="flt()">
 <div class="sbox"><table><thead><tr><th>#</th><th>仓库</th><th>站点</th><th>探活通过</th><th>订阅地址</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </div>
@@ -486,6 +489,7 @@ function toast(m){const d=document.createElement('div');d.textContent=m;d.style.
 document.getElementById('ts').textContent = D.generated_at || '-';
 document.getElementById('u-multi').textContent = D.multi_url;
 document.getElementById('u-single').textContent = D.single_url;
+document.getElementById('u-local').textContent = D.single_url.replace(/config\.json$/,'local.json');
 const cards=[['有效站点',D.sites_alive+D.sites_builtin],['多仓数量',D.repos.length],['可用来源',D.sources_ok+' / '+D.sources_total],['剔除失效',D.sites_dead],['抓取站点',D.sites_raw]];
 document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card"><div class="v">${c[1]}</div><div class="l">${c[0]}</div></div>`).join('');
 function flt(){const q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('#rows tr').forEach(tr=>{tr.style.display=(!q||tr.innerText.toLowerCase().includes(q))?'':'none'})}

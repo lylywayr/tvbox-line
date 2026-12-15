@@ -8,6 +8,7 @@
 | --- | --- |
 | 🎯 影视仓 / TVBox **多仓**（推荐） | `https://lylywayr.github.io/tvbox-auto/multi.json` |
 | 合并且探活的**单仓**配置 | `https://lylywayr.github.io/tvbox-auto/config.json` |
+| 家庭宽带实测优选（本地探活排序） | `https://lylywayr.github.io/tvbox-auto/local.json` |
 | 体检面板 | `https://lylywayr.github.io/tvbox-auto/` |
 | 统计 JSON | `https://lylywayr.github.io/tvbox-auto/stats.json` |
 
