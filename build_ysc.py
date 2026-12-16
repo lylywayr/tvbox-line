@@ -22,7 +22,7 @@ TOP_ORDER = ['logo', 'spider', 'warningText', 'wallpaper', 'danmaku', 'sites',
 SITE_FIELD_ORDER = ['key', 'name', 'type', 'api', 'searchable', 'quickSearch',
                     'filterable', 'changeable', 'style', 'ext', 'playerType', 'timeout',
                     'jar', 'gridview']
-WARNING_TEXT = ('疾风多仓提示:\n'
+WARNING_TEXT = ('智选多仓提示:\n'
                 '📢 全自动聚合 · 每日探活测速 \n'
                 '📢 接口永久免费 切勿贩卖')
 
@@ -95,7 +95,7 @@ IJK = [
         {'category': 4, 'name': 'max-buffer-size', 'value': '52428800'}]},
 ]
 
-BRAND = '⚡ 疾风多仓'
+BRAND = '⚡ 智选多仓'
 DOUBAN_SITES = [
     {'key': 'douban_main', 'name': BRAND + ' · 每日精选', 'type': 3, 'api': 'csp_Douban', 'searchable': 0},
     {'key': 'douban_update', 'name': BRAND + ' · 更新公告', 'type': 3, 'api': 'csp_Douban', 'searchable': 0},
