@@ -790,7 +790,7 @@ def main():
         'repos': repo_stats, 'multi_url': f'{PUBLIC}/multi.json', 'single_url': f'{PUBLIC}/config.json',
     }
     files['stats.json'] = json.dumps(stats, ensure_ascii=False, separators=(',', ':'))
-    files['index.html'] = DASH_TPL.replace('__STATS__', json.dumps(stats, ensure_ascii=False))
+    files['dashboard.html'] = DASH_TPL.replace('__STATS__', json.dumps(stats, ensure_ascii=False))
 
     for k, v in files.items():
         p = out / k; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(v, encoding='utf-8')

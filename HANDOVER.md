@@ -115,6 +115,12 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 注意 GitHub Actions 的 cron 可能延迟（之前 20:15 的跑成 17:13 UTC 前例）。
 - `ysc.yml`（体检）见仓库 workflow 文件；先手动 dispatch 试跑绿了再开 schedule。
 
+## 6.1 GitHub Pages
+
+- 首页 `docs/index.html` = 公开版的「⚡ 智选多仓」线路介绍页（地址一键复制、影视仓填法、当前站数），Pages 地址 https://lylywayr.github.io/tvbox-auto/
+- 旧的聚合体检面板挪到 `docs/dashboard.html`（`pipeline.py` 的 DASH_TPL 现在写 dashboard.html，不再覆盖首页）
+- 新增/改动 index.html 后 push → Pages 约 1 分钟自动重建。
+
 ## 7. 本地环境备忘
 
 - **Minis 沙箱 shell**（跑 `shell_execute` 的地方）：`/opt/tvbox-auto`、`/root/drpy-node`、python3/curl/git；也有 crontab（`crontab -l` 看）。`/var/minis/workspace/tvbox-tv/` 存过程文件（截图/报告）。
