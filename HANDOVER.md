@@ -1,0 +1,142 @@
+# tvbox-auto · 影视仓全自动多仓线路（内部维护手册）
+
+> 这是**我们自己人（含后续接手的 agent）**看的手册。仓库是公开库，但文档是内部口径。
+> 接手前先读完本 README；改完记得更新它。
+
+---
+
+## 0. 现在电视上用的地址（影视仓 6.0.6）
+
+| 用途 | 地址 |
+| --- | --- |
+| 影视仓「自定义配置地址 / 接口」→ 单仓 | `https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/main.json` |
+| 影视仓「自用仓库 → 仓库地址」→ 多仓 | `https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/repo.json` |
+| 本地线（内网 192.168.31.4:8790，同内容镜像） | `http://192.168.31.4:8790/repo.json`、`http://192.168.31.4:8790/main.json` |
+
+设计：**两条线**——GitHub 原生线（Actions 每天自动跑）是主；本地线（LAN 8790）是备份/内网用法。本地不跑了，GitHub 线直接能用。
+
+### 影视仓填法 & 坑
+
+- 「自用仓库」列表里每一项都会被当成**仓库文件**去抓，必须有 `urls` 数组（每项 {name,url} 是一条线路）。没有 urls 会弹「接口无效，请更换接口No value for urls」。**所以 `repo.json` 必须只带 urls，不能带 storeHouse**（带了 storeHouse 会被拆成多条直接当线路，点进去又找不到 urls）。
+- 直接把 `main.json`（含 sites）填到「输入推送链接」也行：`has("sites")` 会识别成单线路直接生效。
+- `sites[0..1]` 两条 `csp_Douban`（`⚡ 智选多仓 · 每日精选`、`⚡ 智选多仓 · 更新公告`）是**豆瓣型主线路**：首页=豆瓣热播，点视频=全站搜索出所有线路。别删。
+- 改完配置：gh-proxy 缓存 `max-age=60s`（等 1 分钟，必要时加 `?t=`）；影视仓自己有接口缓存（设置→接口缓存 0=不缓存），不生效就先清 App 缓存/重启。
+- 电视是**主人的**，别乱动：原线路（`多仓线路.52011.top`）不要动。
+
+---
+
+## 1. 项目总览
+
+```
+公开多仓源(182 种子 + 4 个公开聚合仓库)
+        │  pipeline.py   每日抓取 + BFS 展开 + 探活 + 去重
+        ▼
+docs/repo/*.json (分仓清洗) / docs/config.json (全量合并) / docs/stats.json
+        │  家庭宽带探活+测速: probe_local.py / speed_test.py / spider_speed.py
+        ▼
+docs/local.json / docs/speed.json / docs/speed_drpy.json
+        │  curate.py   无黄+直连可看+速度门槛 → 精选
+        ▼
+docs/pro.json (52 站) + pro-live/audio/kids/vod + multi-pro / multi-repo …
+        │  build_ysc.py   转成「影视仓风格」主线（结构对齐电视原线路）
+        ▼
+docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png + logo.png
+        │  体检
+        ├─ sim_ysc.py（drpy-node 模拟器：我们 52 + .py/.js 站全链路）
+        └─ tools/spider-jvm（JVM+Robolectric：csp_* 类 homeContent）
+```
+
+## 2. 目录
+
+| 路径 | 说明 |
+| --- | --- |
+| `sources.json` | 种子源 182 条（多仓/单仓），`pipeline.py` 发现新源的起点 |
+| `pipeline.py` | 聚合管线（纯标准库）。每轮：发现新源 → 展开子仓（BFS 4 层、单轮 2500 URL 上限）→ 探活（type1/0/2/4/3 规则不同）→ 去重合并 → 写 docs/ |
+| `curate.py` | 精选：成人词/外网词过滤、实测 >=3000kbps & ttfb<=2000ms、品牌去重只留最快 → docs/pro*.json（52 站） |
+| `build_ysc.py` | 生成影视仓风格线路（见 §3） |
+| `sim_ysc.py` | 模拟影视仓加载多仓→单仓→站点全链路测试；csp_ 站自动跳过（engine=skip） |
+| `state/` | 跨轮状态：`health.json`(聚合探活)、`categories.json`、`ysc_template.json`(已废)、`ysc_his_line.json`(电视原线路样本)、`ysc_mirror.json`(md5→镜像文件映射)、`ysc_dex/`(镜像 dex 原件)、`history.jsonl` |
+| `tools/spider-jvm/` | csp_* 的 JVM 体检器（Gradle 工程，见 §4.2） |
+| `docs/ysc/` | 影视仓线产物（上线目录，gh-proxy / 本地 8790 都用它） |
+| `.github/workflows/update.yml` | 每天 20:15 UTC 聚合（已上线） |
+| `.github/workflows/ysc.yml` | 体检 + 报告（见 §6） |
+
+## 3. build_ysc.py（影视仓风格主仓）
+
+- 顶层 13 字段**同序**（对齐电视原线路）：`logo, spider, warningText, wallpaper, danmaku, sites, parses, flags, doh, rules, lives, ijk, ads`
+- 站点字段只用原线路那套：`key,name,type,api,searchable,quickSearch,filterable,changeable,style,ext,playerType,timeout,jar,gridview`（`categories` 不要）
+- 站点 = `DOUBAN_SITES` 2 条 (csp_Douban) + 我们 52（docs/pro.json）+ 他的 104（state/ysc_his_line.json 剔除 SKIP_HIS 公告/工具/柠檬? 柠檬已收回）
+- `BRAND = '⚡ 智选多仓'`：改名只改这个常量 → `python3 build_ysc.py` → push
+- `PUBLIC_BASE = 'https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc'`
+- spider/jar 走**自家镜像**：state/ysc_mirror.json 的 md5→文件映射，`docs/ysc/{spider.png,jar_1..4.png}`（原 dex 是 APK zip 含 classes.dex）；站点 `jar` 字段也改写成镜像地址；`logo.png` 自生成（PIL）。
+- 输出：main/live/audio/kids/vod.json（单仓）、repo.json（**纯 urls 5 条**，给影视仓自用仓库）、multi.json（urls+storeHouse，兼容其它客户端）、structure_check.json（结构校验）。另复制一份到 host `~/tvbox-ysc/` 给本地 8790 线。
+
+## 4. 两套体检引擎
+
+### 4.1 sim_ysc.py（我们 52 + .py/.js 站）
+
+- 依赖 [drpy-node](https://github.com/Hululu007/drpy-node) 在 `/root/drpy-node`，端口 5757（`/opt/tvbox-auto/sim_env.sh` 是启动脚本）。
+  - 起：`cd /root/drpy-node && setsid nohup node index.js > /tmp/drpynode.log 2>&1 < /dev/null &`，等 `http://127.0.0.1:5757/health` 200。
+  - python 依赖：`requests lxml beautifulsoup4 cryptography pycryptodome`。
+  - ⚠️ 在 Minis 会话 shell 里 setsid 的进程可能本轮结束被收走，**用前重起**。
+- 跑：`python3 sim_ysc.py --multi docs/ysc/repo.json --no-push --workers 6`
+- 输出 `docs/ysc_report.json`：`sites_total/skipped/tested/ok/fail/by_engine/results[]`；csp_ 站 engine='csp' 被跳过。
+- 逻辑：多仓 5 个仓加载 → 去重 → 每站跑 首页→分类→详情→播放地址→拉流测速（按 type: api/py/drpy）。
+- 血泪：多仓有多个仓时旧版只测最后一个仓，已修为「所有仓去重合并」。`reports` 里每条有 `ok/kbps/ttfb_ms/note`。
+
+### 4.2 tools/spider-jvm（csp_* 体检，纯 JVM 无安卓）
+
+- 原理：`docs/ysc/spider.png` = APK zip（classes.dex）→ **dex2jar v2.4** 转普通 jar → JVM 里用 **Robolectric 4.14.1 (@Config sdk=30)** 提供 Android 框架影子（`org.robolectric:android-all:11-robolectric-6757853` 在 build.gradle）→ 反射调用 `com.github.catvod.spider.<api 去掉 csp_ 前缀>` 的 `init(ctx, ext)` 再 `homeContent(false)`。
+- `shim/com/github/catvod/crawler/`：原 app 的 `Spider` 依赖 `com.androidx.ia0` 等，我们写了精简 shim：`Spider`(client()→OkHttpClient, safeDns()→Dns.SYSTEM)、`SpiderDebug`、`SpiderNull`、`SpiderApi`(log/getPort)。**必须把 shim.jar 排在 jar1..4 前面**（jar4 自带旧 Spider，会 NPE dns）。
+- `libs/` 里提交了：okhttp-4.12.0 / okio-jvm-3.6.0 / kotlin-stdlib-1.9.10 / gson-2.10.1 / org.json / monitor.jar（androidx.test:monitor 1.7.2 是 AAR，拆出来的 classes.jar）/ shim.jar。
+- 在 ubuntu 主机跑（`/tmp/sp/` 需备好 `spider-jvm.jar` + `jar1..4-jvm.jar` + `main.json`）：
+  1. dex→jar：`~/dex2jar/dex-tools-v2.4/d2j-dex2jar.sh -f -o spider-jvm.jar classes.dex`（classes.dex 来自 unzip docs/ysc/spider.png、jar_1..4.png）
+  2. `cp -r tools/spider-jvm ~/spider-jvm-test && cd ~/spider-jvm-test`
+  3. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ~/android-build/gradle/gradle-8.10.2/bin/gradle --no-daemon cleanTest test --tests SpiderTest.testAll`
+  4. 结果 `/tmp/sp/csp_report.json`（每站 name/api/ok/len/ms/err），日志 `SUMMARY ok=N/87`
+- 坑：
+  - **必须 JDK 21**：Gradle 8.10 不支持 25，Robolectric 4.14.1 的 ASM 也不认 Java 25 字节码（先 `apt install openjdk-21-jdk-headless`）。
+  - `test { jvmArgs "-noverify" }` 必须：dex2jar 出来的类缺栈帧，开验证会 VerifyError。
+  - 改了 `libs/` 必须 `cleanTest test`（libs 不在 Gradle inputs 里，会 UP-TO-DATE 不重跑）。
+  - 已知失败：Duopan（跨 jar merge.m.s 版本冲突）、XBPQ 2 站缺 `merge.C0.P.g`、Yidong4K/PanSou StackOverflow、AppYQK/PanWebShare×2/AppFox/TingBokan 空数据。
+- 结论记录（2026-12-16）：首轮 77/87 通过。
+
+## 5. 每日动态开关（设计/待接）
+
+- 每天：sim（我们 52 + URL 站） + csp JVM 一起跑 → 通过留、**连续 2 天失败剔除**、`searchable/quickSearch` 只给通过的且快的开、按速度排序。
+- 状态文件计划：`state/ysc_health.json`：`{name: {fails, ok, kbps, checked_at}}`；fails>=2 → build_ysc 过滤。
+- 兜底：全挂/机器掉线时保留上一版（不删空）。
+
+## 6. GitHub Actions
+
+- `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。
+- 手动触发：Actions 页 → Run workflow；或 API `POST /repos/lylywayr/tvbox-auto/actions/workflows/<file>/dispatches`（需要带 token）。
+- Push 触发：update.yml 在 push 改了 pipeline.py/sources.json/workflow 时触发；其余 push 不触发。
+- 注意 GitHub Actions 的 cron 可能延迟（之前 20:15 的跑成 17:13 UTC 前例）。
+- `ysc.yml`（体检）见仓库 workflow 文件；先手动 dispatch 试跑绿了再开 schedule。
+
+## 7. 本地环境备忘
+
+- **Minis 沙箱 shell**（跑 `shell_execute` 的地方）：`/opt/tvbox-auto`、`/root/drpy-node`、python3/curl/git；也有 crontab（`crontab -l` 看）。`/var/minis/workspace/tvbox-tv/` 存过程文件（截图/报告）。
+- **Ubuntu 主机**（`ubuntu '<cmd>'` ssh 包装，IP 192.168.31.4，同一台物理机不同文件系统）：
+  - adb: `~/android-build/android-sdk/platform-tools/adb`（电视 `192.168.31.198:5555`）
+  - JDK: `/usr/lib/jvm/java-21-openjdk-amd64`；gradle `~/android-build/gradle/gradle-8.10.2/bin/gradle`
+  - jadx `~/jadx/bin/jadx`；dex2jar `~/dex2jar/dex-tools-v2.4/`；测试工程 `~/spider-jvm-test`；APK 样本 `/tmp/ysc.apk` (6.0.6)、`/tmp/ysc6214.apk` (6.2.14)
+  - 本地线服务：`python3 -m http.server 8790 --directory ~/tvbox-ysc`（脚本 `~/tvbox-ysc-start.sh` / `~/tvbox-ysc-serve.sh`）
+- 文件在沙箱 ↔ Ubuntu 之间传：`cat file | ubuntu 'cat > ~/path'`（注意别让本地 $HOME 展开成远端路径，用 `~` 或转义）。
+
+## 8. 影视仓知识沉淀（踩过的坑）
+
+- 站点 `api: csp_Xxx` → 类 `com.github.catvod.spider.Xxx`（去 `csp_` 前缀）；`jar` 字段 = 该站专属爬虫包（缺省用顶层 `spider`）；`.py/.js` 站走内置 Python/JS 引擎，不用 jar；`type 1` = maccms 接口直连。
+- 顶层 `spider` = 所有 csp 类的 dex 大包（被伪装成 png/jpg，`url;md5;...` 校验，影视仓 `ax.OooO0o0` 加载 DexClassLoader）。站点 jar 同理（`sourceBean.jar` 默认 = spider）。
+- 他（“多仓线路.52011.top”）的线路：113 站多为搬运的公开 CatVodSpider 类 + ouhaibo1980 的 py/js；**我们已经把他的 spider/jar 镜像到自家 docs/ysc/，配置全自持，不再请求他的域名**。
+- 「接口无效，请更换接口 + e.getMessage()」在 `nr0.OooO0Oo`（读 `urls` 数组）和 `sr0`（读仓库地址：storeHouse → urls → sites 三个分支）抛出。
+- 影视仓设置：api_url 存 Hawk/`spUtils.xml`；`CACHE_TIME` 线路缓存；「接口缓存 0 不缓存」。
+- 魔改 APK 分析：jadx 反编译 `/tmp/ysc_src`、`/tmp/ysc6214_src`（6.2.14 有 dex2c 混淆）。`com.github.tvbox.osc.ui.activity.HomeActivity` 启动。
+
+## 9. 变更记录（摘要）
+
+- 2026-12-15/16 建 pipeline、curate、sim_ysc、原有 52 站精选。
+- 2026-12-16 影视仓风格 v2：金字塔结构对齐、镜像 dex、gh-proxy 上线；品牌「⚡ 智选多仓」；加回 csp_Douban 两条主线路；repo.json（纯 urls）。
+- 2026-12-16 csp JVM 体检器跑通 77/87；tools/spider-jvm 入仓库。
+- 待接：每日动态开关 + ysc.yml 定时 + 本地线每日同步。
