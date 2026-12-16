@@ -7,7 +7,7 @@
 | 用途 | 地址 |
 | --- | --- |
 | ⭐ **无黄高速精选多仓**（首选） | `https://lylywayr.github.io/tvbox-auto/multi-pro.json` |
-| ⭐ 无黄高速精选单仓（53 站） | `https://lylywayr.github.io/tvbox-auto/pro.json` |
+| ⭐ 无黄高速精选单仓（约 58 站） | `https://lylywayr.github.io/tvbox-auto/pro.json` |
 | 🎯 影视仓 / TVBox **多仓**（全量） | `https://lylywayr.github.io/tvbox-auto/multi.json` |
 | 合并且探活的**单仓**配置 | `https://lylywayr.github.io/tvbox-auto/config.json` |
 | 家庭宽带实测优选（本地探活排序） | `https://lylywayr.github.io/tvbox-auto/local.json` |
