@@ -145,6 +145,21 @@ def main():
     ]}
     multi['storeHouse'] = [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in multi['urls']]
     (docs / 'multi-pro.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # 二级：接口/爬虫分组「多线路」
+    split = {'urls': [
+        {'name': f'⚡ 接口源 · {len(api_sites)}站', 'url': f'{PUBLIC}/pro-api.json'},
+        {'name': f'🧲 爬虫源 · {len(spider_sites)}站', 'url': f'{PUBLIC}/pro-spider.json'},
+    ]}
+    split['storeHouse'] = [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in split['urls']]
+    (docs / 'multi-split.json').write_text(json.dumps(split, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # 多仓地址：多个「多线路」汇合（每条指向一个多线路文件）
+    repo = {'urls': [
+        {'name': f'⭐ 无黄高速精选仓 · {len(out)}站', 'url': f'{PUBLIC}/multi-pro.json'},
+        {'name': f'🧩 接口/爬虫分组仓 · {len(out)}站', 'url': f'{PUBLIC}/multi-split.json'},
+        {'name': '📚 全量聚合仓 · 61线路', 'url': f'{PUBLIC}/multi.json'},
+    ]}
+    repo['storeHouse'] = [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in repo['urls']]
+    (docs / 'multi-repo.json').write_text(json.dumps(repo, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (docs / 'pro-lite.json').write_text(json.dumps({'sites': _norm_cfg({'sites': [dict(x) for x in out]})['sites']}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     stats = {
         'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
