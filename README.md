@@ -10,6 +10,7 @@
 | 合并且探活的**单仓**配置 | `https://lylywayr.github.io/tvbox-auto/config.json` |
 | 家庭宽带实测优选（本地探活排序） | `https://lylywayr.github.io/tvbox-auto/local.json` |
 | 极速榜（家庭宽带实测下载速度排序） | `https://lylywayr.github.io/tvbox-auto/fast.json` |
+| iOS 专用单仓（仅 type0/1，按速度排序） | `https://lylywayr.github.io/tvbox-auto/ios.json` |
 | 测速明细（API + 爬虫源） | `https://lylywayr.github.io/tvbox-auto/speed.json` |
 | 爬虫源测速明细（drpy/py） | `https://lylywayr.github.io/tvbox-auto/speed_drpy.json` |
 | 体检面板 | `https://lylywayr.github.io/tvbox-auto/` |
