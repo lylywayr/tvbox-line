@@ -266,6 +266,9 @@ def main():
 
     multi = {'urls': multi_urls, 'storeHouse': multi_store}
     (OUT / 'multi.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    # 影视仓「自用仓库」专用：只放 urls（它的 urls 解析分支不能同时带 storeHouse，否则会被当成 storeHouse 直接拆成线路）
+    repo = {'urls': multi_urls}
+    (OUT / 'repo.json').write_text(json.dumps(repo, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
     # —— 结构校验 ——
     main_cfg = json.loads((OUT / 'main.json').read_text(encoding='utf-8'))
