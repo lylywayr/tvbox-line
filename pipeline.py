@@ -33,7 +33,19 @@ def _opener():
     return o
 
 def qurl(u):
-    return urllib.parse.quote(u.strip(), safe=":/?#[]@!$&'()*+,;=%")
+    u = (u or '').strip()
+    try:
+        p = urllib.parse.urlsplit(u)
+        host = p.hostname or ''
+        if host and not host.isascii():
+            host = host.encode('idna').decode('ascii')
+        port = p.port
+        netloc = host + (f':{port}' if port else '')
+        path = urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;=")
+        query = urllib.parse.quote(p.query, safe="/%:@!$&'()*+,;=?")
+        return urllib.parse.urlunsplit((p.scheme, netloc, path, query, ''))
+    except Exception:
+        return urllib.parse.quote(u, safe=":/?#[]@!$&'()*+,;=%")
 
 def fetch(url, timeout=10, max_bytes=5_000_000, headers=None):
     h = dict(UA_JSON)
@@ -73,13 +85,37 @@ def short(e, n=80):
 def log(msg):
     print(f'[{datetime.datetime.now().strftime("%H:%M:%S")}] {msg}', flush=True)
 
+def _strip_js_comments(t):
+    t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
+    out = []; i = 0; n = len(t); ins = False; esc = False
+    while i < n:
+        c = t[i]
+        if ins:
+            out.append(c)
+            if esc: esc = False
+            elif c == '\\': esc = True
+            elif c == '"': ins = False
+            i += 1; continue
+        if c == '"':
+            ins = True; out.append(c); i += 1; continue
+        if c == '/' and i + 1 < n and t[i + 1] == '/':
+            j = t.find('\n', i); i = (n if j < 0 else j); continue
+        out.append(c); i += 1
+    s = ''.join(out)
+    return re.sub(r',\s*([}\]])', r'\1', s)
+
 def jloads(b):
     if not b: return None
     if b[:3] == b'\xef\xbb\xbf': b = b[3:]
     t = b.decode('utf-8', 'ignore').strip()
     if not t: return None
-    try: return json.loads(t)
-    except Exception: pass
+    for txt in (t, _strip_js_comments(t)):
+        for strict in (True, False):
+            try:
+                j = json.loads(txt, strict=strict)
+                if isinstance(j, (dict, list)): return j
+            except Exception:
+                pass
     if len(t) > 20 and re.fullmatch(r'[A-Za-z0-9+/=\s]+', t[:4096]):
         try:
             j = json.loads(base64.b64decode(t).decode('utf-8', 'ignore'))

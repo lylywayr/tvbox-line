@@ -910,6 +910,234 @@
    "name": "🚗 运输车 聚合专线",
    "url": "https://weixine.net/ysc.json",
    "kind": "multi"
+  },
+  {
+   "name": "摸鱼",
+   "url": "http://我不是.摸鱼儿.cc",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "摸鱼",
+   "url": "https://0.12yue.de5.net/tvbox/摸鱼.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "摸鱼",
+   "url": "https://6800.kstore.vip/fish.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "http://tvbox.王二小放牛娃.top",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "https://0.12yue.de5.net/tvbox/王二小.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "https://d.kstore.dev/download/9280/wex.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "http://tvbox.xn--4kq62z5rby2qupq9ub.top",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "http://tv.999888987.xyz/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "http://tv.999888123.xyz/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小",
+   "url": "https://jijietvbox.lol/jieluntan-ner.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小三代",
+   "url": "https://9280.kstore.vip/wex.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小三代",
+   "url": "https://9280.kstore.space/aiwex.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小三代",
+   "url": "http://ai.xn--4kq62z5rby2qupq9ub.top/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小三代",
+   "url": "http://new.999888123.xyz/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "王二小三代",
+   "url": "http://new.999888987.xyz/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "影视仓",
+   "url": "http://xn--5mqx81b535a.com/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "影视仓",
+   "url": "https://700sjro44343.vicp.fun/240731/one/",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "挺好",
+   "url": "https://0.12yue.de5.net/tvbox/挺好.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "茄子库",
+   "url": "https://700sjro44343.vicp.fun/vip/2505/qiezi/tv.php",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "茄子库",
+   "url": "https://700sjro44343.vicp.fun/vip/2505/qiezi/duo.txt",
+   "kind": "multi",
+   "from": "user-list"
+  },
+  {
+   "name": "潇洒",
+   "url": "https://cnb.cool/fish2035/xs/-/git/raw/main/api.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "潇洒",
+   "url": "https://0.12yue.de5.net/tvbox/潇洒.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "小马",
+   "url": "https://0.12yue.de5.net/tvbox/小马.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "魔力云播",
+   "url": "https://700sjro44343.vicp.fun/eggp/0211/tv.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "荐片",
+   "url": "https://tv.203511.xyz/0821.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "嗷呜",
+   "url": "https://0.12yue.de5.net/tvbox/嗷呜.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "南风",
+   "url": "https://0.12yue.de5.net/tvbox/南风.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "周J",
+   "url": "https://0.12yue.de5.net/tvbox/周J.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "小米",
+   "url": "https://0.12yue.de5.net/tvbox/小米.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "莱妮丝",
+   "url": "https://0.12yue.de5.net/tvbox/菜妮丝.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "莱妮丝",
+   "url": "https://jijietvbox.lol/jieluntan-cns.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "东篱",
+   "url": "https://0.12yue.de5.net/tvbox/东篱.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "聚玩盒子",
+   "url": "https://0.12yue.de5.net/tvbox/聚玩.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "软件小哥哥小程序",
+   "url": "http://47.96.82.41:5188/api.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "宝盒",
+   "url": "http://宝盒接口.top",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "V",
+   "url": "https://qist.wyfc.qzz.io/jsm.json",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "新接口",
+   "url": "https://www.iyouhun.com/tv/wex",
+   "kind": "single",
+   "from": "user-list"
+  },
+  {
+   "name": "金鱼",
+   "url": "https://jijietvbox.lol/jieluntan-jinyu.json",
+   "kind": "single",
+   "from": "user-list"
   }
  ]
 }
