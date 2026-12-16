@@ -75,17 +75,21 @@ def main():
 
     st = load_json(args.state) or {}
     sites = st.get('sites') or {}
-    now = time.strftime('%Y-%m-%d %H:%M:%S')
+    now = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())  # 统一用 UTC（GitHub runner 是 UTC，本地是 CST，口径要一致）
 
+    today = now[:10]
     for nm, res in results.items():
         ent = sites.get(nm) or {'fails': 0}
+        same_day = str(ent.get('checked_at') or '')[:10] == today
         if res['ok']:
             ent['fails'] = 0
             ent['ok'] = True
             if res.get('kbps') is not None:
                 ent['kbps'] = res.get('kbps')
         else:
-            ent['fails'] = int(ent.get('fails') or 0) + 1
+            # 同一天多处（GitHub + 本地）跑体检不重复计数
+            if not same_day:
+                ent['fails'] = int(ent.get('fails') or 0) + 1
             ent['ok'] = False
         ent['checked_at'] = now
         ent['src'] = res['src']

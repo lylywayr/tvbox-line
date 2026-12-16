@@ -116,6 +116,14 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 修法：`SpiderTest.testAll` 开头 `Security.removeProvider("Conscrypt")`（只删 Conscrypt，**别删 SunJSSE**，否则 getDefault 为 null 更糟）。修完 GH csp = 74/87 与本地一致。
 - Robolectric 下载 android-all-instrumented 会在 GH 上撞 maven central 429 → build.gradle 里 `robolectric.dependency.repo.url=https://maven.aliyun.com/repository/public`。
 
+## 5.1 本地每日线：ysc_local_daily.sh
+
+- 文件 `/opt/tvbox-auto/ysc_local_daily.sh`（已加沙箱 crontab：`40 5 * * * /opt/tvbox-auto/ysc_local_daily.sh`，日志 `logs/ysc_local_YYYY-MM-DD.log`）。
+- 步骤：起 drpy-node → `sim_ysc.py --multi docs/ysc/repo.json --no-push` → 送 main.json 到 ubuntu `/tmp/sp/main.json` 跑 gradle testAll → 拉回 csp_report → `ysc_daily.py` → `build_ysc.py` → 同步 docs/ysc 到 host `~/tvbox-ysc`（本地 8790 线）。
+- 本地线地址：`http://192.168.31.4:8790/repo.json`、`http://192.168.31.4:8790/main.json`（内容与 GitHub 线同日同源）。本地不跑了，GitHub 线照常用。
+- 同日去重：`ysc_daily.py` 时间统一用 **UTC**（GitHub runner=UTC，本地 CST，口径一致）；同一站 `checked_at` 与今天同一天时失败不重复 +1。
+- 本地跑完 `docs/ysc/*` `state/*` 在工作树里是脏的（本地结果，不 push 正常）。
+
 ## 6. GitHub Actions
 
 - `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。
