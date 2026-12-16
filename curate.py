@@ -110,9 +110,7 @@ def main():
     (docs / 'pro-api.json').write_text(json.dumps(pack(api_sites, 'api'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (docs / 'pro-spider.json').write_text(json.dumps(pack(spider_sites, 'spider'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     multi = {'urls': [
-        {'name': f'⭐ 无黄高速精选 · {len(out)}站', 'url': f'{PUBLIC}/pro.json'},
-        {'name': f'⚡ 接口源极速 · {len(api_sites)}站', 'url': f'{PUBLIC}/pro-api.json'},
-        {'name': f'🧲 爬虫源极速 · {len(spider_sites)}站', 'url': f'{PUBLIC}/pro-spider.json'},
+        {'name': f'⭐ 无黄高速精选 · 总仓 · {len(out)}站', 'url': f'{PUBLIC}/pro.json'},
     ]}
     (docs / 'multi-pro.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     stats = {
