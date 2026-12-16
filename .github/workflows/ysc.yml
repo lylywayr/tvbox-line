@@ -77,6 +77,12 @@ jobs:
           done
           ls -la /tmp/sp/*.jar
 
+      - name: Debug java security
+        run: |
+          java -version 2>&1 | head -1 || true
+          ls /usr/lib/jvm/ | head
+          grep -n "jdk.tls.disabledAlgorithms" -A4 /usr/lib/jvm/java-21-openjdk-amd64/conf/security/java.security | head -20 || true
+
       - name: JVM csp health test
         run: |
           cp -r "$GITHUB_WORKSPACE/tools/spider-jvm" "$HOME/spider-jvm-test"

@@ -27,7 +27,7 @@ public class SpiderTest {
     org.json.JSONObject root = new org.json.JSONObject(json);
     org.json.JSONArray sites = root.getJSONArray("sites");
     org.json.JSONArray out = new org.json.JSONArray();
-    int ok = 0, total = 0;
+    int ok = 0, total = 0, dbgCount = 0;
     for (int i = 0; i < sites.length(); i++) {
       org.json.JSONObject s = sites.getJSONObject(i);
       String api = s.optString("api", "");
@@ -50,6 +50,11 @@ public class SpiderTest {
       } catch (Throwable e) {
         Throwable cause = (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null) ? e.getCause() : e;
         r.put("ok", false); r.put("err", String.valueOf(cause));
+        if (dbgCount++ < 4) {
+          System.out.println("DBG " + s.optString("name") + " -> " + cause);
+          StackTraceElement[] st = cause.getStackTrace();
+          for (int k = 0; k < Math.min(8, st.length); k++) System.out.println("    at " + st[k]);
+        }
       }
       r.put("ms", System.currentTimeMillis() - t0);
       out.put(r);
