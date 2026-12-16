@@ -1,0 +1,101 @@
+{
+ "top_order_same": true,
+ "our_top_keys": [
+  "logo",
+  "spider",
+  "warningText",
+  "wallpaper",
+  "danmaku",
+  "sites",
+  "parses",
+  "flags",
+  "doh",
+  "rules",
+  "lives",
+  "ijk",
+  "ads"
+ ],
+ "his_top_keys": [
+  "logo",
+  "spider",
+  "warningText",
+  "wallpaper",
+  "danmaku",
+  "sites",
+  "parses",
+  "flags",
+  "doh",
+  "rules",
+  "lives",
+  "ijk",
+  "ads"
+ ],
+ "sites_ours": 52,
+ "sites_from_his": 104,
+ "sites_total": 156,
+ "site_fields_our": [
+  "api",
+  "changeable",
+  "ext",
+  "filterable",
+  "gridview",
+  "jar",
+  "key",
+  "name",
+  "playerType",
+  "quickSearch",
+  "searchable",
+  "style",
+  "timeout",
+  "type"
+ ],
+ "site_fields_extra": [],
+ "site_fields_not_used": [],
+ "content": {
+  "parses": 575,
+  "lives": 434,
+  "flags": 65,
+  "doh": 5,
+  "rules": 2,
+  "ads": 62,
+  "ijk_groups": 2
+ },
+ "his_content": {
+  "parses": 23,
+  "lives": 1,
+  "flags": 33,
+  "ads": 56
+ },
+ "groups": [
+  {
+   "slug": "main",
+   "label": "⭐ 无黄高速精选 · 主仓 · 156站",
+   "sites": 156,
+   "bytes": 203369
+  },
+  {
+   "slug": "live",
+   "label": "📺 直播·栏目 · 9站",
+   "sites": 9,
+   "bytes": 168638
+  },
+  {
+   "slug": "audio",
+   "label": "🎧 听书·音乐 · 5站",
+   "sites": 5,
+   "bytes": 167905
+  },
+  {
+   "slug": "kids",
+   "label": "🧒 少儿 · 3站",
+   "sites": 3,
+   "bytes": 167608
+  },
+  {
+   "slug": "vod",
+   "label": "🎬 影视点播 · 35站",
+   "sites": 35,
+   "bytes": 173377
+  }
+ ]
+}

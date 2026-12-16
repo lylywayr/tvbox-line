@@ -52,14 +52,25 @@ def load_single(url, local_fallback=None):
     return None
 
 
+def site_key(s):
+    """站点去重键：多仓里分组仓可能复用同一站点"""
+    ext = s.get('ext')
+    if isinstance(ext, (dict, list)):
+        ext = json.dumps(ext, sort_keys=True, ensure_ascii=False, default=str)
+    return (str(s.get('api') or s.get('url') or ''), str(ext or ''), str(s.get('name') or ''), int(s.get('type') or 0))
+
+
 def run_site(s):
-    r = {'name': s['name'], 'type': s['type'], 'engine': '', 'ok': False, 'kbps': None, 'ttfb_ms': None, 'note': ''}
+    r = {'name': s['name'], 'type': s['type'], 'key': list(site_key(s)), 'engine': '', 'ok': False, 'kbps': None, 'ttfb_ms': None, 'note': ''}
     try:
         if s['type'] in (0, 1):
             r['engine'] = 'api'
             x = ST.test_site(s)
         elif s['type'] == 3:
             api = str(s['api']).split('?')[0].lower()
+            if api.startswith('csp_'):
+                r['engine'] = 'csp'; r['skip'] = True; r['note'] = '影视仓 dex 内置爬虫，模拟环境不跑'
+                return r
             if api.endswith('.py'):
                 r['engine'] = 'py'
                 x = SS.process_py(s)
@@ -87,19 +98,28 @@ def main():
     if err:
         print('多仓加载失败:', err); sys.exit(2)
     print(f"[{time.strftime('%H:%M:%S')}] 多仓加载 OK: {len(info['entries'])} 个仓, storeHouse={info['has_storehouse']}")
-    # 影视仓多仓：逐仓加载（一般只会显示仓列表）
+    # 影视仓多仓：逐仓加载，全部仓的站点去重后统一测
     repo_results = []
-    sites_all = []
+    site_map = {}
+    site_order = []
     for name, url in info['entries']:
         cfg = load_single(url, args.fallback_single)
         ok = bool(cfg and cfg.get('sites'))
-        repo_results.append({'name': name, 'url': url, 'ok': ok, 'sites': len(cfg['sites']) if ok else 0})
+        entry = {'name': name, 'url': url, 'ok': ok, 'sites': len(cfg['sites']) if ok else 0}
         print(f"  仓: {name} -> {'OK' if ok else 'FAIL'} sites={len(cfg['sites']) if ok else 0}")
         if ok and cfg.get('sites'):
-            sites_all = cfg['sites']
+            keys = []
+            for s in cfg['sites']:
+                k = site_key(s)
+                keys.append(k)
+                if k not in site_map:
+                    site_map[k] = s; site_order.append(k)
+            entry['keys'] = keys
+        repo_results.append(entry)
+    sites_all = [site_map[k] for k in site_order]
     if not sites_all:
         print('没有可测站点'); sys.exit(2)
-    print(f"[{time.strftime('%H:%M:%S')}] 单仓站点 {len(sites_all)}，开始全链路模拟测试（workers={args.workers}）", flush=True)
+    print(f"[{time.strftime('%H:%M:%S')}] 多仓共 {sum(r['sites'] for r in repo_results)} 站（去重 {len(sites_all)}），开始全链路模拟测试（workers={args.workers}）", flush=True)
     results = []
     lock = threading.Lock(); done = 0
     with ThreadPoolExecutor(args.workers) as ex:
@@ -111,11 +131,21 @@ def main():
                 if done % 10 == 0:
                     okn = sum(1 for x in results if x['ok'])
                     print(f"  {done}/{len(sites_all)} ok={okn} {time.time()-t0:.0f}s", flush=True)
-    order = {s['name']: i for i, s in enumerate(sites_all)}
-    results.sort(key=lambda r: order.get(r['name'], 999))
-    okn = sum(1 for r in results if r['ok'])
-    by_engine = {}
+    pos = {k: i for i, k in enumerate(site_order)}
+    results.sort(key=lambda r: pos.get(tuple(r.get('key') or ()), 999))
     for r in results:
+        r.pop('key', None)
+    ok_idx = {i: (None if r.get('skip') else r['ok']) for i, r in enumerate(results)}
+    for entry in repo_results:
+        keys = entry.pop('keys', None) or []
+        entry['ok_sites'] = sum(1 for k in keys if ok_idx.get(pos.get(k)) is True)
+        entry['skipped_sites'] = sum(1 for k in keys if ok_idx.get(pos.get(k)) is None)
+        entry['unique_sites'] = len(set(keys))
+    tested = [r for r in results if not r.get('skip')]
+    skipped = [r for r in results if r.get('skip')]
+    okn = sum(1 for r in tested if r['ok'])
+    by_engine = {}
+    for r in tested:
         e = r.get('engine') or 'other'
         d = by_engine.setdefault(e, {'ok': 0, 'fail': 0})
         d['ok' if r['ok'] else 'fail'] += 1
@@ -124,14 +154,15 @@ def main():
         'simulator': '影视仓环境模拟 (多仓→单仓→站点 全链路)',
         'elapsed_s': round(time.time() - t0, 1),
         'multi': {'entries': len(info['entries']), 'has_storehouse': info['has_storehouse'], 'repos': repo_results},
-        'sites_total': len(results), 'ok': okn, 'fail': len(results) - okn,
+        'sites_total': len(results), 'skipped': len(skipped), 'tested': len(tested),
+        'ok': okn, 'fail': len(tested) - okn,
         'by_engine': by_engine,
         'results': results,
     }
     (BASE / 'docs/ysc_report.json').write_text(json.dumps(report, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(f"[{time.strftime('%H:%M:%S')}] 完成: {okn}/{len(results)} 全链路通过, 引擎 {by_engine}, 耗时 {report['elapsed_s']}s")
+    print(f"[{time.strftime('%H:%M:%S')}] 完成: {okn}/{len(tested)} 全链路通过（另跳过 {len(skipped)} 个 csp 内置站）, 引擎 {by_engine}, 耗时 {report['elapsed_s']}s")
     for r in results:
-        if not r['ok']:
+        if not r['ok'] and not r.get('skip'):
             print('   FAIL', r['name'][:20], r['type'], r.get('note', ''))
     if not args.no_push:
         import subprocess

@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""生成「影视仓」风格多仓线路 v2。
+
+- 结构 = 电视原线路的 13 个顶层字段与顺序（logo, spider, warningText, wallpaper, danmaku,
+  sites, parses, flags, doh, rules, lives, ijk, ads），站点字段也在同一套里。
+- 内容 = 我们自己的：52 个精选站 + 我们聚合去重的 parses / lives / flags + 自写的 doh / rules /
+  ads / ijk / logo / warningText；并收编他线路里可用且更新勤快的站（csp_* 与 .py/.js 等），
+  这些站按需带上各自的 jar（顶层 spider 用他的爬虫库 dex，否则 csp_* 和 JS 站没有类可用）。
+- 公共的 app 本地协议字段 wallpaper / danmaku 保留影视仓的本地代理格式。
+"""
+import json
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+OUT = BASE / 'docs/ysc'
+PUBLIC_BASE = 'https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc'
+
+TOP_ORDER = ['logo', 'spider', 'warningText', 'wallpaper', 'danmaku', 'sites',
+             'parses', 'flags', 'doh', 'rules', 'lives', 'ijk', 'ads']
+SITE_FIELD_ORDER = ['key', 'name', 'type', 'api', 'searchable', 'quickSearch',
+                    'filterable', 'changeable', 'style', 'ext', 'playerType', 'timeout',
+                    'jar', 'gridview']
+WARNING_TEXT = ('多仓线路提示:\n'
+                '📢 全自动聚合 · 每日探活测速 \n'
+                '📢 接口永久免费 切勿贩卖')
+
+# 他线路里这几类站点不收：公告/配置/工具入口，以及 jar 校验已失效的柠檬
+SKIP_HIS = {
+    '📢多仓线路', '📢❤1206更新❤', '🐲配置｜中心', '❤配置｜中心', '🛒本地包更新',
+    '📢手机｜推送', '🚤本地｜视频', '📢接口软件永远免费', '📢长期维护切勿贩卖',
+}
+
+DOH = [
+    {'name': '阿里DNS', 'url': 'https://dns.alidns.com/dns-query', 'ips': ['223.5.5.5', '223.6.6.6']},
+    {'name': 'DNSPod', 'url': 'https://doh.pub/dns-query', 'ips': ['119.29.29.29', '1.12.12.12']},
+    {'name': 'Cloudflare', 'url': 'https://cloudflare-dns.com/dns-query', 'ips': ['1.1.1.1', '1.0.0.1']},
+    {'name': 'Google', 'url': 'https://dns.google/dns-query', 'ips': ['8.8.8.8', '8.8.4.4']},
+    {'name': 'AdGuard', 'url': 'https://dns.adguard-dns.com/dns-query', 'ips': ['94.140.14.14', '94.140.15.15']},
+]
+
+RULES = [
+    {'name': '磁力广告词', 'hosts': ['magnet'],
+     'regex': ['请访问', '請訪問', '最新地址', '发布页', '永久地址', '收藏本站', '防走失', '广告', '推广']},
+    {'name': '网页弹窗广告', 'hosts': [], 'regex': ['window.open(', 'location.href="http']},
+]
+
+ADS = [
+    'cnzz.com', 's23.cnzz.com', 'z3.cnzz.com', 'www.google-analytics.com', 'googletagmanager.com',
+    'doubleclick.net', 'googleadservices.com', 'pos.baidu.com', 'hm.baidu.com', 'cpro.baidu.com',
+    'afd.baidu.com', 'eclick.baidu.com', 'ads.uc.cn', 'ad.xiaomi.com', 'ad1.xiaomi.com', 'ads.mi.com',
+    'api.ad.xiaomi.com', 'ad.qq.com', 'ads.qq.com', 'gdt.qq.com', 'e.qq.com', 'ad.weibo.com',
+    'ads.sina.com.cn', 'ad.sina.com.cn', 'af.ad.qq.com', 'mm.ad.qq.com', 'ads.toutiao.com',
+    'ad.toutiao.com', 'pangle.io', 'i.snssdk.com', 'v1.p.pstatp.com', 'ad.oceanengine.com',
+    'ad.m.iqiyi.com', 't7z.cupid.iqiyi.com', 'ads.youku.com', 'ad.api.3g.youku.com', 'ad.ykimg.com',
+    'ads.mgtv.com', 'ad.hunantv.com', 'ad.hismarttv.com', 'ads.letv.com', 'ad.letv.com', 'g3.letv.com',
+    'ads.bilibili.com', 'cm.bilibili.com', 'ad7.bilibili.com', 'ads.csdn.net', 'ads.ali213.net',
+    'ads.comsenz.com', 'ads.17173.com', 'ad.duowan.com', 'ads.3dmgame.com', 'adservice.google.com',
+    'pagead2.googlesyndication.com', 'www.googletagservices.com', 'pixel.facebook.com',
+    'an.facebook.com', 'analytics.tiktok.com', 'ads.tiktok.com', 'ads.linkedin.com', 'ads.twitter.com',
+    'static.ads-twitter.com',
+]
+
+IJK = [
+    {'group': '软解码', 'options': [
+        {'category': 4, 'name': 'opensles', 'value': '0'},
+        {'category': 4, 'name': 'overlay-format', 'value': '842225234'},
+        {'category': 4, 'name': 'framedrop', 'value': '1'},
+        {'category': 4, 'name': 'soundtouch', 'value': '1'},
+        {'category': 4, 'name': 'start-on-prepared', 'value': '1'},
+        {'category': 1, 'name': 'http-detect-range-support', 'value': '1'},
+        {'category': 1, 'name': 'fflags', 'value': 'fastseek'},
+        {'category': 2, 'name': 'skip_loop_filter', 'value': '48'},
+        {'category': 4, 'name': 'reconnect', 'value': '1'},
+        {'category': 4, 'name': 'enable-accurate-seek', 'value': '0'},
+        {'category': 4, 'name': 'mediacodec', 'value': '0'},
+        {'category': 4, 'name': 'mediacodec-auto-rotate', 'value': '0'},
+        {'category': 4, 'name': 'mediacodec-handle-resolution-change', 'value': '0'},
+        {'category': 4, 'name': 'max-buffer-size', 'value': '52428800'}]},
+    {'group': '硬解码', 'options': [
+        {'category': 4, 'name': 'opensles', 'value': '0'},
+        {'category': 4, 'name': 'overlay-format', 'value': '842225234'},
+        {'category': 4, 'name': 'framedrop', 'value': '1'},
+        {'category': 4, 'name': 'soundtouch', 'value': '1'},
+        {'category': 4, 'name': 'start-on-prepared', 'value': '1'},
+        {'category': 1, 'name': 'http-detect-range-support', 'value': '1'},
+        {'category': 1, 'name': 'fflags', 'value': 'fastseek'},
+        {'category': 2, 'name': 'skip_loop_filter', 'value': '48'},
+        {'category': 4, 'name': 'reconnect', 'value': '1'},
+        {'category': 4, 'name': 'enable-accurate-seek', 'value': '0'},
+        {'category': 4, 'name': 'mediacodec', 'value': '1'},
+        {'category': 4, 'name': 'mediacodec-auto-rotate', 'value': '1'},
+        {'category': 4, 'name': 'mediacodec-handle-resolution-change', 'value': '1'},
+        {'category': 4, 'name': 'max-buffer-size', 'value': '52428800'}]},
+]
+
+GROUPS = [
+    ('main', '⭐ 无黄高速精选 · 主仓 · {n}站', None),           # None = 合并后的全部站点
+    ('live', '📺 直播·栏目 · {n}站', 'pro-live.json'),
+    ('audio', '🎧 听书·音乐 · {n}站', 'pro-audio.json'),
+    ('kids', '🧒 少儿 · {n}站', 'pro-kids.json'),
+    ('vod', '🎬 影视点播 · {n}站', 'pro-vod.json'),
+]
+
+
+def norm_url(u):
+    return str(u or '').strip().rstrip('/')
+
+
+MIRROR = json.loads((BASE / 'state/ysc_mirror.json').read_text(encoding='utf-8'))
+
+
+def mirror_jar(jar):
+    """把站点 jar 字段换成我们自己主机镜像后的地址（按 md5 对应）"""
+    if not jar:
+        return jar
+    parts = str(jar).split(';md5;')
+    md5 = (parts[1] if len(parts) > 1 else '').strip().lower()
+    f = MIRROR.get('by_md5', {}).get(md5)
+    if f:
+        return f'{PUBLIC_BASE}/{f};md5;{md5}'
+    return jar
+
+
+def clean_site(s):
+    out = {}
+    for k in SITE_FIELD_ORDER:
+        if k in s and s[k] not in (None, ''):
+            out[k] = s[k]
+    for k in ('searchable', 'quickSearch', 'filterable', 'changeable'):
+        if k in out:
+            try:
+                out[k] = int(out[k] or 0)
+            except Exception:
+                pass
+    if out.get('jar'):
+        out['jar'] = mirror_jar(out['jar'])
+    return out
+
+
+def our_parses_lives_flags():
+    """从我们自己的聚合产物里合并去重 parses / lives / flags"""
+    import glob
+    pro = json.loads((BASE / 'docs/pro.json').read_text(encoding='utf-8'))
+    parses, lives, flags = [], [], []
+    seen_p, seen_l, seen_f = set(), set(), set()
+
+    def add_p(x):
+        if not isinstance(x, dict) or not x.get('url'):
+            return
+        t = x.get('type')
+        try:
+            t = int(t)
+        except Exception:
+            t = 0
+        k = (str(x.get('name') or ''), t, norm_url(x.get('url')))
+        if k in seen_p:
+            return
+        seen_p.add(k)
+        x = dict(x); x['type'] = t
+        parses.append(x)
+
+    def add_l(x):
+        if not isinstance(x, dict) or not x.get('url'):
+            return
+        k = (norm_url(x.get('url')), str(x.get('name') or ''))
+        if k in seen_l:
+            return
+        seen_l.add(k); lives.append(x)
+
+    def add_f(x):
+        k = str(x).strip().lower()
+        if not k or k in seen_f:
+            return
+        seen_f.add(k); flags.append(x)
+
+    for x in pro.get('parses') or []:
+        add_p(x)
+    for x in pro.get('lives') or []:
+        add_l(x)
+    for x in pro.get('flags') or []:
+        add_f(x)
+    for f in glob.glob(str(BASE / 'docs/repo/*.json')):
+        try:
+            d = json.loads(Path(f).read_text(encoding='utf-8'))
+        except Exception:
+            continue
+        for x in d.get('parses') or []:
+            add_p(x)
+        for x in d.get('lives') or []:
+            add_l(x)
+        for x in d.get('flags') or []:
+            add_f(x)
+    return parses, lives, flags
+
+
+def main():
+    tpl_his = json.loads((BASE / 'state/ysc_his_line.json').read_text(encoding='utf-8'))
+    his_top = list(tpl_his.keys())
+    his_sites = tpl_his.get('sites') or []
+    _sp = MIRROR.get('spider') or {}
+    his_spider = (f"{PUBLIC_BASE}/{_sp['file']};md5;{_sp['md5']}" if _sp else (tpl_his.get('spider') or ''))
+    his_fields = {k for s in his_sites for k in s.keys()}
+
+    our = json.loads((BASE / 'docs/pro.json').read_text(encoding='utf-8'))
+    our_sites = [clean_site(s) for s in our.get('sites') or []]
+    parses, lives, flags = our_parses_lives_flags()
+
+    # 收编他线路里的站点（去掉公告/工具入口，按 key 去重）
+    used_keys = {s.get('key') for s in our_sites}
+    his_added = []
+    for s in his_sites:
+        if s.get('name') in SKIP_HIS:
+            continue
+        c = clean_site(s)
+        k = c.get('key')
+        if not k or k in used_keys:
+            base = k or 'his'
+            i = 2
+            while f'{base}_{i}' in used_keys:
+                i += 1
+            c['key'] = f'{base}_{i}'
+        used_keys.add(c['key'])
+        his_added.append(c)
+
+    all_sites = our_sites + his_added
+    tpl = {
+        'logo': f'{PUBLIC_BASE}/logo.png',
+        'spider': his_spider,
+        'warningText': WARNING_TEXT,
+        'wallpaper': 'http://127.0.0.1:9978/proxy?do=wallpaper',
+        'danmaku': 'http://127.0.0.1:9978/proxy?do=danmaku&name={{name}}&episode={{episode}}'.replace('{{', '{').replace('}}', '}'),
+        'parses': parses,
+        'flags': flags,
+        'doh': DOH,
+        'rules': RULES,
+        'lives': lives,
+        'ijk': IJK,
+        'ads': ADS,
+    }
+
+    def build(sites):
+        cfg = {}
+        for k in TOP_ORDER:
+            cfg[k] = sites if k == 'sites' else tpl.get(k)
+        return cfg
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    multi_urls, multi_store, summary = [], [], []
+    # 分组仓：按我们 52 站的四个分组输出；主仓 = 全部合并站点
+    for slug, label_tpl, src in GROUPS:
+        if src is None:
+            sites = all_sites
+        else:
+            src_cfg = json.loads((BASE / 'docs' / src).read_text(encoding='utf-8'))
+            sites = [clean_site(s) for s in src_cfg.get('sites') or []]
+        cfg = build(sites)
+        fp = OUT / f'{slug}.json'
+        fp.write_text(json.dumps(cfg, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        label = label_tpl.format(n=len(sites))
+        url = f'{PUBLIC_BASE}/{slug}.json'
+        multi_urls.append({'name': label, 'url': url})
+        multi_store.append({'sourceName': label, 'sourceUrl': url})
+        summary.append((slug, label, len(sites), fp.stat().st_size))
+
+    multi = {'urls': multi_urls, 'storeHouse': multi_store}
+    (OUT / 'multi.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+    # —— 结构校验 ——
+    main_cfg = json.loads((OUT / 'main.json').read_text(encoding='utf-8'))
+    top_same = list(main_cfg.keys()) == his_top
+    site_fields = {k for s in main_cfg['sites'] for k in s.keys()}
+    extra = site_fields - his_fields
+    print('顶层字段顺序一致:', top_same)
+    print('站点总数: 我们 %d + 他 %d = %d' % (len(our_sites), len(his_added), len(all_sites)))
+    print('站点字段: 多出原线路没有的 =', sorted(extra), '| 未使用 =', sorted(his_fields - site_fields))
+    print('内容规模: parses %d (他 23), lives %d (他 1), flags %d (他 33), doh %d, rules %d, ads %d, ijk %d组'
+          % (len(parses), len(lives), len(flags), len(DOH), len(RULES), len(ADS), len(IJK)))
+    for row in summary:
+        print('  %-6s %-24s %3d 站 %7d B' % row)
+    chk = {
+        'top_order_same': top_same,
+        'our_top_keys': list(main_cfg.keys()),
+        'his_top_keys': his_top,
+        'sites_ours': len(our_sites), 'sites_from_his': len(his_added), 'sites_total': len(all_sites),
+        'site_fields_our': sorted(site_fields), 'site_fields_extra': sorted(extra),
+        'site_fields_not_used': sorted(his_fields - site_fields),
+        'content': {'parses': len(parses), 'lives': len(lives), 'flags': len(flags),
+                    'doh': len(DOH), 'rules': len(RULES), 'ads': len(ADS), 'ijk_groups': len(IJK)},
+        'his_content': {'parses': len(tpl_his.get('parses') or []), 'lives': len(tpl_his.get('lives') or []),
+                        'flags': len(tpl_his.get('flags') or []), 'ads': len(tpl_his.get('ads') or [])},
+        'groups': [{'slug': a, 'label': b, 'sites': c, 'bytes': e} for a, b, c, e in summary],
+    }
+    (OUT / 'structure_check.json').write_text(json.dumps(chk, ensure_ascii=False, indent=1), encoding='utf-8')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
