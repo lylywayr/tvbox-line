@@ -1,0 +1,80 @@
+{
+ "updated_at": "2026-12-16 23:21:30",
+ "tried": {
+  "https://api.yzzy-api.com/inc/apijson.php": {
+   "name": "1080影院",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  },
+  "https://api.wujinapi.cc/api.php/provide/vod": {
+   "name": "213ms我的 无尽CC",
+   "ok": true,
+   "kbps": 3509,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 0
+  },
+  "https://api.ffzyapi.com/api.php/provide/vod/": {
+   "name": "3-非凡",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  },
+  "https://360zy.com/api.php/provide/vod": {
+   "name": "360影院",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  },
+  "http://ffzy3.tv/api.php/provide/vod/": {
+   "name": "6-非凡",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  },
+  "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/": {
+   "name": "IK",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  },
+  "https://api.okzyw.net/api.php/provide/vod/?ac=list": {
+   "name": "OK资源┃刺桐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  },
+  "https://apilsbzy1.com/api.php/provide/vod/at/json": {
+   "name": "[137ms|zy] 🍊色逼",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797463272.9045548,
+   "checked": "2026-12-16",
+   "fails": 1
+  }
+ },
+ "accepted": [
+  {
+   "key": "xp_77bcc5ad",
+   "name": "213ms我的 无尽CC",
+   "type": 1,
+   "api": "https://api.wujinapi.cc/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  }
+ ]
+}

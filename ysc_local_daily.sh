@@ -18,6 +18,9 @@ python3 sim_ysc.py --multi docs/ysc/repo.json --no-push --workers 6 || true
 cat docs/ysc/main.json | ubuntu 'cat > /tmp/sp/main.json'
 ubuntu 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64; cd ~/spider-jvm-test && timeout 300 ~/android-build/gradle/gradle-8.10.2/bin/gradle --no-daemon cleanTest test --tests SpiderTest.testAll > /tmp/spall.log 2>&1; cat /tmp/sp/csp_report.json' > docs/ysc/csp_report.json 2>/dev/null || true
 
+# 3.5) 自动扩充（从大候选池试一批新候选）
+python3 ysc_expand.py --limit 24 || true
+
 # 4) 动态开关 + 重建影视仓风格线路
 python3 ysc_daily.py --sim docs/ysc_report.json --csp docs/ysc/csp_report.json || true
 python3 build_ysc.py || true

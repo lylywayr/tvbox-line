@@ -116,6 +116,17 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 修法：`SpiderTest.testAll` 开头 `Security.removeProvider("Conscrypt")`（只删 Conscrypt，**别删 SunJSSE**，否则 getDefault 为 null 更糟）。修完 GH csp = 74/87 与本地一致。
 - Robolectric 下载 android-all-instrumented 会在 GH 上撞 maven central 429 → build.gradle 里 `robolectric.dependency.repo.url=https://maven.aliyun.com/repository/public`。
 
+### 5.0 自动扩充（ysc_expand.py）
+
+- 每天从大候选池 `docs/config.json`（~1500 站，来自每日聚合）里挑 **24 个没试过** 的候选做体检（sim 的 run_site）：
+  - 候选条件：type0/1（http 接口）或 type3 且 api 以 .py/.js 结尾（`csp_*` 不测）；过 curate 的成人/外网词；与主仓不重名/不重 api/不重品牌。
+  - 每个 api 只试一次；失败 7 天后可重试（--retry-days）；通过的不再试。排序 type1 接口优先 → type0 → 爬虫。
+  - 通过 → 追加进 `state/ysc_expand.json` 的 `accepted[]`（key=`xp_<md5前8位>`）；`build_ysc.py` 把它拼进主仓（结构校验里 `sites_auto`）。
+  - 进入主仓后照常每天体检，受 ysc_daily 管：连挂 2 天 → excluded 滤掉；又好了 → 自动复出。
+  - 状态：`state/ysc_expand.json` = `{updated_at, tried:{api:{name,ok,kbps,ts,checked,fails}}, accepted:[site...]}`（accepted 默认上限 80）。
+- workflow 顺序：sim 体检 → csp 体检 → **ysc_expand** → ysc_daily → build_ysc → commit（含 state/ysc_expand.json）。
+- 本地 `ysc_local_daily.sh` 里也调 ysc_expand（--limit 24）。
+
 ## 5.1 本地每日线：ysc_local_daily.sh
 
 - 文件 `/opt/tvbox-auto/ysc_local_daily.sh`（已加沙箱 crontab：`40 5 * * * /opt/tvbox-auto/ysc_local_daily.sh`，日志 `logs/ysc_local_YYYY-MM-DD.log`）。

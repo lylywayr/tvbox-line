@@ -90,6 +90,11 @@ jobs:
           gradle --no-daemon cleanTest test --tests SpiderTest.testAll
           cp /tmp/sp/csp_report.json "$GITHUB_WORKSPACE/docs/ysc/csp_report.json" || true
 
+      - name: Expand (new candidates from pool)
+        env:
+          DRPY_HOME: /tmp/drpy-node
+        run: python3 ysc_expand.py --limit 24
+
       - name: Dynamic switch (health -> excluded -> rebuild)
         run: |
           python3 ysc_daily.py --sim docs/ysc_report.json --csp docs/ysc/csp_report.json
@@ -100,7 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/ysc docs/ysc_report.json state/ysc_health.json state/ysc_excluded.json 2>/dev/null || true
+          git add docs/ysc docs/ysc_report.json state/ysc_health.json state/ysc_excluded.json state/ysc_expand.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: ysc health $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do

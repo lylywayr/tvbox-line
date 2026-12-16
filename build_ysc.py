@@ -231,6 +231,29 @@ def main():
         his_added.append(c)
 
     all_sites = DOUBAN_SITES + our_sites + his_added
+
+    # 自动扩充：ysc_expand.py 试出来通过的候选（state/ysc_expand.json -> accepted[]）
+    try:
+        _acc = json.loads((BASE / 'state/ysc_expand.json').read_text(encoding='utf-8')).get('accepted') or []
+    except Exception:
+        _acc = []
+    n_auto = 0
+    if _acc:
+        _names = {x.get('name') for x in all_sites}
+        _used = {x.get('key') for x in all_sites}
+        for s in _acc:
+            c = clean_site(s)
+            if not c.get('name') or c.get('name') in _names:
+                continue
+            k = c.get('key') or 'xp'
+            if k in _used:
+                i = 2
+                while f'{k}_{i}' in _used:
+                    i += 1
+                k = f'{k}_{i}'
+                c['key'] = k
+            _used.add(k); _names.add(c['name'])
+            all_sites.append(c); n_auto += 1
     tpl = {
         'logo': f'{PUBLIC_BASE}/logo.png',
         'spider': his_spider,
@@ -291,7 +314,7 @@ def main():
     site_fields = {k for s in main_cfg['sites'] for k in s.keys()}
     extra = site_fields - his_fields
     print('顶层字段顺序一致:', top_same)
-    print('站点总数: 我们 %d + 他 %d = %d' % (len(our_sites), len(his_added), len(all_sites)))
+    print('站点总数: 我们 %d + 他 %d + 自动扩充 %d = %d' % (len(our_sites), len(his_added), n_auto, len(all_sites)))
     print('站点字段: 多出原线路没有的 =', sorted(extra), '| 未使用 =', sorted(his_fields - site_fields))
     print('内容规模: parses %d (他 23), lives %d (他 1), flags %d (他 33), doh %d, rules %d, ads %d, ijk %d组'
           % (len(parses), len(lives), len(flags), len(DOH), len(RULES), len(ADS), len(IJK)))
@@ -301,7 +324,7 @@ def main():
         'top_order_same': top_same,
         'our_top_keys': list(main_cfg.keys()),
         'his_top_keys': his_top,
-        'sites_ours': len(our_sites), 'sites_from_his': len(his_added), 'sites_total': len(all_sites),
+        'sites_ours': len(our_sites), 'sites_from_his': len(his_added), 'sites_auto': n_auto, 'sites_total': len(all_sites),
         'excluded': sorted(excluded),
         'site_fields_our': sorted(site_fields), 'site_fields_extra': sorted(extra),
         'site_fields_not_used': sorted(his_fields - site_fields),
