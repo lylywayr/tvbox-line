@@ -126,8 +126,22 @@ def main():
     (docs / 'pro.json').write_text(json.dumps(pack(out, 'pro'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (docs / 'pro-api.json').write_text(json.dumps(pack(api_sites, 'api'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (docs / 'pro-spider.json').write_text(json.dumps(pack(spider_sites, 'spider'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    def _cls(n):
+        if any(k in n for k in ('少儿', '儿童', '兔小贝')): return 'kids'
+        if any(k in n for k in ('听书', '声阅', 'ximalaya', 'A8音乐', '蜻蜓FM', '音乐', '音频')): return 'audio'
+        if any(k in n for k in ('央视', '直播', '栏目', 'b站', '哔哩', '综艺')): return 'live'
+        return 'vod'
+    groups = {'vod': [], 'live': [], 'audio': [], 'kids': []}
+    for s in out:
+        groups[_cls(s['name'])].append(s)
+    labels = {'vod': '🎬 影视点播', 'live': '📺 直播·栏目', 'audio': '🎧 听书·音乐', 'kids': '🧒 少儿'}
+    for k, arr in groups.items():
+        (docs / f'pro-{k}.json').write_text(json.dumps(pack(arr, k), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     multi = {'urls': [
-        {'name': f'⭐ 无黄高速精选 · 总仓 · {len(out)}站', 'url': f'{PUBLIC}/pro.json'},
+        {'name': f'⭐ 推荐 · 总仓 · {len(out)}站', 'url': f'{PUBLIC}/pro.json'},
+    ] + [
+        {'name': f'{labels[k]} · {len(groups[k])}站', 'url': f'{PUBLIC}/pro-{k}.json'}
+        for k in ('live', 'audio', 'kids', 'vod') if groups[k]
     ]}
     multi['storeHouse'] = [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in multi['urls']]
     (docs / 'multi-pro.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
