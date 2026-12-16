@@ -771,7 +771,7 @@ def main():
         urls.append({'name': f"{i+1}. {label} · {len(r['sites'])}站", 'url': rurl})
         repo_stats.append({'name': label, 'url': rurl, 'sites': len(r['sites']), 'alive': r['alive_pub']})
         kept += 1
-    files['multi.json'] = json.dumps({'urls': urls}, ensure_ascii=False, separators=(',', ':'))
+    files['multi.json'] = json.dumps({'urls': urls, 'storeHouse': [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in urls]}, ensure_ascii=False, separators=(',', ':'))
 
     stat = {'alive': 0, 'builtin': 0, 'dead': 0, 'grace': 0}
     for r in repos:

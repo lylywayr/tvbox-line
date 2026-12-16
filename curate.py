@@ -112,6 +112,7 @@ def main():
     multi = {'urls': [
         {'name': f'⭐ 无黄高速精选 · 总仓 · {len(out)}站', 'url': f'{PUBLIC}/pro.json'},
     ]}
+    multi['storeHouse'] = [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in multi['urls']]
     (docs / 'multi-pro.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     stats = {
         'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
