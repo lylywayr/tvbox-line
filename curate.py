@@ -124,6 +124,16 @@ def main():
     for s in out:
         s['searchable'] = 1
         s['quickSearch'] = 1
+    # 站点分类回填（对齐 sylvan97/tvbox-hub 做法：全站带 categories）
+    catf = BASE / 'state' / 'categories.json'
+    cats = {}
+    if catf.exists():
+        try: cats = json.loads(catf.read_text())
+        except Exception: cats = {}
+    for s in out:
+        c = cats.get(s['name'])
+        if c and not s.get('categories'):
+            s['categories'] = c[:12]
     api_sites = [s for s, r in zip(out, chosen) if s['type'] in (0, 1)]
     spider_sites = [s for s, r in zip(out, chosen) if s['type'] == 3]
     docs = BASE / 'docs'
