@@ -252,6 +252,15 @@ def main():
             cfg[k] = sites if k == 'sites' else tpl.get(k)
         return cfg
 
+    # 每日动态开关：读 state/ysc_excluded.json（ysc_daily.py 维护），命中的站点不进主仓
+    excluded = set()
+    try:
+        excluded = set(json.loads((BASE / 'state/ysc_excluded.json').read_text(encoding='utf-8')).get('excluded') or [])
+    except Exception:
+        pass
+    if excluded:
+        all_sites = [s for s in all_sites if s.get('name') not in excluded]
+
     OUT.mkdir(parents=True, exist_ok=True)
     multi_urls, multi_store, summary = [], [], []
     # 分组仓：按我们 52 站的四个分组输出；主仓 = 全部合并站点
@@ -260,7 +269,7 @@ def main():
             sites = all_sites
         else:
             src_cfg = json.loads((BASE / 'docs' / src).read_text(encoding='utf-8'))
-            sites = [clean_site(s) for s in src_cfg.get('sites') or []]
+            sites = [clean_site(s) for s in src_cfg.get('sites') or [] if s.get('name') not in excluded]
         cfg = build(sites)
         fp = OUT / f'{slug}.json'
         fp.write_text(json.dumps(cfg, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
@@ -293,6 +302,7 @@ def main():
         'our_top_keys': list(main_cfg.keys()),
         'his_top_keys': his_top,
         'sites_ours': len(our_sites), 'sites_from_his': len(his_added), 'sites_total': len(all_sites),
+        'excluded': sorted(excluded),
         'site_fields_our': sorted(site_fields), 'site_fields_extra': sorted(extra),
         'site_fields_not_used': sorted(his_fields - site_fields),
         'content': {'parses': len(parses), 'lives': len(lives), 'flags': len(flags),

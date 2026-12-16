@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""每日动态开关：读两份体检报告（sim 模拟 + csp JVM），更新健康状态与排除名单。
+
+规则：
+- 报告里 ok → fails=0，并把它从排除名单拿出来（复出）
+- 报告里 fail → fails += 1
+- skip（cisp_* 在模拟器里被跳过）→ 忽略
+- 报告里没有的站 → 不动
+- fails >= FAIL_DAYS（默认 2）→ 进 state/ysc_excluded.json，build_ysc 会把它从主仓剔掉
+- 兜底：报告为空 / ok 比例太低（< --min-ok-ratio）→ 不改状态，直接退出
+
+状态：state/ysc_health.json
+  {"updated_at": "...", "fail_days": 2, "sites": {"<name>": {"fails": n, "ok": bool, "kbps": x, "checked_at": "..."}}}
+输出：state/ysc_excluded.json
+  {"updated_at": "...", "excluded": ["<name>", ...]}
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+STATE = BASE / 'state'
+
+
+def load_json(p, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding='utf-8'))
+    except Exception:
+        return default
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--sim', default=str(BASE / 'docs/ysc_report.json'))
+    ap.add_argument('--csp', default=str(BASE / 'docs/ysc/csp_report.json'))
+    ap.add_argument('--state', default=str(STATE / 'ysc_health.json'))
+    ap.add_argument('--excluded', default=str(STATE / 'ysc_excluded.json'))
+    ap.add_argument('--fail-days', type=int, default=2)
+    ap.add_argument('--min-ok-ratio', type=float, default=0.25)
+    args = ap.parse_args()
+
+    sim = load_json(args.sim) or {}
+    csp = load_json(args.csp) or []
+    if not isinstance(csp, list):
+        csp = []
+
+    results = {}  # name -> {'ok': bool, 'kbps': float|None, 'src': 'sim'|'csp'}
+    tested = 0
+    for r in (sim.get('results') or []):
+        if not isinstance(r, dict) or r.get('skip'):
+            continue
+        nm = r.get('name')
+        if not nm:
+            continue
+        tested += 1
+        results[nm] = {'ok': bool(r.get('ok')), 'kbps': r.get('kbps'), 'src': 'sim'}
+    for r in csp:
+        if not isinstance(r, dict):
+            continue
+        nm = r.get('name')
+        if not nm:
+            continue
+        tested += 1
+        results[nm] = {'ok': bool(r.get('ok')), 'kbps': None, 'src': 'csp'}
+
+    okn = sum(1 for v in results.values() if v['ok'])
+    ratio = (okn / tested) if tested else 0.0
+    print(f'[ysc_daily] 体检结果: tested={tested} ok={okn} ratio={ratio:.2%}')
+    if tested < 20 or ratio < args.min_ok_ratio:
+        print(f'[ysc_daily] 报告不足或通过率过低（< {args.min_ok_ratio:.0%}），本次不改状态（兜底保留上一版）')
+        return 0
+
+    st = load_json(args.state) or {}
+    sites = st.get('sites') or {}
+    now = time.strftime('%Y-%m-%d %H:%M:%S')
+
+    for nm, res in results.items():
+        ent = sites.get(nm) or {'fails': 0}
+        if res['ok']:
+            ent['fails'] = 0
+            ent['ok'] = True
+            if res.get('kbps') is not None:
+                ent['kbps'] = res.get('kbps')
+        else:
+            ent['fails'] = int(ent.get('fails') or 0) + 1
+            ent['ok'] = False
+        ent['checked_at'] = now
+        ent['src'] = res['src']
+        sites[nm] = ent
+
+    excluded = sorted(nm for nm, ent in sites.items() if int(ent.get('fails') or 0) >= args.fail_days)
+    st = {'updated_at': now, 'fail_days': args.fail_days, 'sites': sites}
+    Path(args.state).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding='utf-8')
+    Path(args.excluded).write_text(json.dumps({'updated_at': now, 'excluded': excluded}, ensure_ascii=False, indent=1), encoding='utf-8')
+
+    print(f'[ysc_daily] 状态已更新: 站={len(sites)} 连续失败{args.fail_days}天被排除={len(excluded)}')
+    if excluded:
+        print('[ysc_daily] 排除名单:', ', '.join(excluded[:30]))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

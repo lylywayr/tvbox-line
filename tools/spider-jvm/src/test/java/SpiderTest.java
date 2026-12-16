@@ -13,6 +13,13 @@ import java.util.*;
 public class SpiderTest {
   @Test public void testAll() throws Exception {
     Object app = RuntimeEnvironment.getApplication();
+    // GH runner 上 Robolectric 会把 Conscrypt 设成顶层 SSL provider，而蜘蛛代码用的 JDK 套件名它不认 → 踢掉它用 SunJSSE
+    StringBuilder pv = new StringBuilder();
+    for (java.security.Provider p : java.security.Security.getProviders()) pv.append(p.getName()).append(",");
+    System.out.println("PROVIDERS " + pv);
+    for (String nm : new String[]{"Conscrypt", "AndroidOpenSSL", "SunJSSE"}) {
+      try { while (java.security.Security.getProvider(nm) != null) java.security.Security.removeProvider(nm); } catch (Exception ex) {}
+    }
     File libsDir2 = new File("/home/" + System.getProperty("user.name") + "/spider-jvm-test/libs");
     List<URL> urls = new ArrayList<>();
     urls.add(new File("/tmp/sp/spider-jvm.jar").toURI().toURL());
