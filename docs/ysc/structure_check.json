@@ -32,7 +32,7 @@
  ],
  "sites_ours": 52,
  "sites_from_his": 104,
- "sites_total": 156,
+ "sites_total": 158,
  "site_fields_our": [
   "api",
   "changeable",
@@ -69,9 +69,9 @@
  "groups": [
   {
    "slug": "main",
-   "label": "⭐ 无黄高速精选 · 主仓 · 156站",
-   "sites": 156,
-   "bytes": 194570
+   "label": "⚡ 疾风多仓 · 主仓 · 158站",
+   "sites": 158,
+   "bytes": 194786
   },
   {
    "slug": "live",

@@ -22,7 +22,7 @@ TOP_ORDER = ['logo', 'spider', 'warningText', 'wallpaper', 'danmaku', 'sites',
 SITE_FIELD_ORDER = ['key', 'name', 'type', 'api', 'searchable', 'quickSearch',
                     'filterable', 'changeable', 'style', 'ext', 'playerType', 'timeout',
                     'jar', 'gridview']
-WARNING_TEXT = ('多仓线路提示:\n'
+WARNING_TEXT = ('疾风多仓提示:\n'
                 '📢 全自动聚合 · 每日探活测速 \n'
                 '📢 接口永久免费 切勿贩卖')
 
@@ -95,8 +95,14 @@ IJK = [
         {'category': 4, 'name': 'max-buffer-size', 'value': '52428800'}]},
 ]
 
+BRAND = '⚡ 疾风多仓'
+DOUBAN_SITES = [
+    {'key': 'douban_main', 'name': BRAND + ' · 每日精选', 'type': 3, 'api': 'csp_Douban', 'searchable': 0},
+    {'key': 'douban_update', 'name': BRAND + ' · 更新公告', 'type': 3, 'api': 'csp_Douban', 'searchable': 0},
+]
+
 GROUPS = [
-    ('main', '⭐ 无黄高速精选 · 主仓 · {n}站', None),           # None = 合并后的全部站点
+    ('main', BRAND + ' · 主仓 · {n}站', None),           # None = 合并后的全部站点
     ('live', '📺 直播·栏目 · {n}站', 'pro-live.json'),
     ('audio', '🎧 听书·音乐 · {n}站', 'pro-audio.json'),
     ('kids', '🧒 少儿 · {n}站', 'pro-kids.json'),
@@ -224,7 +230,7 @@ def main():
         used_keys.add(c['key'])
         his_added.append(c)
 
-    all_sites = our_sites + his_added
+    all_sites = DOUBAN_SITES + our_sites + his_added
     tpl = {
         'logo': f'{PUBLIC_BASE}/logo.png',
         'spider': his_spider,
