@@ -17,9 +17,8 @@ public class SpiderTest {
     StringBuilder pv = new StringBuilder();
     for (java.security.Provider p : java.security.Security.getProviders()) pv.append(p.getName()).append(",");
     System.out.println("PROVIDERS " + pv);
-    for (String nm : new String[]{"Conscrypt", "AndroidOpenSSL", "SunJSSE"}) {
-      try { while (java.security.Security.getProvider(nm) != null) java.security.Security.removeProvider(nm); } catch (Exception ex) {}
-    }
+    try { while (java.security.Security.getProvider("Conscrypt") != null) java.security.Security.removeProvider("Conscrypt"); } catch (Exception ex) {}
+    try { System.out.println("AFTER-PROVIDERS " + java.security.Security.getProviders()[0].getName() + " / default-ssl=" + javax.net.ssl.SSLSocketFactory.getDefault()); } catch (Throwable t) { System.out.println("AFTER-PROVIDERS err " + t); }
     File libsDir2 = new File("/home/" + System.getProperty("user.name") + "/spider-jvm-test/libs");
     List<URL> urls = new ArrayList<>();
     urls.add(new File("/tmp/sp/spider-jvm.jar").toURI().toURL());
