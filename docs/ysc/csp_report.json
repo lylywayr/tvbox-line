@@ -3,71 +3,71 @@
   "name": "⚡ 智选多仓 · 每日精选",
   "api": "csp_Douban",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 504
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 551
  },
  {
   "name": "⚡ 智选多仓 · 更新公告",
   "api": "csp_Douban",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 210
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 275
  },
  {
   "name": "🐲玩偶｜4K弹幕",
   "api": "csp_Duopan",
   "ok": false,
-  "err": "java.lang.NoSuchMethodError: 'org.json.JSONObject com.github.catvod.spider.merge.m.s.q(java.lang.String)'",
-  "ms": 10
+  "err": "java.lang.ExceptionInInitializerError",
+  "ms": 3
  },
  {
   "name": "❤八零｜4K弹幕",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 962
+  "err": "java.lang.ExceptionInInitializerError",
+  "ms": 2
  },
  {
   "name": "💡热播｜影视",
   "api": "csp_AppRJ",
   "ok": false,
   "len": 0,
-  "ms": 637
+  "ms": 6
  },
  {
   "name": "💡农民｜影视",
   "api": "csp_Wwys",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 742
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 1624
  },
  {
   "name": "💡三六｜视频",
   "api": "csp_SP360",
   "ok": true,
   "len": 7255,
-  "ms": 5
+  "ms": 4
  },
  {
   "name": "💡骚火｜影视",
   "api": "csp_SaoHuo",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 642
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 820
  },
  {
   "name": "💡金牌｜影视",
   "api": "csp_Jpys",
   "ok": true,
   "len": 144,
-  "ms": 4256
+  "ms": 5373
  },
  {
   "name": "💡瓜子｜影视",
   "api": "csp_Gz360",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 164
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 55
  },
  {
   "name": "💡移动｜影视",
@@ -79,65 +79,65 @@
  {
   "name": "💡柠檬｜影视",
   "api": "csp_Nmvod",
-  "ok": true,
-  "len": 5519,
-  "ms": 1511
+  "ok": false,
+  "err": "java.lang.AssertionError",
+  "ms": 11
  },
  {
   "name": "💡一起┃影视",
   "api": "csp_AppYQK",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 367
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 557
  },
  {
   "name": "💡咕噜┃影视",
   "api": "csp_Gulu",
-  "ok": true,
-  "len": 7847,
-  "ms": 1232
+  "ok": false,
+  "err": "java.security.NoSuchAlgorithmException: PKIX TrustManagerFactory not available",
+  "ms": 1
  },
  {
   "name": "💡布布┃影视",
   "api": "csp_YunDuo",
-  "ok": true,
-  "len": 4025,
-  "ms": 202
+  "ok": false,
+  "err": "java.security.NoSuchAlgorithmException: PKIX TrustManagerFactory not available",
+  "ms": 1
  },
  {
   "name": "💡韩圈┃影视",
   "api": "csp_Hxq",
   "ok": true,
   "len": 4136,
-  "ms": 293
+  "ms": 347
  },
  {
   "name": "💡独播 ┃ 影视",
   "api": "csp_Duboku",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 8
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 7
  },
  {
   "name": "💡快映┃影视",
   "api": "csp_AppFox",
   "ok": false,
   "len": 2,
-  "ms": 429
+  "ms": 444
  },
  {
   "name": "💡师兄┃影视",
   "api": "csp_AppV7",
   "ok": true,
   "len": 144,
-  "ms": 1
+  "ms": 2
  },
  {
   "name": "💡星辰丨影视",
   "api": "csp_XingChen",
   "ok": true,
   "len": 190,
-  "ms": 2
+  "ms": 0
  },
  {
   "name": "💡爱看丨影视",
@@ -151,140 +151,140 @@
   "api": "csp_Web1905",
   "ok": true,
   "len": 248,
-  "ms": 2
+  "ms": 3
  },
  {
   "name": "💡蓝鸟丨APP",
   "api": "csp_AppQi",
   "ok": true,
   "len": 52,
-  "ms": 393
+  "ms": 364
  },
  {
   "name": "💡厂长丨影视",
   "api": "csp_Czsapp",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 207
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 367
  },
  {
   "name": "👑蓝鹰丨影视",
   "api": "csp_AppQi",
   "ok": true,
   "len": 52,
-  "ms": 423
+  "ms": 546
  },
  {
   "name": "👑王子丨APP",
   "api": "csp_AppGet",
   "ok": true,
   "len": 52,
-  "ms": 50
+  "ms": 53
  },
  {
   "name": "👑剧圈丨APP",
   "api": "csp_App99",
   "ok": true,
   "len": 819,
-  "ms": 1221
+  "ms": 2366
  },
  {
   "name": "👑茉莉丨APP",
   "api": "csp_AppGet",
   "ok": true,
   "len": 52,
-  "ms": 441
+  "ms": 629
  },
  {
   "name": "🎃荐片┃磁力",
   "api": "csp_JianPian",
   "ok": true,
   "len": 178,
-  "ms": 858
+  "ms": 1836
  },
  {
   "name": "🎃New6V｜磁力",
   "api": "csp_New6v",
   "ok": false,
   "len": 0,
-  "ms": 214
+  "ms": 208
  },
  {
   "name": "❤玩偶｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 360
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.PanWebShare",
+  "ms": 0
  },
  {
   "name": "❤蜡笔｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 2189
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.PanWebShare",
+  "ms": 0
  },
  {
   "name": "❤至臻｜4K",
   "api": "csp_PanWebShareHJ",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 405
+  "err": "java.lang.ExceptionInInitializerError",
+  "ms": 1
  },
  {
   "name": "❤多多｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 891
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.PanWebShare",
+  "ms": 0
  },
  {
   "name": "❤木偶｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 777
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.PanWebShare",
+  "ms": 0
  },
  {
   "name": "❤虎斑｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 6034
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.PanWebShare",
+  "ms": 0
  },
  {
   "name": "❤二小｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
-  "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 10318
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.PanWebShare",
+  "ms": 0
  },
  {
   "name": "❤盘搜｜搜索",
   "api": "csp_PanSou",
   "ok": false,
   "err": "java.lang.StackOverflowError",
-  "ms": 2
+  "ms": 8
  },
  {
   "name": "❤我的｜阿离",
   "api": "csp_PanAli",
   "ok": true,
   "len": 105,
-  "ms": 3
+  "ms": 4
  },
  {
   "name": "❤我的｜夸父",
   "api": "csp_PanQuark",
   "ok": true,
   "len": 105,
-  "ms": 2
+  "ms": 3
  },
  {
   "name": "❤我的｜UC",
   "api": "csp_PanUC",
   "ok": true,
   "len": 105,
-  "ms": 2
+  "ms": 3
  },
  {
   "name": "❤我的｜肚盘",
@@ -298,14 +298,14 @@
   "api": "csp_PanXunlei",
   "ok": true,
   "len": 105,
-  "ms": 3
+  "ms": 9
  },
  {
   "name": "🧿养生｜知识",
   "api": "csp_XBPQ",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 617
+  "err": "java.lang.AssertionError",
+  "ms": 4
  },
  {
   "name": "🧿面包｜影视",
@@ -317,23 +317,23 @@
  {
   "name": "🧿VIP｜影视",
   "api": "csp_XBPQ",
-  "ok": true,
-  "len": 144,
-  "ms": 44
+  "ok": false,
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.merge.C0.h.a",
+  "ms": 1
  },
  {
   "name": "🧿先生｜影视",
   "api": "csp_XBPQ",
-  "ok": true,
-  "len": 144,
-  "ms": 88
+  "ok": false,
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.merge.C0.h.a",
+  "ms": 0
  },
  {
   "name": "🧿韩剧｜影视",
   "api": "csp_XBPQ",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 68
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.merge.C0.h.a",
+  "ms": 0
  },
  {
   "name": "🚑急救｜教学",
@@ -347,28 +347,28 @@
   "api": "csp_Djuu",
   "ok": true,
   "len": 78,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🌸戏曲｜多多",
   "api": "csp_AppLY",
   "ok": true,
   "len": 39,
-  "ms": 325
+  "ms": 442
  },
  {
   "name": "🌸蜻蜓丨FM",
   "api": "csp_QingtingFM",
   "ok": true,
   "len": 1569,
-  "ms": 2
+  "ms": 3
  },
  {
   "name": "🌸堇夏丨听书",
   "api": "csp_TingJinxia",
   "ok": true,
   "len": 457,
-  "ms": 372
+  "ms": 469
  },
  {
   "name": "🌸博看丨听书",
@@ -389,35 +389,35 @@
   "api": "csp_Douyu",
   "ok": true,
   "len": 477,
-  "ms": 52
+  "ms": 47
  },
  {
   "name": "🅱️哔哩｜影视",
   "api": "csp_BiliYS",
   "ok": true,
   "len": 2176,
-  "ms": 220
+  "ms": 149
  },
  {
   "name": "🤣哆啦┃新番社",
   "api": "csp_XBPQ",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 68
+  "err": "java.lang.NoClassDefFoundError: Could not initialize class com.github.catvod.spider.merge.C0.h.a",
+  "ms": 0
  },
  {
   "name": "🤣赏月┃动漫",
   "api": "csp_AnimeTsukimi",
   "ok": true,
   "len": 385,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🤣巴士┃动漫",
   "api": "csp_AnimeBashi",
   "ok": true,
   "len": 160,
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "🤣吉里┃动漫",
@@ -431,181 +431,181 @@
   "api": "csp_AnimeHuazi",
   "ok": true,
   "len": 181,
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "🅰️软件┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🅰学堂┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 111
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🅰少儿┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 107
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🅰️小学┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 173
  },
  {
   "name": "🅰️初中┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 111
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 188
  },
  {
   "name": "🅰️高中┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 111
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 173
  },
  {
   "name": "🧒口才┃儿童",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 176
  },
  {
   "name": "🧒拼音┃儿童",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🧒识字┃儿童",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 107
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 179
  },
  {
   "name": "🧒思维┃儿童",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 107
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 191
  },
  {
   "name": "🧒英语┃儿童",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 114
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🧒科学┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 112
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 173
  },
  {
   "name": "🧒国学┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 172
  },
  {
   "name": "🧒地理┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 108
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 179
  },
  {
   "name": "🧒编程┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 114
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 187
  },
  {
   "name": "🧒武术┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 107
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 178
  },
  {
   "name": "🅱️套餐┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 108
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🅱️套餐2┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 108
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 185
  },
  {
   "name": "🌈歌曲┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 107
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🌈美食┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 113
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 181
  },
  {
   "name": "⚽️球类┃合集",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 118
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 172
  },
  {
   "name": "⚽️球星┃合集",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 109
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 172
  },
  {
   "name": "🅰️演唱┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 174
  },
  {
   "name": "🅰️戏曲┃哔哩",
   "api": "csp_Bili",
   "ok": false,
-  "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 106
+  "err": "java.lang.NullPointerException: Cannot invoke \"javax.net.ssl.SSLSocketFactory.createSocket(java.net.Socket, String, int, boolean)\" because \"this.a\" is null",
+  "ms": 175
  },
  {
   "name": "🅰哔哩┃听书",
   "api": "csp_Bili",
   "ok": true,
   "len": 519,
-  "ms": 48
+  "ms": 59
  }
 ]
