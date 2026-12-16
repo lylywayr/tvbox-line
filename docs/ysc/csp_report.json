@@ -4,70 +4,70 @@
   "api": "csp_Douban",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 1975
+  "ms": 504
  },
  {
   "name": "⚡ 智选多仓 · 更新公告",
   "api": "csp_Douban",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 200
+  "ms": 210
  },
  {
   "name": "🐲玩偶｜4K弹幕",
   "api": "csp_Duopan",
   "ok": false,
   "err": "java.lang.NoSuchMethodError: 'org.json.JSONObject com.github.catvod.spider.merge.m.s.q(java.lang.String)'",
-  "ms": 11
+  "ms": 10
  },
  {
   "name": "❤八零｜4K弹幕",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 917
+  "ms": 962
  },
  {
   "name": "💡热播｜影视",
   "api": "csp_AppRJ",
   "ok": false,
   "len": 0,
-  "ms": 2847
+  "ms": 637
  },
  {
   "name": "💡农民｜影视",
   "api": "csp_Wwys",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 1565
+  "ms": 742
  },
  {
   "name": "💡三六｜视频",
   "api": "csp_SP360",
   "ok": true,
   "len": 7255,
-  "ms": 3
+  "ms": 5
  },
  {
   "name": "💡骚火｜影视",
   "api": "csp_SaoHuo",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 842
+  "ms": 642
  },
  {
   "name": "💡金牌｜影视",
   "api": "csp_Jpys",
   "ok": true,
   "len": 144,
-  "ms": 5908
+  "ms": 4256
  },
  {
   "name": "💡瓜子｜影视",
   "api": "csp_Gz360",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 90
+  "ms": 164
  },
  {
   "name": "💡移动｜影视",
@@ -81,49 +81,49 @@
   "api": "csp_Nmvod",
   "ok": true,
   "len": 5519,
-  "ms": 3091
+  "ms": 1511
  },
  {
   "name": "💡一起┃影视",
   "api": "csp_AppYQK",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 337
+  "ms": 367
  },
  {
   "name": "💡咕噜┃影视",
   "api": "csp_Gulu",
   "ok": true,
   "len": 7847,
-  "ms": 1227
+  "ms": 1232
  },
  {
   "name": "💡布布┃影视",
   "api": "csp_YunDuo",
   "ok": true,
   "len": 4025,
-  "ms": 135
+  "ms": 202
  },
  {
   "name": "💡韩圈┃影视",
   "api": "csp_Hxq",
   "ok": true,
   "len": 4136,
-  "ms": 238
+  "ms": 293
  },
  {
   "name": "💡独播 ┃ 影视",
   "api": "csp_Duboku",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 10
+  "ms": 8
  },
  {
   "name": "💡快映┃影视",
   "api": "csp_AppFox",
   "ok": false,
   "len": 2,
-  "ms": 427
+  "ms": 429
  },
  {
   "name": "💡师兄┃影视",
@@ -137,7 +137,7 @@
   "api": "csp_XingChen",
   "ok": true,
   "len": 190,
-  "ms": 1
+  "ms": 2
  },
  {
   "name": "💡爱看丨影视",
@@ -151,112 +151,112 @@
   "api": "csp_Web1905",
   "ok": true,
   "len": 248,
-  "ms": 4
+  "ms": 2
  },
  {
   "name": "💡蓝鸟丨APP",
   "api": "csp_AppQi",
   "ok": true,
   "len": 52,
-  "ms": 1282
+  "ms": 393
  },
  {
   "name": "💡厂长丨影视",
   "api": "csp_Czsapp",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 633
+  "ms": 207
  },
  {
   "name": "👑蓝鹰丨影视",
   "api": "csp_AppQi",
   "ok": true,
   "len": 52,
-  "ms": 1441
+  "ms": 423
  },
  {
   "name": "👑王子丨APP",
   "api": "csp_AppGet",
   "ok": true,
   "len": 52,
-  "ms": 66
+  "ms": 50
  },
  {
   "name": "👑剧圈丨APP",
   "api": "csp_App99",
   "ok": true,
   "len": 819,
-  "ms": 915
+  "ms": 1221
  },
  {
   "name": "👑茉莉丨APP",
   "api": "csp_AppGet",
   "ok": true,
   "len": 52,
-  "ms": 1498
+  "ms": 441
  },
  {
   "name": "🎃荐片┃磁力",
   "api": "csp_JianPian",
   "ok": true,
   "len": 178,
-  "ms": 715
+  "ms": 858
  },
  {
   "name": "🎃New6V｜磁力",
   "api": "csp_New6v",
   "ok": false,
   "len": 0,
-  "ms": 230
+  "ms": 214
  },
  {
   "name": "❤玩偶｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 295
+  "ms": 360
  },
  {
   "name": "❤蜡笔｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 7930
+  "ms": 2189
  },
  {
   "name": "❤至臻｜4K",
   "api": "csp_PanWebShareHJ",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 533
+  "ms": 405
  },
  {
   "name": "❤多多｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 914
+  "ms": 891
  },
  {
   "name": "❤木偶｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 1095
+  "ms": 777
  },
  {
   "name": "❤虎斑｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 10110
+  "ms": 6034
  },
  {
   "name": "❤二小｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 1825
+  "ms": 10318
  },
  {
   "name": "❤盘搜｜搜索",
@@ -270,7 +270,7 @@
   "api": "csp_PanAli",
   "ok": true,
   "len": 105,
-  "ms": 4
+  "ms": 3
  },
  {
   "name": "❤我的｜夸父",
@@ -305,35 +305,35 @@
   "api": "csp_XBPQ",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 388
+  "ms": 617
  },
  {
   "name": "🧿面包｜影视",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 182,
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "🧿VIP｜影视",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 144,
-  "ms": 34
+  "ms": 44
  },
  {
   "name": "🧿先生｜影视",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 144,
-  "ms": 70
+  "ms": 88
  },
  {
   "name": "🧿韩剧｜影视",
   "api": "csp_XBPQ",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 62
+  "ms": 68
  },
  {
   "name": "🚑急救｜教学",
@@ -347,14 +347,14 @@
   "api": "csp_Djuu",
   "ok": true,
   "len": 78,
-  "ms": 0
+  "ms": 1
  },
  {
   "name": "🌸戏曲｜多多",
   "api": "csp_AppLY",
   "ok": true,
   "len": 39,
-  "ms": 431
+  "ms": 325
  },
  {
   "name": "🌸蜻蜓丨FM",
@@ -368,7 +368,7 @@
   "api": "csp_TingJinxia",
   "ok": true,
   "len": 457,
-  "ms": 475
+  "ms": 372
  },
  {
   "name": "🌸博看丨听书",
@@ -389,21 +389,21 @@
   "api": "csp_Douyu",
   "ok": true,
   "len": 477,
-  "ms": 54
+  "ms": 52
  },
  {
   "name": "🅱️哔哩｜影视",
   "api": "csp_BiliYS",
   "ok": true,
   "len": 2176,
-  "ms": 60
+  "ms": 220
  },
  {
   "name": "🤣哆啦┃新番社",
   "api": "csp_XBPQ",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 62
+  "ms": 68
  },
  {
   "name": "🤣赏月┃动漫",
@@ -417,14 +417,14 @@
   "api": "csp_AnimeBashi",
   "ok": true,
   "len": 160,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🤣吉里┃动漫",
   "api": "csp_AnimeGiri",
   "ok": true,
   "len": 223,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🤣花子┃动漫",
@@ -438,174 +438,174 @@
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 95
+  "ms": 106
  },
  {
   "name": "🅰学堂┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 95
+  "ms": 111
  },
  {
   "name": "🅰少儿┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 95
+  "ms": 107
  },
  {
   "name": "🅰️小学┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 93
+  "ms": 106
  },
  {
   "name": "🅰️初中┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 91
+  "ms": 111
  },
  {
   "name": "🅰️高中┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 91
+  "ms": 111
  },
  {
   "name": "🧒口才┃儿童",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 94
+  "ms": 106
  },
  {
   "name": "🧒拼音┃儿童",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 93
+  "ms": 106
  },
  {
   "name": "🧒识字┃儿童",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 94
+  "ms": 107
  },
  {
   "name": "🧒思维┃儿童",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 94
+  "ms": 107
  },
  {
   "name": "🧒英语┃儿童",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 95
+  "ms": 114
  },
  {
   "name": "🧒科学┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 92
+  "ms": 112
  },
  {
   "name": "🧒国学┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 94
+  "ms": 106
  },
  {
   "name": "🧒地理┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 91
+  "ms": 108
  },
  {
   "name": "🧒编程┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 92
+  "ms": 114
  },
  {
   "name": "🧒武术┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 93
+  "ms": 107
  },
  {
   "name": "🅱️套餐┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 92
+  "ms": 108
  },
  {
   "name": "🅱️套餐2┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 92
+  "ms": 108
  },
  {
   "name": "🌈歌曲┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 94
+  "ms": 107
  },
  {
   "name": "🌈美食┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 96
+  "ms": 113
  },
  {
   "name": "⚽️球类┃合集",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 95
+  "ms": 118
  },
  {
   "name": "⚽️球星┃合集",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 93
+  "ms": 109
  },
  {
   "name": "🅰️演唱┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 90
+  "ms": 106
  },
  {
   "name": "🅰️戏曲┃哔哩",
   "api": "csp_Bili",
   "ok": false,
   "err": "java.lang.IllegalArgumentException: cipherSuite TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 is not supported.",
-  "ms": 95
+  "ms": 106
  },
  {
   "name": "🅰哔哩┃听书",
   "api": "csp_Bili",
   "ok": true,
   "len": 519,
-  "ms": 31
+  "ms": 48
  }
 ]
