@@ -1,0 +1,14 @@
+plugins { id "java" }
+repositories {
+  maven { url "https://maven.aliyun.com/repository/google" }
+  maven { url "https://maven.aliyun.com/repository/public" }
+  google(); mavenCentral()
+}
+dependencies {
+  testImplementation "org.robolectric:android-all:11-robolectric-6757853"
+  testImplementation "junit:junit:4.13.2"
+  testImplementation files("libs/monitor.jar")
+  testImplementation files("libs/org.json.jar")
+  testImplementation "org.robolectric:robolectric:4.14.1"
+}
+test { useJUnit(); jvmArgs "-noverify"; testLogging { showStandardStreams = true; events "passed","failed" } }
