@@ -101,11 +101,20 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
   - 已知失败：Duopan（跨 jar merge.m.s 版本冲突）、XBPQ 2 站缺 `merge.C0.P.g`、Yidong4K/PanSou StackOverflow、AppYQK/PanWebShare×2/AppFox/TingBokan 空数据。
 - 结论记录（2026-12-16）：首轮 77/87 通过。
 
-## 5. 每日动态开关（设计/待接）
+## 5. 每日动态开关（已上线 2026-12-16）
 
-- 每天：sim（我们 52 + URL 站） + csp JVM 一起跑 → 通过留、**连续 2 天失败剔除**、`searchable/quickSearch` 只给通过的且快的开、按速度排序。
-- 状态文件计划：`state/ysc_health.json`：`{name: {fails, ok, kbps, checked_at}}`；fails>=2 → build_ysc 过滤。
+- 每天：sim（我们 52 + URL 站，`sim_ysc.py`→docs/ysc_report.json） + csp JVM（`SpiderTest.testAll`→docs/ysc/csp_report.json）→ `ysc_daily.py` 更新状态 → `build_ysc.py` 重建主仓 → commit。
+- `ysc_daily.py`：ok → fails=0（自动复出）；fail → fails+=1；skip 忽略；报告为空/通过率<25% 时不动状态（兜底）。
+- 状态：`state/ysc_health.json` `{sites: {name: {fails, ok, kbps, checked_at, src}}}`；`state/ysc_excluded.json` = fails>=2（默认 2 天）的名单，`build_ysc.py` 读它把站点从主仓/分组仓滤掉。
+- 首次上线数据（GH 上）：sim 42/71、csp 74/87；158 站里 fails>=1 的 42 个，excluded=[]（第一天都是 1 次，明天才满 2）。
+- 还没做：主仓缺位时从更大候选池（docs/config.json 1500 等）自动补新源 ≈ 待接；当前只有「剔 + 复出」。
 - 兜底：全挂/机器掉线时保留上一版（不删空）。
+
+### GitHub runner 上 csp 体检的坑（已修）
+
+- GH 上 Robolectric 的 SSL provider 第一位是 **Conscrypt**，蜘蛛自定义 SSLSocketFactory 用 JDK 套间名（TLS_DHE_DSS_…）调 Conscrypt → IllegalArgumentException → 35 个站假失败。
+- 修法：`SpiderTest.testAll` 开头 `Security.removeProvider("Conscrypt")`（只删 Conscrypt，**别删 SunJSSE**，否则 getDefault 为 null 更糟）。修完 GH csp = 74/87 与本地一致。
+- Robolectric 下载 android-all-instrumented 会在 GH 上撞 maven central 429 → build.gradle 里 `robolectric.dependency.repo.url=https://maven.aliyun.com/repository/public`。
 
 ## 6. GitHub Actions
 
