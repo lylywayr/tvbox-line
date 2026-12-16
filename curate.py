@@ -56,6 +56,17 @@ def brand(name):
     return n or core or 'raw:' + (name or '')
 
 
+
+def _norm_cfg(d):
+    """iOS TVBox-Swift 严格 Codable：数值字段必须为 int，不能是字符串/bool"""
+    for k in ('sites', 'parses', 'lives'):
+        for x in d.get(k, []) or []:
+            for f in ('type', 'searchable', 'filterable', 'quickSearch', 'playerType'):
+                v = x.get(f)
+                if isinstance(v, bool): x[f] = int(v)
+                elif isinstance(v, str) and v.strip().lstrip('-').isdigit(): x[f] = int(v)
+    return d
+
 def main():
     loc = json.loads((BASE / 'docs/local.json').read_text())
     sp = json.loads((BASE / 'docs/speed.json').read_text())
@@ -101,7 +112,7 @@ def main():
         cfg = {'sites': sites_list}
         for k in ('parses', 'lives', 'flags'):
             if loc.get(k): cfg[k] = loc[k]
-        return cfg
+        return _norm_cfg(cfg)
 
     api_sites = [s for s, r in zip(out, chosen) if s['type'] in (0, 1)]
     spider_sites = [s for s, r in zip(out, chosen) if s['type'] == 3]
@@ -114,6 +125,7 @@ def main():
     ]}
     multi['storeHouse'] = [{'sourceName': u['name'], 'sourceUrl': u['url']} for u in multi['urls']]
     (docs / 'multi-pro.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (docs / 'pro-lite.json').write_text(json.dumps({'sites': _norm_cfg({'sites': [dict(x) for x in out]})['sites']}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     stats = {
         'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         'selected': len(out), 'api': len(api_sites), 'spider': len(spider_sites),
