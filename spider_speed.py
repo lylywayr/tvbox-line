@@ -14,7 +14,8 @@ sys.path.insert(0, str(BASE))
 import pipeline as P
 
 DRPY_BASE = os.environ.get('DRPY_BASE', 'http://127.0.0.1:5757')
-JSDIR = Path('/root/drpy-node/spider/js')
+DRPY_HOME = os.environ.get('DRPY_HOME', '/root/drpy-node')
+JSDIR = Path(DRPY_HOME) / 'spider/js'
 STATE = BASE / 'state'
 STATE_F = STATE / 'spider_speed_state.json'
 
@@ -154,7 +155,7 @@ def process_drpy(site):
 
 
 
-PYDIR = Path('/root/drpy-node/spider/py')
+PYDIR = Path(DRPY_HOME) / 'spider/py'
 
 
 def process_py(site):
