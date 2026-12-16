@@ -120,6 +120,10 @@ def main():
             if loc.get(k): cfg[k] = loc[k]
         return _norm_cfg(cfg)
 
+    # 全部显式开启搜索（影视仓搜索时才显示所有源；缺省值虽然也是 1，但显式写死最稳）
+    for s in out:
+        s['searchable'] = 1
+        s['quickSearch'] = 1
     api_sites = [s for s, r in zip(out, chosen) if s['type'] in (0, 1)]
     spider_sites = [s for s, r in zip(out, chosen) if s['type'] == 3]
     docs = BASE / 'docs'
