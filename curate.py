@@ -72,7 +72,7 @@ def main():
     sp = json.loads((BASE / 'docs/speed.json').read_text())
     by = {s['name'][:28]: s for s in loc['sites']}
     ok = [r for r in sp['results'] if r.get('ok') and r['name'] in by]
-    reasons = {'adult': [], 'indirect': [], 'slow': [], 'dup': []}
+    reasons = {'adult': [], 'indirect': [], 'slow': [], 'dup': [], 'unstable': []}
     sel = []
     for r in ok:
         nm = r['name']; kb = r.get('kbps') or 0; tt = r.get('ttfb_ms') or 9999
@@ -94,6 +94,12 @@ def main():
                 best[b] = r
         else:
             best[b] = r
+    # 模拟测试中复测仍失败的不稳定源：直接剔除
+    STABLE_EXCLUDE = {'布布追剧', '👖裤佬丨八戒丨PY', '无尽CC'}
+    for r in list(best.values()):
+        if r.get('name') in STABLE_EXCLUDE:
+            best.pop(brand(r['name']), None)
+            reasons.setdefault('unstable', []).append(r['name'])
     chosen = sorted(best.values(), key=lambda r: -(r.get('kbps') or 0))
     sites = [by[r['name']] for r in chosen]
     # 重新分配 key
