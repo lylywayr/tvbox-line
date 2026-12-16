@@ -518,7 +518,10 @@ input.search{width:100%;background:#0d1117;color:var(--tx);border:1px solid var(
 <h1>📺 影视仓 · <span>多仓聚合面板</span></h1>
 <div class="sub">自动抓取 · 站点探活 · 去重合并 · 定时发布 ｜ 更新于 <span id="ts"></span></div>
 <div class="cards" id="cards"></div>
-<div class="box"><h2>① 影视仓 / TVBox 多仓订阅地址（推荐）</h2>
+<div class="box" style="border-color:#238636"><h2>⭐ 无黄高速精选（首选 · 已去黄/去翻墙/实测≥3Mbps）</h2>
+<div class="urow"><div class="url" id="u-pro"></div><button onclick="cp('u-pro')">复制</button></div>
+<div class="hint">只保留家里宽带直连可看、实测不卡的源，53 站左右；嫌全量太多太卡就用这个。</div></div>
+<div class="box"><h2>① 影视仓 / TVBox 多仓订阅地址（全量）</h2>
 <div class="urow"><div class="url" id="u-multi"></div><button onclick="cp('u-multi')">复制</button></div>
 <div class="hint">影视仓 → 设置 → 配置地址 → 粘贴该地址。内含各路精选仓，失效站点已剔除。</div></div>
 <div class="box"><h2>② 合并单仓地址（全部有效站点合为一份）</h2>
@@ -540,6 +543,7 @@ function cp(id){const t=document.getElementById(id).innerText;if(navigator.clipb
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#238636;color:#fff;padding:6px 16px;border-radius:16px;font-size:13px;z-index:9';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
 document.getElementById('ts').textContent = D.generated_at || '-';
 document.getElementById('u-multi').textContent = D.multi_url;
+document.getElementById('u-pro').textContent = D.multi_url.replace(/multi\.json$/,'multi-pro.json');
 document.getElementById('u-single').textContent = D.single_url;
 document.getElementById('u-local').textContent = D.single_url.replace(/config\.json$/,'local.json');
 document.getElementById('u-fast').textContent = D.single_url.replace(/config\.json$/,'fast.json');

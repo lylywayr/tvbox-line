@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""精挑细选：从家庭测速结果(local.json + speed.json)中筛出「无黄 + 直连可看 + 高速」的精选线路
+规则：成人关键词过滤、需翻墙/外网/机场/梯子标记过滤、实测下载 >= 3000 kbps 且 TTFB <= 2000ms、
+      品牌归一化去重只留最快的一条
+输出：docs/pro.json、docs/pro-api.json、docs/pro-spider.json、docs/multi-pro.json、docs/pro_stats.json
+"""
+import re, json, datetime
+from pathlib import Path
+from urllib.parse import urlparse
+
+BASE = Path(__file__).resolve().parent
+PUBLIC = 'https://lylywayr.github.io/tvbox-auto'
+
+CN_BAD = ['瑟', '色情', '色剧场', '好色', '女优', '无码', '有码', '里番', '成人', '18禁', '🔞', '黑料', '吃瓜',
+          '探花', '偷拍', '自拍', '约炮', '少妇', '人妻', '萝莉', '乱伦', '三级', '禁片', '骚', '淫', '撸',
+          '嫩模', '国产资源', '小姐姐', '未流出', '爽爽', '夜色', '杏吧', '猫咪', '黄瓜', '麻豆', '草榴',
+          '蜜桃', '约啪', '伦理片', '鲨鱼', '沙鱼', '小鸡', 'AV']
+EN_BAD = ['av', 'xxx', 'xnxx', 'xvideo', 'porn', 'erotic', 'sex', 'hentai', 'adult', 'nsfw']
+INDIRECT_BAD = ['翻墙', 'FQ', '🪜', '外网', '机场', '• 外', '•外', '(外)', '（外）']
+
+
+def is_adult(name):
+    l = (name or '').lower()
+    for k in CN_BAD:
+        if k in name:
+            return k
+    for k in EN_BAD:
+        if re.search(r'(?<![a-z])' + k + r'(?![a-z])', l):
+            return k
+    return None
+
+
+def is_indirect(name):
+    u = (name or '').upper()
+    for k in INDIRECT_BAD:
+        if k.upper() in u or k in name:
+            return k
+    return None
+
+
+def brand(name):
+    n = re.sub(r'\[[^\]]*\]', '', name or '')
+    n = re.sub(r'[（(][^）)]*[）)]', '', n)
+    n = re.sub(r'[^\w\u4e00-\u9fff]+', '', n).lower()
+    if not n.isdigit():
+        n = re.sub(r'\d+$', '', n)
+    for suf in ('资源站', '资源', '影视', '采集', '点播', '秒播', '在线', '线路', '接口'):
+        if n.endswith(suf) and len(n) > len(suf):
+            n = n[:-len(suf)]
+    core = n
+    m = re.sub(r'^\d+', '', n)
+    if m: n = m
+    m = re.sub(r'\d+$', '', n)
+    if m: n = m
+    return n or core or 'raw:' + (name or '')
+
+
+def main():
+    loc = json.loads((BASE / 'docs/local.json').read_text())
+    sp = json.loads((BASE / 'docs/speed.json').read_text())
+    by = {s['name'][:28]: s for s in loc['sites']}
+    ok = [r for r in sp['results'] if r.get('ok') and r['name'] in by]
+    reasons = {'adult': [], 'indirect': [], 'slow': [], 'dup': []}
+    sel = []
+    for r in ok:
+        nm = r['name']; kb = r.get('kbps') or 0; tt = r.get('ttfb_ms') or 9999
+        a = is_adult(nm)
+        if a:
+            reasons['adult'].append(nm); continue
+        d = is_indirect(nm)
+        if d:
+            reasons['indirect'].append(nm); continue
+        if kb < 3000 or tt > 2000:
+            reasons['slow'].append(nm); continue
+        sel.append(r)
+    best = {}
+    for r in sel:
+        b = brand(r['name'])
+        if b in best:
+            reasons['dup'].append(r['name'])
+            if (r.get('kbps') or 0) > (best[b].get('kbps') or 0):
+                best[b] = r
+        else:
+            best[b] = r
+    chosen = sorted(best.values(), key=lambda r: -(r.get('kbps') or 0))
+    sites = [by[r['name']] for r in chosen]
+    # 重新分配 key
+    used = set(); out = []
+    for s in sites:
+        s = dict(s)
+        if not s.get('key') or s['key'] in used:
+            base = s.get('key') or 'pro'
+            i = 2
+            while f'{base}_{i}' in used: i += 1
+            s['key'] = base if base not in used else f'{base}_{i}'
+        used.add(s['key'])
+        out.append(s)
+
+    def pack(sites_list, name):
+        cfg = {'sites': sites_list}
+        for k in ('parses', 'lives', 'flags'):
+            if loc.get(k): cfg[k] = loc[k]
+        return cfg
+
+    api_sites = [s for s, r in zip(out, chosen) if s['type'] in (0, 1)]
+    spider_sites = [s for s, r in zip(out, chosen) if s['type'] == 3]
+    docs = BASE / 'docs'
+    (docs / 'pro.json').write_text(json.dumps(pack(out, 'pro'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (docs / 'pro-api.json').write_text(json.dumps(pack(api_sites, 'api'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (docs / 'pro-spider.json').write_text(json.dumps(pack(spider_sites, 'spider'), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    multi = {'urls': [
+        {'name': f'⭐ 无黄高速精选 · {len(out)}站', 'url': f'{PUBLIC}/pro.json'},
+        {'name': f'⚡ 接口源极速 · {len(api_sites)}站', 'url': f'{PUBLIC}/pro-api.json'},
+        {'name': f'🧲 爬虫源极速 · {len(spider_sites)}站', 'url': f'{PUBLIC}/pro-spider.json'},
+    ]}
+    (docs / 'multi-pro.json').write_text(json.dumps(multi, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    stats = {
+        'generated_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'selected': len(out), 'api': len(api_sites), 'spider': len(spider_sites),
+        'removed': {k: len(v) for k, v in reasons.items()},
+        'sites': [{'name': s['name'], 'type': s['type'], 'kbps': r.get('kbps'), 'ttfb_ms': r.get('ttfb_ms'),
+                   'engine': r.get('engine', 'api'), 'host': urlparse(s['api']).netloc} for s, r in zip(out, chosen)],
+    }
+    (docs / 'pro_stats.json').write_text(json.dumps(stats, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('selected', len(out), 'api', len(api_sites), 'spider', len(spider_sites))
+    print('removed', {k: len(v) for k, v in reasons.items()})
+    for s, r in zip(out, chosen):
+        print(f"{r.get('kbps'):>7} t{s['type']} {s['name']}")
+
+
+if __name__ == '__main__':
+    main()
