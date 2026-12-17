@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 23:27:42",
+ "updated_at": "2026-12-17 01:58:16",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -256,6 +256,198 @@
    "ts": 1797463654.9354534,
    "checked": "2026-12-16",
    "fails": 1
+  },
+  "http://ffzy4.tv/api.php/provide/vod/": {
+   "name": "7-非凡",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/json/?ac=list": {
+   "name": "☀天堂🔹采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "http://dyttzy5.tv/api.php/provide/vod/": {
+   "name": "天堂┃弹幕",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://api.juliang.live/api/provide/vod/": {
+   "name": "巨量 | 采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "http://caiji.jjzyapi.com/api.php/provide/vod/": {
+   "name": "巨量┃资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/": {
+   "name": "影剧资源网",
+   "ok": true,
+   "kbps": 31579,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 0
+  },
+  "http://tyyszy.com/api.php/provide/vod": {
+   "name": "影视 | 天涯",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "http://154.219.117.232:9981/jacloudapi.php/provide/vod": {
+   "name": "影视 | 建安",
+   "ok": true,
+   "kbps": 159224,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 0
+  },
+  "http://ffzy.tv/api.php/provide/vod/": {
+   "name": "影视 | 非凡[直连]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://api.ukuapi.com/api.php/provide/vod/?ac=list": {
+   "name": "影视 • 尤酷[直连]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://xkykmovie.com/api/maccms": {
+   "name": "影视 • 星光4K[直连]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://api.zuidapi.com/api.php/provide/vod/": {
+   "name": "影视 • 最大",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "http://caiji.dyttzyapi.com/api.php/provide/vod": {
+   "name": "影视 • 电影天堂",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://caiji.moduapi.cc/api.php/provide/vod/": {
+   "name": "影视 • 魔都",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://caiji.kuaichezy.org/api.php/provide/vod/": {
+   "name": "快车｜采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json": {
+   "name": "无广1线 (非凡)",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://bfzyapi.com/api.php/provide/vod": {
+   "name": "暴風",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://apibfzy.com/api.php/provide/vod/": {
+   "name": "暴风 | 采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://bfzy2.tv/api.php/provide/vod/": {
+   "name": "暴风┃镜像",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/": {
+   "name": "最大资源┃刺桐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://jszyapicj.com/api.php/provide/vod/": {
+   "name": "极速 | 采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "http://www.jisuziyuan.com/api.php/provide/vod/": {
+   "name": "极速┃二号",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://api.niuniuzy.me/api.php/provide/vod/": {
+   "name": "牛牛 | 采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 1
+  },
+  "https://api.maoyanapi.top/api.php/provide/vod": {
+   "name": "猫眼资源",
+   "ok": true,
+   "kbps": 31128,
+   "ts": 1797472689.4931402,
+   "checked": "2026-12-17",
+   "fails": 0
   }
  },
  "accepted": [
@@ -350,6 +542,38 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "xp_823626e2",
+   "name": "影剧资源网",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "xp_30486df3",
+   "name": "影视 | 建安",
+   "type": 1,
+   "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "style": {
+    "type": "rect",
+    "ratio": 1.33
+   },
+   "playerType": 2
+  },
+  {
+   "key": "xp_f9ebea4c",
+   "name": "猫眼资源",
+   "type": 1,
+   "api": "https://api.maoyanapi.top/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
   }
  ]
 }

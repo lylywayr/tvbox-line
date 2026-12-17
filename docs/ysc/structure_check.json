@@ -32,9 +32,40 @@
  ],
  "sites_ours": 52,
  "sites_from_his": 104,
- "sites_auto": 10,
- "sites_total": 168,
- "excluded": [],
+ "sites_auto": 13,
+ "sites_total": 141,
+ "excluded": [
+  "213ms我的 无尽CC",
+  "[影视]集百",
+  "⚽聚合｜球赛",
+  "❤盘搜｜搜索",
+  "❤虎斑｜4K",
+  "❤蜡笔｜4K",
+  "🌸博看丨听书",
+  "🌸梨园丨戏曲",
+  "🐲玩偶｜4K弹幕",
+  "👑南瓜丨影视",
+  "👖裤佬丨飞牛丨影视",
+  "👭八戒影视👭",
+  "👶聚合丨儿童",
+  "👶聚合丨知识",
+  "💡一起┃影视",
+  "💡快映┃影视",
+  "💡移动｜影视",
+  "🤣魔都┃动漫",
+  "🥇剧踪丨影视",
+  "🥇华数｜影视",
+  "🥇播库┃影视",
+  "🥇文才｜影视",
+  "🥇枫叶丨影视",
+  "🥇河豚丨影视",
+  "🥇爱云丨影视",
+  "🥇猎手丨影视",
+  "🥇瓜子｜影视",
+  "🥇袋鼠丨影视",
+  "🧿VIP｜影视",
+  "🧿先生｜影视"
+ ],
  "site_fields_our": [
   "api",
   "changeable",
@@ -54,8 +85,8 @@
  "site_fields_extra": [],
  "site_fields_not_used": [],
  "content": {
-  "parses": 511,
-  "lives": 438,
+  "parses": 524,
+  "lives": 452,
   "flags": 65,
   "doh": 5,
   "rules": 2,
@@ -71,33 +102,33 @@
  "groups": [
   {
    "slug": "main",
-   "label": "⚡ 智选多仓 · 主仓 · 168站",
-   "sites": 168,
-   "bytes": 195728
+   "label": "⚡ 智选多仓 · 主仓 · 141站",
+   "sites": 141,
+   "bytes": 190026
   },
   {
    "slug": "live",
    "label": "📺 直播·栏目 · 9站",
    "sites": 9,
-   "bytes": 159211
+   "bytes": 161356
   },
   {
    "slug": "audio",
    "label": "🎧 听书·音乐 · 5站",
    "sites": 5,
-   "bytes": 158478
+   "bytes": 160623
   },
   {
    "slug": "kids",
    "label": "🧒 少儿 · 3站",
    "sites": 3,
-   "bytes": 158181
+   "bytes": 160326
   },
   {
    "slug": "vod",
-   "label": "🎬 影视点播 · 35站",
-   "sites": 35,
-   "bytes": 163950
+   "label": "🎬 影视点播 · 32站",
+   "sites": 32,
+   "bytes": 165405
   }
  ]
 }
