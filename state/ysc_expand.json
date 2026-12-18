@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17 01:58:16",
+ "updated_at": "2026-12-18 00:59:20",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -448,6 +448,198 @@
    "ts": 1797472689.4931402,
    "checked": "2026-12-17",
    "fails": 0
+  },
+  "https://jszyapi.com/api.php/provide/vod/?ac=list": {
+   "name": "影视 | 极速[直连]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://zuida.xyz/api.php/provide/vod/": {
+   "name": "最大｜采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://jszyapi.com/api.php/provide/vod/at/json": {
+   "name": "极速影院",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json": {
+   "name": "火狐采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/json": {
+   "name": "牛牛采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://caiji.diyizy.net/api.php/provide/vod/": {
+   "name": "第一┃资源",
+   "ok": true,
+   "kbps": 19294,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 0
+  },
+  "https://suoniapi.com/api.php/provide/vod": {
+   "name": "索尼",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://suoniapi.com/api.php/provide/vod/from/snm3u8/": {
+   "name": "索尼┃资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://suonizy.com/api.php/provide/vod/from/snm3u8/at/json": {
+   "name": "索尼采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "http://lovedan.net/api.php/provide/vod/at/json": {
+   "name": "艾旦采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://caiji.mgzyapi.com/api.php/provide/vod/": {
+   "name": "芒果采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/josn/": {
+   "name": "茅台资源┃刺桐",
+   "ok": true,
+   "kbps": 12601,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 0
+  },
+  "https://caiji.xgzyapi.com/api.php/provide/vod/?ac=list": {
+   "name": "西瓜资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://subocj.com/api.php/provide/vod/": {
+   "name": "速播 | 采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://cj.lziapi.com/api.php/provide/vod": {
+   "name": "量子",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://lzzyapi.com/api.php/provide/vod/": {
+   "name": "量子 | 采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://lzizy8.com/api.php/provide/vod/": {
+   "name": "量子┃二号",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://lzzyapi.com/api.php/provide/vod/from/lzm3u8/": {
+   "name": "量子影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://shandianzy.com/api.php/provide/vod/": {
+   "name": "闪电┃二号",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "http://sdzyapi.com/api.php/provide/vod/from/sdm3u8/at/json": {
+   "name": "闪电采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "http://cj.ffzyapi.com/api.php/provide/vod": {
+   "name": "非凡",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/": {
+   "name": "非凡影视",
+   "ok": true,
+   "kbps": 11648,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 0
+  },
+  "https://www.mdzyapi.com/api.php/provide/vod/?ac=list": {
+   "name": "魔都影院",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
+  },
+  "https://api.ukuapi88.com/api.php/provide/vod": {
+   "name": "🍀U酷资源88",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797555551.5518746,
+   "checked": "2026-12-18",
+   "fails": 1
   }
  },
  "accepted": [
@@ -574,6 +766,32 @@
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 1
+  },
+  {
+   "key": "xp_da53bfd4",
+   "name": "第一┃资源",
+   "type": 1,
+   "api": "https://caiji.diyizy.net/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "xp_4bc4fec4",
+   "name": "茅台资源┃刺桐",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/josn/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "xp_a5320b86",
+   "name": "非凡影视",
+   "type": 1,
+   "api": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   }
  ]
 }
