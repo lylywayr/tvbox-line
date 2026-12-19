@@ -32,11 +32,12 @@
  ],
  "sites_ours": 52,
  "sites_from_his": 104,
- "sites_auto": 16,
+ "sites_auto": 18,
  "sites_total": 134,
  "excluded": [
   "213ms我的 无尽CC",
   "[听书]声阅[听]",
+  "[影视]E佬苹果",
   "[影视]糖豆",
   "[影视]集百",
   "♾️┃无尽┃采集",
@@ -47,6 +48,7 @@
   "❤蜡笔｜4K",
   "华谊 • 影视",
   "央视 | 栏目",
+  "影视 | 建安",
   "🌸博看丨听书",
   "🌸梨园丨戏曲",
   "🍀无尽NET",
@@ -95,8 +97,8 @@
  "site_fields_extra": [],
  "site_fields_not_used": [],
  "content": {
-  "parses": 532,
-  "lives": 443,
+  "parses": 507,
+  "lives": 453,
   "flags": 69,
   "doh": 5,
   "rules": 2,
@@ -114,31 +116,31 @@
    "slug": "main",
    "label": "⚡ 智选多仓 · 主仓 · 134站",
    "sites": 134,
-   "bytes": 187880
+   "bytes": 184137
   },
   {
    "slug": "live",
    "label": "📺 直播·栏目 · 8站",
    "sites": 8,
-   "bytes": 160500
+   "bytes": 156893
   },
   {
    "slug": "audio",
    "label": "🎧 听书·音乐 · 4站",
    "sites": 4,
-   "bytes": 159783
+   "bytes": 156176
   },
   {
    "slug": "kids",
    "label": "🧒 少儿 · 3站",
    "sites": 3,
-   "bytes": 159697
+   "bytes": 156090
   },
   {
    "slug": "vod",
-   "label": "🎬 影视点播 · 26站",
-   "sites": 26,
-   "bytes": 163632
+   "label": "🎬 影视点播 · 25站",
+   "sites": 25,
+   "bytes": 159821
   }
  ]
 }
