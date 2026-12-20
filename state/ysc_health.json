@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-19 00:54:29",
+ "updated_at": "2026-12-20 00:03:16",
  "fail_days": 2,
  "sites": {
   "[影视]YouTube": {
    "fails": 0,
    "ok": true,
-   "kbps": 406812,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 47576,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[听书]声阅[听]": {
@@ -19,15 +19,15 @@
   "🇨🇳分享央视": {
    "fails": 0,
    "ok": true,
-   "kbps": 2722,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4283,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "👖裤佬丨央视丨PY": {
    "fails": 0,
    "ok": true,
-   "kbps": 2840,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4248,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[影视]糖豆": {
@@ -40,58 +40,58 @@
   "大众影视": {
    "fails": 0,
    "ok": true,
-   "kbps": 8536,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 66650,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[影视]py_一席": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim",
-   "kbps": 2415
+   "kbps": 3948
   },
   "💝分享咕噜": {
    "fails": 0,
    "ok": true,
-   "kbps": 328469,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 106896,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💖分享如意": {
-   "fails": 1,
-   "ok": false,
-   "kbps": 11854,
-   "checked_at": "2026-12-19 00:54:29",
+   "fails": 0,
+   "ok": true,
+   "kbps": 55357,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "如意｜采集": {
-   "fails": 1,
-   "ok": false,
-   "kbps": 12005,
-   "checked_at": "2026-12-19 00:54:29",
+   "fails": 0,
+   "ok": true,
+   "kbps": 58911,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "️💥Acfun5555💥": {
    "fails": 0,
    "ok": true,
-   "kbps": 46716,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 28767,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💥dd影视💥": {
-   "fails": 0,
-   "ok": true,
+   "fails": 1,
+   "ok": false,
    "kbps": 253445,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💝分享苹果": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim",
-   "kbps": 180126
+   "kbps": 9672
   },
   "💝分享巨鹿": {
    "fails": 2,
@@ -109,15 +109,15 @@
   "哔哩｜直播合集": {
    "fails": 0,
    "ok": true,
-   "kbps": 3185,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 18548,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "👖裤佬丨哔哩丨直播": {
    "fails": 0,
    "ok": true,
-   "kbps": 38647,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3638,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "🍀无尽NET": {
@@ -130,8 +130,8 @@
   "[听书]ximalaya": {
    "fails": 0,
    "ok": true,
-   "kbps": 2735,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4532,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "央视 | 栏目": {
@@ -144,57 +144,57 @@
   "🇨🇳分享综艺": {
    "fails": 0,
    "ok": true,
-   "kbps": 2682,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4336,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "👖裤佬丨栏目丨PY": {
    "fails": 0,
    "ok": true,
-   "kbps": 2706,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4203,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[影视]py_央库云": {
    "fails": 0,
    "ok": true,
-   "kbps": 2658,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4250,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💥爆款片库💥": {
    "fails": 0,
    "ok": true,
-   "kbps": 2786,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3722,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "🤖爬虫┃龙门动漫": {
-   "fails": 1,
+   "fails": 2,
    "ok": false,
    "kbps": 13000,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💝分享猫眼": {
-   "fails": 1,
+   "fails": 2,
    "ok": false,
    "kbps": 12951,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💥央视综艺💥": {
    "fails": 0,
    "ok": true,
-   "kbps": 2549,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4341,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "❤ckzy": {
    "fails": 0,
    "ok": true,
-   "kbps": 9616,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 70757,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "♾️┃无尽┃采集": {
@@ -207,8 +207,8 @@
   "💝分享纯净": {
    "fails": 0,
    "ok": true,
-   "kbps": 231695,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 101233,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "华谊 • 影视": {
@@ -221,22 +221,22 @@
   "💥b站直播💥": {
    "fails": 0,
    "ok": true,
-   "kbps": 12016,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4797,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💥精英突击💥": {
    "fails": 0,
    "ok": true,
-   "kbps": 7493,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 33632,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "广播 | 蜻蜓FM[js]": {
    "fails": 0,
    "ok": true,
-   "kbps": 1869,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 1044,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[影视]集百": {
@@ -256,14 +256,14 @@
    "fails": 0,
    "ok": true,
    "kbps": 9696,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💥兔小贝(少儿)": {
    "fails": 0,
    "ok": true,
-   "kbps": 722,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 837,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[影视]E佬苹果": {
@@ -276,85 +276,85 @@
   "少儿 | 兔小贝[js]": {
    "fails": 0,
    "ok": true,
-   "kbps": 754,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 856,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "★精品下(直连)": {
    "fails": 0,
    "ok": true,
-   "kbps": 9816,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 72228,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "儿童兔小贝": {
    "fails": 0,
    "ok": true,
-   "kbps": 786,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 909,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "香香": {
    "fails": 0,
    "ok": true,
-   "kbps": 8637,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 37922,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "A8音乐": {
    "fails": 0,
    "ok": true,
-   "kbps": 638,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 775,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "👭独播库👭": {
    "fails": 0,
    "ok": true,
-   "kbps": 144553,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 100034,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "音频 | A8音乐[js]": {
    "fails": 0,
    "ok": true,
-   "kbps": 638,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 787,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "红牛资源·hnm3u8": {
    "fails": 0,
    "ok": true,
-   "kbps": 8392,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 35230,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "💞乐播资源💞": {
    "fails": 0,
    "ok": true,
-   "kbps": 5417,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3591,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "红牛采集": {
    "fails": 0,
    "ok": true,
-   "kbps": 8450,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 34914,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "360资源-采集": {
    "fails": 0,
    "ok": true,
-   "kbps": 4808,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3231,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "[影视]看戏影视": {
    "fails": 0,
    "ok": true,
-   "kbps": 8314,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 34420,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "👖裤佬丨飞牛丨影视": {
@@ -396,8 +396,8 @@
   "🥇央视丨影视": {
    "fails": 0,
    "ok": true,
-   "kbps": 2718,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 4227,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "🥇文才｜影视": {
@@ -419,17 +419,17 @@
    "src": "sim"
   },
   "🥇多多丨影视": {
-   "fails": 0,
-   "ok": true,
+   "fails": 1,
+   "ok": false,
    "kbps": 272009,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "🥇片库丨影视": {
    "fails": 0,
    "ok": true,
-   "kbps": 274423,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 109361,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "🥇河豚丨影视": {
@@ -483,13 +483,13 @@
   "⚡ 智选多仓 · 每日精选": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "⚡ 智选多仓 · 更新公告": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🐲玩偶｜4K弹幕": {
@@ -501,7 +501,7 @@
   "❤八零｜4K弹幕": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡热播｜影视": {
@@ -513,31 +513,31 @@
   "💡农民｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡三六｜视频": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡骚火｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡金牌｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡瓜子｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡移动｜影视": {
@@ -549,7 +549,7 @@
   "💡柠檬｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡一起┃影视": {
@@ -561,25 +561,25 @@
   "💡咕噜┃影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡布布┃影视": {
-   "fails": 0,
-   "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "fails": 1,
+   "ok": false,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡韩圈┃影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡独播 ┃ 影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡快映┃影视": {
@@ -591,79 +591,79 @@
   "💡师兄┃影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡星辰丨影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡爱看丨影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡1905丨影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡蓝鸟丨APP": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "💡厂长丨影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "👑蓝鹰丨影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "👑王子丨APP": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "👑剧圈丨APP": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "👑茉莉丨APP": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🎃荐片┃磁力": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🎃New6V｜磁力": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤玩偶｜4K": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤蜡笔｜4K": {
@@ -675,13 +675,13 @@
   "❤至臻｜4K": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤多多｜4K": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤木偶｜4K": {
@@ -699,7 +699,7 @@
   "❤二小｜4K": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤盘搜｜搜索": {
@@ -711,43 +711,43 @@
   "❤我的｜阿离": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤我的｜夸父": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤我的｜UC": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤我的｜肚盘": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "❤我的｜雷电": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧿养生｜知识": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧿面包｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧿VIP｜影视": {
@@ -765,37 +765,37 @@
   "🧿韩剧｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🚑急救｜教学": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌸呦呦｜DJ": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌸戏曲｜多多": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌸蜻蜓丨FM": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌸堇夏丨听书": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌸博看丨听书": {
@@ -807,199 +807,199 @@
   "🌸听友┃听书": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🎮手游┃直播": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅱️哔哩｜影视": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🤣哆啦┃新番社": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🤣赏月┃动漫": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🤣巴士┃动漫": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🤣吉里┃动漫": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🤣花子┃动漫": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰️软件┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰学堂┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰少儿┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰️小学┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰️初中┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰️高中┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒口才┃儿童": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒拼音┃儿童": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒识字┃儿童": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒思维┃儿童": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒英语┃儿童": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒科学┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒国学┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒地理┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒编程┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🧒武术┃哔哩": {
-   "fails": 1,
-   "ok": false,
-   "checked_at": "2026-12-19 00:54:29",
+   "fails": 0,
+   "ok": true,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅱️套餐┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅱️套餐2┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌈歌曲┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🌈美食┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "⚽️球类┃合集": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "⚽️球星┃合集": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰️演唱┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰️戏曲┃哔哩": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "🅰哔哩┃听书": {
    "fails": 0,
    "ok": true,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "csp"
   },
   "213ms我的 无尽CC": {
@@ -1009,73 +1009,73 @@
    "src": "sim"
   },
   "ikun | 采集": {
-   "fails": 0,
-   "ok": true,
+   "fails": 1,
+   "ok": false,
    "kbps": 8952,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "★魔法(直连)": {
    "fails": 0,
    "ok": true,
-   "kbps": 25814,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 108572,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "♥155(直连)": {
    "fails": 0,
    "ok": true,
-   "kbps": 5664,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3685,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "♥森林(直连)": {
    "fails": 0,
    "ok": true,
-   "kbps": 5515,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3525,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "♥滴滴(直连)": {
    "fails": 0,
    "ok": true,
-   "kbps": 2782,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 3056,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "❤ikun资源": {
-   "fails": 0,
-   "ok": true,
+   "fails": 1,
+   "ok": false,
    "kbps": 8683,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "❤淘片资源": {
    "fails": 0,
    "ok": true,
-   "kbps": 10232,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 69818,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "奇艺采集": {
    "fails": 0,
    "ok": true,
-   "kbps": 9754,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 32197,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "奥斯卡": {
    "fails": 0,
    "ok": true,
-   "kbps": 6610,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 29426,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "影剧资源网": {
    "fails": 0,
    "ok": true,
-   "kbps": 8293,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 33438,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "影视 | 建安": {
@@ -1085,30 +1085,44 @@
    "src": "sim"
   },
   "猫眼资源": {
-   "fails": 1,
+   "fails": 2,
    "ok": false,
    "kbps": 12679,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "第一┃资源": {
    "fails": 0,
    "ok": true,
-   "kbps": 7491,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 17205,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "茅台资源┃刺桐": {
    "fails": 0,
    "ok": true,
-   "kbps": 8216,
-   "checked_at": "2026-12-19 00:54:29",
+   "kbps": 34265,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   },
   "非凡影视": {
-   "fails": 1,
+   "fails": 2,
    "ok": false,
-   "checked_at": "2026-12-19 00:54:29",
+   "checked_at": "2026-12-20 00:03:16",
+   "src": "sim"
+  },
+  "🍀茅台资源": {
+   "fails": 0,
+   "ok": true,
+   "kbps": 34296,
+   "checked_at": "2026-12-20 00:03:16",
+   "src": "sim"
+  },
+  "🍀鲸鱼资源": {
+   "fails": 0,
+   "ok": true,
+   "kbps": 37390,
+   "checked_at": "2026-12-20 00:03:16",
    "src": "sim"
   }
  }

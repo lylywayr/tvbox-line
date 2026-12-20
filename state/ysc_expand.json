@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19 00:54:29",
+ "updated_at": "2026-12-20 00:03:16",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -832,6 +832,198 @@
    "ts": 1797641646.9277503,
    "checked": "2026-12-19",
    "fails": 1
+  },
+  "https://jkunzyapi.com/api.php/provide/vod/at/json": {
+   "name": "[137ms|zy] 🍊鸡坤",
+   "ok": true,
+   "kbps": 34556,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "https://www.iqiyizyapi.com/api.php/provide/vod/?ac=list": {
+   "name": "iQIYI｜采集",
+   "ok": true,
+   "kbps": 32052,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "https://api.wujinapi.com/api.php/provide/vod/from/wjm3u8/at/json": {
+   "name": "无尽采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://xiguazy.tv/api.php/provide/vod/": {
+   "name": "西瓜资源",
+   "ok": true,
+   "kbps": 3608,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "http://cj.ffzyapi.com/api.php/provide/vod/": {
+   "name": "非凡资源┃刺桐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://api.guangsuapi.com/api.php/provide/vod": {
+   "name": "🍀光速资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://api.wujinapi.me/api.php/provide/vod": {
+   "name": "🍀无尽ME",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://api.wujinapi.net/api.php/provide/vod": {
+   "name": "🍀无尽NET",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://api.wujinapi.com/api.php/provide/vod": {
+   "name": "🍀无尽资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://caiji.moduapi.cc/api.php/provide/vod": {
+   "name": "🍀魔都动漫",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://jyzyapi.com/provide/vod/from/jinyingyun": {
+   "name": "🎬金鹰点播【绿】",
+   "ok": true,
+   "kbps": 9696,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "https://suoniapi.com/api.php/provide/vod/?ac=list": {
+   "name": "🐉┃索尼┃高清",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://www.huyaapi.com/api.php/provide/vod/?ac=list": {
+   "name": "🐯虎牙┃采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "http://dyttzyw.com/api.php/provide/vod/?ac=list": {
+   "name": "👖裤佬丨天堂丨采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://cj.rycjapi.com/api.php/provide/vod": {
+   "name": "👖裤佬丨如意丨采集",
+   "ok": true,
+   "kbps": 55052,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "http://by.bfzyapi.com/api.php/provide/vod": {
+   "name": "👖裤佬丨暴风丨采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/json": {
+   "name": "👖裤佬丨极速丨采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://dy.7772888.xyz/api.php/tvbox": {
+   "name": "👖裤佬丨爬虫丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://jkunzyapi.com/api.php/provide/vod/?ac=list": {
+   "name": "💕jkun(直连)",
+   "ok": true,
+   "kbps": 35891,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "https://apilsbzy1.com/api.php/provide/vod/?ac=list": {
+   "name": "💕老色逼(直连)",
+   "ok": true,
+   "kbps": 72509,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 0
+  },
+  "https://vnzyz.com/api.php/provide/vod/?ac=list": {
+   "name": "💕越南(直连)",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "http://qp.69mini.com/api.php/provide/vod/": {
+   "name": "💝分享迷你",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "https://lzizy1.com/api.php/provide/vod/": {
+   "name": "🥑┃量子┃资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
+  },
+  "http://fhapi9.com/api.php/provide/vod/at/xml/": {
+   "name": "*9号资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797724988.8329282,
+   "checked": "2026-12-20",
+   "fails": 1
   }
  },
  "accepted": [
@@ -999,6 +1191,67 @@
    "name": "🍀鲸鱼资源",
    "type": 1,
    "api": "https://jyzyapi.com/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "xp_a9bd72c8",
+   "name": "[137ms|zy] 🍊鸡坤",
+   "type": 1,
+   "api": "https://jkunzyapi.com/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "xp_be36c238",
+   "name": "iQIYI｜采集",
+   "type": 1,
+   "api": "https://www.iqiyizyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "xp_f2bb74dd",
+   "name": "西瓜资源",
+   "type": 1,
+   "api": "https://xiguazy.tv/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "xp_bfa55a66",
+   "name": "🎬金鹰点播【绿】",
+   "type": 1,
+   "api": "https://jyzyapi.com/provide/vod/from/jinyingyun",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
+   "key": "xp_175f6376",
+   "name": "👖裤佬丨如意丨采集",
+   "type": 1,
+   "api": "https://cj.rycjapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "xp_d1eb4477",
+   "name": "💕jkun(直连)",
+   "type": 1,
+   "api": "https://jkunzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "xp_7bdd7121",
+   "name": "💕老色逼(直连)",
+   "type": 1,
+   "api": "https://apilsbzy1.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
