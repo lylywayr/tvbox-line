@@ -1,0 +1,25 @@
+{
+ "current": {
+  "updated_at": "2026-12-22 10:31:19",
+  "main_sites": 186,
+  "tested": 181,
+  "ok": 129,
+  "ratio": 0.713,
+  "excluded": 0,
+  "accepted": 28,
+  "tried": 132,
+  "alerts": []
+ },
+ "history": [
+  {
+   "updated_at": "2026-12-22 10:31:19",
+   "main_sites": 186,
+   "tested": 181,
+   "ok": 129,
+   "ratio": 0.713,
+   "excluded": 0,
+   "accepted": 28,
+   "tried": 132
+  }
+ ]
+}

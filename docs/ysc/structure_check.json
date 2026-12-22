@@ -32,8 +32,8 @@
  ],
  "sites_ours": 52,
  "sites_from_his": 104,
- "sites_auto": 25,
- "sites_total": 183,
+ "sites_auto": 28,
+ "sites_total": 186,
  "excluded": [],
  "site_fields_our": [
   "api",
@@ -71,33 +71,33 @@
  "groups": [
   {
    "slug": "main",
-   "label": "⚡ 智选多仓 · 主仓 · 183站",
-   "sites": 183,
-   "bytes": 191376
+   "label": "⚡ 智选多仓 · 主仓 · 186站",
+   "sites": 186,
+   "bytes": 191374
   },
   {
    "slug": "live",
    "label": "📺 直播·栏目 · 11站",
    "sites": 11,
-   "bytes": 152842
+   "bytes": 152401
   },
   {
    "slug": "audio",
    "label": "🎧 听书·音乐 · 14站",
    "sites": 14,
-   "bytes": 153281
+   "bytes": 152840
   },
   {
    "slug": "kids",
    "label": "🧒 少儿 · 10站",
    "sites": 10,
-   "bytes": 153438
+   "bytes": 152997
   },
   {
    "slug": "vod",
-   "label": "🎬 影视点播 · 146站",
-   "sites": 146,
-   "bytes": 183060
+   "label": "🎬 影视点播 · 149站",
+   "sites": 149,
+   "bytes": 183058
   }
  ]
 }
