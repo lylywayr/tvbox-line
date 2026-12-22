@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22 12:44:04",
+ "updated_at": "2026-12-22 13:16:05",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -2432,6 +2432,486 @@
    "ts": 1797943413.417367,
    "checked": "2026-12-22",
    "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/py_jieyingshi.py": {
+   "name": "💖分享界影",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/网易云音乐.py": {
+   "name": "💖分享网易",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/cluntop/cluntop.github.io/refs/heads/main/py/Mang.py": {
+   "name": "💖分享茫然",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/酷我音乐.py": {
+   "name": "💖分享酷我",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/金牌.py": {
+   "name": "💖分享金牌",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/麻花.py": {
+   "name": "💖分享麻花",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/腾爱优芒B.py": {
+   "name": "💝分享AYTM",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://easyzz.dpdns.org/js/Emby-Easy.js": {
+   "name": "💝分享EmBy",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/ikanpp.py": {
+   "name": "💝分享IKan",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/一起看.py": {
+   "name": "💝分享一起",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/TVB云播.py": {
+   "name": "💝分享云播",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./JS/分享者yunduo.js": {
+   "name": "💝分享云朵",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://d.kstore.dev/download/4127/py/电影云集.py": {
+   "name": "💝分享云集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/分享者全看.py": {
+   "name": "💝分享全看",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/app99.py": {
+   "name": "💝分享剧圈",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/看客TV.py": {
+   "name": "💝分享剧迷",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/剧透社.py": {
+   "name": "💝分享剧透",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/华视界.py": {
+   "name": "💝分享华界",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/华视影院.py": {
+   "name": "💝分享华视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./JS/llsp.min.js": {
+   "name": "💝分享南瓜",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/厂长影视.py": {
+   "name": "💝分享厂长",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/js/厂长资源.js": {
+   "name": "💝分享厰長",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js": {
+   "name": "💝分享双星",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://clun.top/py/kkys.py": {
+   "name": "💝分享可可",
+   "ok": true,
+   "kbps": 5440,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "./PY/咕噜噜.py": {
+   "name": "💝分享咕咕",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/土豆浏览器.py": {
+   "name": "💝分享土豆",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/壹影视.py": {
+   "name": "💝分享壹影",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/dd.py": {
+   "name": "💝分享多多",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/影探聚合.py": {
+   "name": "💝分享多源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/分享咖咖.py": {
+   "name": "💝分享大咖",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/大米星球.py": {
+   "name": "💝分享大米",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/cluntop/cluntop.github.io/main/py/yangshipin.py": {
+   "name": "💝分享央卫",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/cluntop/cluntop.github.io/main/py/qiyoudy.py": {
+   "name": "💝分享奇优",
+   "ok": true,
+   "kbps": 2420,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/AppGet.js": {
+   "name": "💝分享奇迹",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/cluntop/cluntop.github.io/main/py/shanzha.py": {
+   "name": "💝分享山楂",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/9f46cd2d278e847a096e1543fb81329b.py": {
+   "name": "💝分享师兄",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/开端影视.py": {
+   "name": "💝分享开端",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/电影侠.py": {
+   "name": "💝分享影侠",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/分享者影巢.py": {
+   "name": "💝分享影巢",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/VS影院.py": {
+   "name": "💝分享影院",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/Appfox.py": {
+   "name": "💝分享快映",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/懂片帝.py": {
+   "name": "💝分享懂片",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/get.js": {
+   "name": "💝分享星河",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/JS/分享星辰.js": {
+   "name": "💝分享星辰",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/果果短剧.py": {
+   "name": "💝分享果果",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/橘汁.py": {
+   "name": "💝分享橘汁",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/河豚.py": {
+   "name": "💝分享河豚",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/落雪.py": {
+   "name": "💝分享洛雪",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/JS/hy.js": {
+   "name": "💝分享火云",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/getapp3.4.6.py": {
+   "name": "💝分享灵虎",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/ppx.py": {
+   "name": "💝分享爱剧",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./JS/片库.js": {
+   "name": "💝分享片库",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/分享者牛牛.py": {
+   "name": "💝分享牛牛",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/独播库.py": {
+   "name": "💝分享独播",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/珊瑚影视.py": {
+   "name": "💝分享珊瑚",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/白洋影院.py": {
+   "name": "💝分享白洋",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://wget.la/https://raw.githubusercontent.com/tushen6/Tattoo/refs/heads/main/OK/py/Applzxw.py": {
+   "name": "💝分享皮皮",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/42c2170121ea4d0ce07e0d3dfc4d09d6.py": {
+   "name": "💝分享盘库",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/看剧ai1.py": {
+   "name": "💝分享看AI",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/f05fb3db58ed6eeb41e2e850f4b09115.py": {
+   "name": "💝分享看剧",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797945315.1828234,
+   "checked": "2026-12-22",
+   "fails": 1
   }
  },
  "accepted": [
@@ -2981,6 +3461,301 @@
    "quickSearch": 1,
    "filterable": 0,
    "changeable": 0
+  },
+  {
+   "key": "xc_c2fc3b36",
+   "name": "⏮️┃低端┃外剧",
+   "type": 3,
+   "api": "csp_Ddrk",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "playerType": "2",
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_24acea11",
+   "name": "⚽┆看球┆体育",
+   "type": 3,
+   "api": "csp_Kanqiu",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://www.88kanqiu.one",
+   "style": {
+    "type": "list"
+   },
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_32ae8001",
+   "name": "⚽️球迷",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXB/qiumi.json",
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_7d10abd6",
+   "name": "⚾┃看球┃直播",
+   "type": 3,
+   "api": "csp_Kanqiu",
+   "searchable": 1,
+   "quickSearch": 1,
+   "style": {
+    "type": "list"
+   },
+   "changeable": 0,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_ca49dcbc",
+   "name": "✂️荐片",
+   "type": 3,
+   "api": "csp_Jianpian",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "https://gh-proxy.org/https://raw.githubusercontent.com/yoursmile66/TVBox/main/json/jianpian.json",
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_555163be",
+   "name": "❤️爱看影视(XP)",
+   "type": 3,
+   "api": "csp_XPath",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXP/ikan6.json",
+   "filterable": 0,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_765d6c5f",
+   "name": "二小🔹盘4k",
+   "type": 3,
+   "api": "csp_Mogg",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "site": "https://www.2xiaozhan.top"
+   },
+   "playerType": 2,
+   "jar": "./js/wp.jar"
+  },
+  {
+   "key": "xc_38c8f860",
+   "name": "低端影视",
+   "type": 3,
+   "api": "csp_Ddrk",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": " {\"site\":\"https://ddys.info/\"}",
+   "filterable": 0,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_d6731e4f",
+   "name": "傻样🔹盘4k",
+   "type": 3,
+   "api": "csp_Mogg",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "site": "http://38.76.197.172:12521/"
+   },
+   "playerType": 2,
+   "jar": "./js/wp.jar"
+  },
+  {
+   "key": "xc_b3ca1d96",
+   "name": "厂长影视",
+   "type": 3,
+   "api": "csp_ChangZhang",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "https://www.czzy.site/",
+   "filterable": "0",
+   "changeable": 0,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_4d99919c",
+   "name": "多多🔹盘4k",
+   "type": 3,
+   "api": "csp_Mogg",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "site": "https://tv.214521.xyz"
+   },
+   "playerType": 2,
+   "jar": "./js/wp.jar"
+  },
+  {
+   "key": "xc_431ac286",
+   "name": "大师兄(XPF)",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "https://gh-proxy.org/https://github.com/YuanHsing/freed/raw/master/TVBox/MaooXP/tvci.json",
+   "filterable": 1,
+   "changeable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_c3fc3fd1",
+   "name": "巴士动漫",
+   "type": 3,
+   "api": "csp_Dm84",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_9f6abe9b",
+   "name": "异界动漫",
+   "type": 3,
+   "api": "csp_Ysj",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_d1d354a1",
+   "name": "樱花动漫(XP)",
+   "type": 3,
+   "api": "csp_XPath",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "https://gh-proxy.org/https://github.com/YuanHsing/freed/raw/master/TVBox/MaooXP/yinghua2.json",
+   "filterable": 0,
+   "changeable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_26f4d0e2",
+   "name": "立播影视",
+   "type": 3,
+   "api": "csp_Libvio",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "{        \"site\": \"https://www.libvio.app\"      }",
+   "filterable": 0,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_67d01c76",
+   "name": "荐片｜APP",
+   "type": 3,
+   "api": "csp_Jianpian",
+   "searchable": 1,
+   "quickSearch": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_b6a44769",
+   "name": "讴歌🔹盘4k",
+   "type": 3,
+   "api": "csp_Mogg",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "site": "https://woog.nxog.eu.org/"
+   },
+   "playerType": 2,
+   "jar": "./js/wp.jar"
+  },
+  {
+   "key": "xc_d15b2008",
+   "name": "🀄️奈飞中文(XPF)",
+   "type": 3,
+   "api": "csp_XPathMacFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXP/naifeiorg.json",
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_95bb2208",
+   "name": "🍂┃荐片┃1080P",
+   "type": 3,
+   "api": "csp_Jianpian",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "site": "https://api.ztcgi.com"
+   },
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_c79e4720",
+   "name": "🍙蛋蛋赞(电影)(XPF)",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXP/dandanzan10.json",
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_8419941f",
+   "name": "🎁剧白白(XPF)",
+   "type": 3,
+   "api": "csp_XPathMacFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXP/jubaibai.json",
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_af556427",
+   "name": "🎤酷奇MV(XP)",
+   "type": 3,
+   "api": "csp_XPath",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXP/kuqimv.json",
+   "filterable": 0,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xc_d82e6ce5",
+   "name": "🎸MTV",
+   "type": 3,
+   "api": "csp_XPath",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "http://home.jundie.top:81/TVBox/MaooXB/mtv.json",
+   "filterable": 1,
+   "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/jar_5.png;md5;fc3fde9b610a6c46be779bc97a04664a"
+  },
+  {
+   "key": "xp_aec3afc2",
+   "name": "💝分享可可",
+   "type": 3,
+   "api": "https://clun.top/py/kkys.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "xp_5f6ee416",
+   "name": "💝分享奇优",
+   "type": 3,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/cluntop/cluntop.github.io/main/py/qiyoudy.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {}
   }
  ]
 }

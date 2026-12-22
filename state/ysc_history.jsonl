@@ -2,3 +2,4 @@
 {"updated_at": "2026-12-22 10:39:11", "main_sites": 203, "tested": 224, "ok": 149, "ratio": 0.665, "excluded": 0, "accepted": 45, "tried": 188}
 {"updated_at": "2026-12-22 11:35:49", "main_sites": 208, "tested": 212, "ok": 155, "ratio": 0.731, "excluded": 0, "accepted": 50, "tried": 244}
 {"updated_at": "2026-12-22 12:44:04", "main_sites": 212, "tested": 206, "ok": 156, "ratio": 0.757, "excluded": 0, "accepted": 54, "tried": 304}
+{"updated_at": "2026-12-22 13:16:05", "main_sites": 238, "tested": 250, "ok": 178, "ratio": 0.712, "excluded": 0, "accepted": 80, "tried": 364}
