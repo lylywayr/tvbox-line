@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 18:52:14",
+ "updated": "2026-12-22 19:17:19",
  "sources": [
   {
    "name": "影视仓官方多仓",
@@ -1162,6 +1162,21 @@
   {
    "name": "欧歌(影视仓线路)",
    "url": "https://raw.githubusercontent.com/kimwang1978/tvbox/main/%E6%AC%A7%E6%AD%8C/api.json",
+   "kind": "single"
+  },
+  {
+   "name": "欧歌(影视仓·旧)",
+   "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E6%AC%A7%E6%AD%8C.txt",
+   "kind": "single"
+  },
+  {
+   "name": "001github(影视仓)",
+   "url": "https://raw.githubusercontent.com/07751000/001github.io/main/ys.txt",
+   "kind": "single"
+  },
+  {
+   "name": "讴歌(影视仓)",
+   "url": "https://raw.githubusercontent.com/caonimagfw/tv-box/main/gggwang_tvbox/%F0%9F%A6%89%E8%AE%B4%E6%AD%8C.txt",
    "kind": "single"
   }
  ]

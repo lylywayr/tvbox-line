@@ -154,6 +154,12 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - workflow 把它们并进 /tmp/sp/main.json 一起过 JVM 体检；apply 把 ok 的写进 state/ysc_expand.json accepted[] → build_ysc 拼进主仓。
 - 目前池里符合条件候选 53 个（类在 dex 里的）。缺类的（PanSearch/XiaoZhiTiao/Mogg/... 约 60 个类）要补 dex 后才能测。
 
+### 5.4 体检加深 + 更多线路源（2026-12-22）
+
+- SpiderTest.testAll：homeContent 通过后再抽第一个分类调 `categoryContent(tid,"1",false,{})`，结果写 `deep`(true/false/null)——只做记录不参与 ok 判定。
+- sources.json 再加 3 个欧歌系线路（guo 欧歌.txt 21 站 / 001github ys.txt 110 站 / 讴歌 20 站；均为带 // 注释的宽松 JSON，pipeline 的 _strip_js_comments 已能解）。vbskycn 的 MY欧歌.txt 有坏行（字符串里换行）解不了，没加。
+- 缺类 csp dex 暂未做（mymine 预编译 jar 只含 Mogg 1 个；需整项目 gradle 构建，待办）。
+
 ## 6. GitHub Actions
 
 - `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。
