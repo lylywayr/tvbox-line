@@ -1,5 +1,5 @@
 {
- "updated": "",
+ "updated": "2026-12-22 18:52:14",
  "sources": [
   {
    "name": "影视仓官方多仓",
@@ -1138,6 +1138,31 @@
    "url": "https://jijietvbox.lol/jieluntan-jinyu.json",
    "kind": "single",
    "from": "user-list"
+  },
+  {
+   "name": "肥猫4K(影视仓线路)",
+   "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E8%82%A5%E7%8C%AB4k.txt",
+   "kind": "single"
+  },
+  {
+   "name": "PG(影视仓线路)",
+   "url": "https://raw.githubusercontent.com/fishforks/ol/main/PG.txt",
+   "kind": "single"
+  },
+  {
+   "name": "放牛(影视仓线路)",
+   "url": "https://raw.githubusercontent.com/fishforks/ol/main/%E6%94%BE%E7%89%9B.txt",
+   "kind": "single"
+  },
+  {
+   "name": "OK(影视仓线路)",
+   "url": "https://raw.githubusercontent.com/qirenzhidao/tvbox18/main/ok/ok.json",
+   "kind": "single"
+  },
+  {
+   "name": "欧歌(影视仓线路)",
+   "url": "https://raw.githubusercontent.com/kimwang1978/tvbox/main/%E6%AC%A7%E6%AD%8C/api.json",
+   "kind": "single"
   }
  ]
 }

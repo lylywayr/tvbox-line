@@ -16,6 +16,13 @@ https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/
 https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/repo.json
 ```
 
+**备用地址（jsDelivr 镜像，gh-proxy 抽风时用）**
+
+```
+https://cdn.jsdelivr.net/gh/lylywayr/tvbox-auto@main/docs/ysc/main.json
+https://cdn.jsdelivr.net/gh/lylywayr/tvbox-auto@main/docs/ysc/repo.json
+```
+
 ## 影视仓怎么用
 
 1. 打开影视仓 → 配置；
