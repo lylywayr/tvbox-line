@@ -160,6 +160,15 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - sources.json 再加 3 个欧歌系线路（guo 欧歌.txt 21 站 / 001github ys.txt 110 站 / 讴歌 20 站；均为带 // 注释的宽松 JSON，pipeline 的 _strip_js_comments 已能解）。vbskycn 的 MY欧歌.txt 有坏行（字符串里换行）解不了，没加。
 - 缺类 csp dex 暂未做（mymine 预编译 jar 只含 Mogg 1 个；需整项目 gradle 构建，待办）。
 
+### 5.5 缺类 csp 补 dex（jar_5.png）+ 状态 id 迁移（2026-12-22 晚）
+
+- **jar_5.png**：mymine/CatVodSpider 用 gradle assembleDebug 编出的 APK（4.7MB，66 个 spider 类：PanSearch/XiaoZhiTiao/Zhaozy/UpYun/YiSo/Mogg/XPath*/Jianpian/Libvio/AList/Kanqiu/Ddrk/Local/Zxzj/Notice…）镜像成 docs/ysc/jar_5.png（md5 fc3fde9b… 已登记 state/ysc_mirror.json）。
+  - 构建方式（Ubuntu 复现）：下载 mymine/CatVodSpider tar → 把 app/build.gradle 的 compileSdk/targetSdk 34→35 → `echo sdk.dir=$HOME/android-build/android-sdk > local.properties` → `JAVA_HOME=java-17 gradle-8.10.2 --no-daemon assembleDebug`（约 6 分钟）。
+  - ysc_csp_candidates：`extra_dex_classes()` 读 jar_5；类只在 jar_5 的候选自动带 `jar` 字段指向 jar_5 镜像地址（`PUBLIC_BASE/jar_5.png;md5;<md5>`）；SpiderTest URLClassLoader 循环 k=1..9，workflow dex2jar 循环含 jar_5。
+  - 通过：GH 实测 csp 118/147；accepted 54→80（其中 20 个 jar_5 类站）；主仓 212→238。
+- **状态 key 迁稳定 id**：ysc_daily 的 state/ysc_health.json 从 name 改 `site_id = md5(api|ext)[:12]`（entry 保留 name），自动迁移旧 state；excluded 仍输出 name 给 build_ysc。
+- **deep(categoryContent) 抽查**：试了两次（含 -XX:TieredStopAtLevel=1），本地能跑但 GH runner 仍 SIGSEGV（markWord::displaced_mark_helper）→ 已撤，不进每日流程（只可离线人工跑）。
+
 ## 6. GitHub Actions
 
 - `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。
