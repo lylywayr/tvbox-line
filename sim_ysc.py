@@ -39,7 +39,17 @@ def load_multi(multi_src):
 
 
 def load_single(url, local_fallback=None):
-    """读取单仓配置"""
+    """读取单仓配置：先试本地 docs/ysc/<name>.json（GH workflow 里不吃 gh-proxy 缓存/网络），再走 URL"""
+    try:
+        _u = str(url)
+        if '/docs/ysc/' in _u:
+            _lp = BASE / 'docs/ysc' / _u.split('/docs/ysc/', 1)[1].split('?')[0]
+            if _lp.exists() and _lp.suffix == '.json':
+                _j = P.jloads(_lp.read_bytes())
+                if isinstance(_j, dict) and isinstance(_j.get('sites'), list):
+                    return _j
+    except Exception:
+        pass
     try:
         b = P.fetch_smart(url, timeout=15, max_bytes=5_000_000)[2]
         j = P.jloads(b)

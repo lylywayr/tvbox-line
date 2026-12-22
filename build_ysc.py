@@ -284,19 +284,38 @@ def main():
     if excluded:
         all_sites = [s for s in all_sites if s.get('name') not in excluded]
 
+    # 分组仓：从主仓按名字自动切（跟随主仓，不再用旧的 docs/pro-*.json）
+    def _cls(n):
+        n = n or ''
+        if any(k in n for k in ('少儿', '儿童', '兔小贝', '贝乐虎', '宝宝', '亲子', '幼儿', '儿歌', '启蒙', 'kids')):
+            return 'kids'
+        if any(k in n for k in ('听书', '声阅', 'ximalaya', '喜马', 'A8音乐', '蜻蜓', 'FM', '音乐', '音频', 'DJ', '戏曲', '有声')):
+            return 'audio'
+        if any(k in n for k in ('央视', '直播', '栏目', '卫视', '球赛', '体育', '赛事', '斗鱼', '虎牙')):
+            return 'live'
+        return 'vod'
+
+    group_sites = {'live': [], 'audio': [], 'kids': [], 'vod': []}
+    for s in all_sites:
+        if str(s.get('key') or '').startswith('douban_'):
+            continue
+        group_sites[_cls(s.get('name'))].append(s)
+
+    GROUP_LABELS = {
+        'main': BRAND + ' · 主仓 · {n}站',
+        'live': '📺 直播·栏目 · {n}站',
+        'audio': '🎧 听书·音乐 · {n}站',
+        'kids': '🧒 少儿 · {n}站',
+        'vod': '🎬 影视点播 · {n}站',
+    }
     OUT.mkdir(parents=True, exist_ok=True)
     multi_urls, multi_store, summary = [], [], []
-    # 分组仓：按我们 52 站的四个分组输出；主仓 = 全部合并站点
-    for slug, label_tpl, src in GROUPS:
-        if src is None:
-            sites = all_sites
-        else:
-            src_cfg = json.loads((BASE / 'docs' / src).read_text(encoding='utf-8'))
-            sites = [clean_site(s) for s in src_cfg.get('sites') or [] if s.get('name') not in excluded]
+    for slug in ('main', 'live', 'audio', 'kids', 'vod'):
+        sites = all_sites if slug == 'main' else group_sites[slug]
         cfg = build(sites)
         fp = OUT / f'{slug}.json'
         fp.write_text(json.dumps(cfg, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-        label = label_tpl.format(n=len(sites))
+        label = GROUP_LABELS[slug].format(n=len(sites))
         url = f'{PUBLIC_BASE}/{slug}.json'
         multi_urls.append({'name': label, 'url': url})
         multi_store.append({'sourceName': label, 'sourceUrl': url})

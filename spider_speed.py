@@ -109,12 +109,19 @@ def process_drpy(site):
     mid = 'sp_' + hashlib.md5(name.encode()).hexdigest()[:10]
     res = {'name': name[:28], 'type': 3, 'engine': 'drpy', 'ok': False, 'ttfb_ms': None, 'kbps': None, 'host': '', 'note': ''}
     try:
-        ext = str(site.get('ext') or '')
-        if not ext.startswith('http'):
+        api = str(site.get('api') or '')
+        raw_ext = site.get('ext')
+        api_path = api.split('?')[0].lower()
+        # 两种写法：① 旧写法 ext=规则 URL（我们的 52 站多是 api=引擎js, ext=规则js）② api 本身就是规则 .js（他的站大量如此）
+        if isinstance(raw_ext, str) and raw_ext.startswith('http'):
+            rule_url = raw_ext
+        elif api_path.endswith('.js'):
+            rule_url = api
+        else:
             res['note'] = 'ext 非 URL'; return res
-        st, _, b = P.fetch(ext, timeout=12, max_bytes=600000)
+        st, _, b = P.fetch(rule_url, timeout=12, max_bytes=600000)
         rule = b.decode('utf-8', 'ignore')
-        if 'rule' not in rule[:3000]:
+        if 'rule' not in rule[:3000] and 'export' not in rule[:2000] and 'function' not in rule[:2000]:
             res['note'] = 'ext 非 drpy 规则'; return res
         JSDIR.mkdir(parents=True, exist_ok=True)
         (JSDIR / f'{mid}.js').write_text(rule, encoding='utf-8')

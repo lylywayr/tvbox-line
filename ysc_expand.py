@@ -69,10 +69,10 @@ def make_site(s, used_keys):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--limit', type=int, default=24)
-    ap.add_argument('--workers', type=int, default=6)
-    ap.add_argument('--retry-days', type=float, default=7)
-    ap.add_argument('--max-accepted', type=int, default=80)
+    ap.add_argument('--limit', type=int, default=60)
+    ap.add_argument('--workers', type=int, default=8)
+    ap.add_argument('--retry-days', type=float, default=3)
+    ap.add_argument('--max-accepted', type=int, default=200)
     ap.add_argument('--state', default=str(STATE / 'ysc_expand.json'))
     args = ap.parse_args()
 
@@ -135,6 +135,21 @@ def main():
             results[a] = r
             print('  ', 'OK ' if r.get('ok') else 'FAIL', (s.get('name') or '')[:20], s.get('type'),
                   r.get('kbps'), (r.get('note') or '')[:50])
+
+    # 失败的同一轮再试一次（降网络抖动假失败）
+    retry = [s for s in batch if not (results.get(api_key(s.get('api'))) or {}).get('ok')]
+    if retry:
+        with ThreadPoolExecutor(args.workers) as ex:
+            futs2 = {ex.submit(S.run_site, dict(s, key=s.get('key') or api_key(s.get('api')))): s for s in retry}
+            for f in as_completed(futs2):
+                s = futs2[f]; a = api_key(s.get('api'))
+                try:
+                    r2 = f.result()
+                except Exception as e:  # noqa
+                    r2 = {'ok': False, 'note': str(e)[:80]}
+                if r2.get('ok'):
+                    results[a] = r2
+                    print('   RETRY-OK', (s.get('name') or '')[:20], s.get('type'), r2.get('kbps'))
 
     added = 0
     for s in batch:
