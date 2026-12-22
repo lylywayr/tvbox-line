@@ -23,7 +23,7 @@ public class SpiderTest {
     List<URL> urls = new ArrayList<>();
     urls.add(new File("/tmp/sp/spider-jvm.jar").toURI().toURL());
     urls.add(new File(libsDir2, "shim.jar").toURI().toURL());
-    for (int k = 1; k <= 4; k++) { File jf = new File("/tmp/sp/jar" + k + "-jvm.jar"); if (jf.exists()) urls.add(jf.toURI().toURL()); }
+    for (int k = 1; k <= 9; k++) { File jf = new File("/tmp/sp/jar" + k + "-jvm.jar"); if (jf.exists()) urls.add(jf.toURI().toURL()); }
     if (libsDir2.isDirectory()) for (File f : libsDir2.listFiles()) if (f.getName().endsWith(".jar") && !f.getName().contains("monitor") && !f.getName().equals("shim.jar")) urls.add(f.toURI().toURL());
     URLClassLoader cl = new URLClassLoader(urls.toArray(new URL[0]), getClass().getClassLoader());
     Class<?> ctxCls = Class.forName("android.content.Context");
@@ -74,7 +74,7 @@ public class SpiderTest {
     Object app = RuntimeEnvironment.getApplication();
     List<URL> urls = new ArrayList<>();
     urls.add(new File("/tmp/sp/spider-jvm.jar").toURI().toURL());
-    for (int k = 1; k <= 4; k++) { File jf = new File("/tmp/sp/jar" + k + "-jvm.jar"); if (jf.exists()) urls.add(jf.toURI().toURL()); }
+    for (int k = 1; k <= 9; k++) { File jf = new File("/tmp/sp/jar" + k + "-jvm.jar"); if (jf.exists()) urls.add(jf.toURI().toURL()); }
     File libsDir = new File("/home/" + System.getProperty("user.name") + "/spider-jvm-test/libs");
     if (libsDir.isDirectory()) for (File f : libsDir.listFiles()) if (f.getName().endsWith(".jar") && !f.getName().contains("monitor")) urls.add(f.toURI().toURL());
     URLClassLoader cl = new URLClassLoader(urls.toArray(new URL[0]), getClass().getClassLoader());
@@ -111,7 +111,7 @@ public class SpiderTest {
     System.out.println("APP " + app);
     List<URL> urls = new ArrayList<>();
     urls.add(new File("/tmp/sp/spider-jvm.jar").toURI().toURL());
-    for (int k = 1; k <= 4; k++) { File jf = new File("/tmp/sp/jar" + k + "-jvm.jar"); if (jf.exists()) urls.add(jf.toURI().toURL()); }
+    for (int k = 1; k <= 9; k++) { File jf = new File("/tmp/sp/jar" + k + "-jvm.jar"); if (jf.exists()) urls.add(jf.toURI().toURL()); }
     File libsDir = new File("/home/" + System.getProperty("user.name") + "/spider-jvm-test/libs");
     if (libsDir.isDirectory()) for (File f : libsDir.listFiles()) if (f.getName().endsWith(".jar") && !f.getName().contains("monitor")) urls.add(f.toURI().toURL());
     // app-jvm.jar removed (dex2jar-verified error in com.androidx.*)

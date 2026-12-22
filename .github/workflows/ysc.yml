@@ -72,14 +72,14 @@ jobs:
           set -e
           mkdir -p /tmp/sp
           cp docs/ysc/spider.png /tmp/sp/spider.png
-          for i in 1 2 3 4; do cp docs/ysc/jar_$i.png /tmp/sp/jar_$i.png; done
+          for i in 1 2 3 4 5; do cp docs/ysc/jar_$i.png /tmp/sp/jar_$i.png; done
           cp docs/ysc/main.json /tmp/sp/main.json
           curl -sSL -o /tmp/dex2jar.zip https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip
           unzip -q -o /tmp/dex2jar.zip -d "$HOME/dex2jar"
           D2J="$(find "$HOME/dex2jar" -name d2j-dex2jar.sh | head -1)"
           chmod +x "$(dirname "$D2J")"/*.sh || true
           cd /tmp/sp
-          for item in "spider.png:spider-jvm.jar" "jar_1.png:jar1-jvm.jar" "jar_2.png:jar2-jvm.jar" "jar_3.png:jar3-jvm.jar" "jar_4.png:jar4-jvm.jar"; do
+          for item in "spider.png:spider-jvm.jar" "jar_1.png:jar1-jvm.jar" "jar_2.png:jar2-jvm.jar" "jar_3.png:jar3-jvm.jar" "jar_4.png:jar4-jvm.jar" "jar_5.png:jar5-jvm.jar"; do
             img="${item%%:*}"; out="${item##*:}"
             rm -rf dx && mkdir dx && (cd dx && unzip -o -q "../$img" classes.dex)
             bash "$D2J" -f -o "$out" dx/classes.dex > /dev/null

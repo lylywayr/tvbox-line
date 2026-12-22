@@ -25,10 +25,35 @@ TOOL_CLASSES = {'Push', 'Market', 'Config', 'LocalFile', 'Proxy', 'Init', 'Spide
                 'JSDemo', 'Danmu', 'Wallpaper', 'Samba', 'WebDAV', 'AList', 'Wogg'}
 
 
-def dex_classes():
-    z = zipfile.ZipFile(BASE / 'docs/ysc/spider.png')
-    blob = z.read('classes.dex')
+def _classes_of(png):
+    z = zipfile.ZipFile(png)
+    blob = b''.join(z.read(n) for n in z.namelist() if n.endswith('.dex'))
     return set(m.decode() for m in re.findall(rb'Lcom/github/catvod/spider/([A-Za-z0-9_]+)(?:\$[A-Za-z0-9_]+)?;', blob))
+
+
+def dex_classes():
+    return _classes_of(BASE / 'docs/ysc/spider.png')
+
+
+def extra_dex_classes():
+    """jar_5.png（mymine/CatVodSpider 编出来的 dex）里的类：这些类不在主 spider dex，要靠站点 jar 指向 jar_5"""
+    try:
+        return _classes_of(BASE / 'docs/ysc/jar_5.png')
+    except Exception:
+        return set()
+
+
+def jar5_url():
+    try:
+        import build_ysc as B
+        pub = B.PUBLIC_BASE
+        m = load(STATE / 'ysc_mirror.json', {}) or {}
+        for md5, fn in (m.get('by_md5') or {}).items():
+            if fn == 'jar_5.png':
+                return f'{pub}/jar_5.png;md5;{md5}'
+    except Exception:
+        pass
+    return '' 
 
 
 def site_id(s):
@@ -60,6 +85,8 @@ def main():
 
     if args.cmd == 'prepare':
         have = dex_classes()
+        extra = extra_dex_classes() - have
+        j5 = jar5_url()
         cfg = load(BASE / 'docs/config.json', {}) or {}
         main = load(BASE / 'docs/ysc/main.json', {}) or {}
         main_apis = {str(s.get('api')) for s in main.get('sites') or []}
@@ -72,7 +99,7 @@ def main():
             if not api.startswith('csp_'):
                 continue
             cls = api[4:]
-            if cls not in have or cls in TOOL_CLASSES:
+            if (cls not in have and cls not in extra) or cls in TOOL_CLASSES:
                 continue
             nm = s.get('name') or ''
             if not nm or api in main_apis or api in acc_apis or nm in main_names:
@@ -91,6 +118,8 @@ def main():
             for k in ('ext', 'style', 'filterable', 'changeable', 'playerType', 'timeout', 'jar'):
                 if s.get(k) not in (None, ''):
                     out[k] = s[k]
+            if cls in extra and not out.get('jar') and j5:
+                out['jar'] = j5
             cands.append((sid, out))
         cands.sort(key=lambda x: x[1]['name'])
         batch = cands[:args.limit]
