@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-22 14:47:52",
- "main_sites": 237,
- "tested": 237,
- "ok": 180,
- "ratio": 0.759,
+ "updated_at": "2026-12-22 15:12:23",
+ "main_sites": 240,
+ "tested": 239,
+ "ok": 182,
+ "ratio": 0.762,
  "excluded": 0,
- "accepted": 84,
- "tried": 409,
+ "accepted": 87,
+ "tried": 429,
  "alerts": [],
  "prev": {
-  "updated_at": "2026-12-22 14:02:40",
-  "main_sites": 242,
-  "ok": 183,
-  "tested": 243
+  "updated_at": "2026-12-22 14:47:52",
+  "main_sites": 237,
+  "ok": 180,
+  "tested": 237
  }
 }

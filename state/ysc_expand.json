@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22 14:02:40",
+ "updated_at": "2026-12-22 15:12:23",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -354,20 +354,20 @@
    "fails": 2
   },
   "http://caiji.dyttzyapi.com/api.php/provide/vod": {
-   "name": "影视 • 电影天堂",
+   "name": "影视 | 电影天堂",
    "ok": false,
    "kbps": null,
-   "ts": 1797472689.4931402,
-   "checked": "2026-12-17",
-   "fails": 1
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 2
   },
   "https://caiji.moduapi.cc/api.php/provide/vod/": {
    "name": "影视 • 魔都",
-   "ok": false,
-   "kbps": null,
-   "ts": 1797472689.4931402,
-   "checked": "2026-12-17",
-   "fails": 1
+   "ok": true,
+   "kbps": 12441,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 0
   },
   "https://caiji.kuaichezy.org/api.php/provide/vod/": {
    "name": "快车｜采集",
@@ -437,9 +437,9 @@
    "name": "牛牛 | 采集",
    "ok": false,
    "kbps": null,
-   "ts": 1797472689.4931402,
-   "checked": "2026-12-17",
-   "fails": 1
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 2
   },
   "https://api.maoyanapi.top/api.php/provide/vod": {
    "name": "猫眼资源",
@@ -571,11 +571,11 @@
   },
   "https://lzzyapi.com/api.php/provide/vod/": {
    "name": "量子 | 采集",
-   "ok": false,
-   "kbps": null,
-   "ts": 1797555551.5518746,
-   "checked": "2026-12-18",
-   "fails": 1
+   "ok": true,
+   "kbps": 2893,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 0
   },
   "https://lzizy8.com/api.php/provide/vod/": {
    "name": "量子┃二号",
@@ -3272,6 +3272,166 @@
    "ts": 1797948143.487447,
    "checked": "2026-12-22",
    "fails": 1
+  },
+  "https://tyyszyapi.com/api.php/provide/vod/": {
+   "name": "天涯｜采集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://www.huyaapi.com/api.php/provide/vod/at/json?ac=list": {
+   "name": "虎牙资源",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://apittzy.com/api.php/provide/vod/at/xml": {
+   "name": "*探探",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/huavod.py": {
+   "name": "华视[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://ghproxy.com/https://raw.githubusercontent.com/xianyuyimu/TVBOX-/main/一木源/JAR/网盘jar/小雅搜索.js": {
+   "name": "小雅搜索",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/maple.py": {
+   "name": "枫叶[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/pianku4k.py": {
+   "name": "片库[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/yangshipin.py": {
+   "name": "直播[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/shortfilm.py": {
+   "name": "短剧[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/hongguo.py": {
+   "name": "红果[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/douban.py": {
+   "name": "豆瓣[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/VIP%E5%85%94.py": {
+   "name": "贵宾兔 | 影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/8kvod.py": {
+   "name": "酷客[py]",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/fy.py": {
+   "name": "👖裤佬丨枫叶丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/七猫.py": {
+   "name": "💖分享七猫",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/酷我音乐.py": {
+   "name": "💖分享酷我",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/分享巴卜.py": {
+   "name": "💝分享巴卜",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://pan.szfx.top/down.php/540e0c721a30390c4f5d2d77b8286905.py": {
+   "name": "💝分享皮皮",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gcore.jsdelivr.net/gh/jinenge/tvbox@main/lib/drpy2.min.js": {
+   "name": "📚儿童┃启蒙",
+   "ok": true,
+   "kbps": 923,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/drpy2.min.js": {
+   "name": "📺️优裤 | 官方",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797952316.7852182,
+   "checked": "2026-12-22",
+   "fails": 1
   }
  },
  "accepted": [
@@ -4161,6 +4321,38 @@
    "quickSearch": 1,
    "filterable": 0,
    "changeable": 0
+  },
+  {
+   "key": "xp_0be92695",
+   "name": "影视 • 魔都",
+   "type": 1,
+   "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1
+  },
+  {
+   "key": "xp_4ef30ba9",
+   "name": "量子 | 采集",
+   "type": 1,
+   "api": "https://lzzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "xp_56238722",
+   "name": "📚儿童┃启蒙",
+   "type": 3,
+   "api": "https://gcore.jsdelivr.net/gh/jinenge/tvbox@main/lib/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 0,
+   "style": {
+    "type": "rect",
+    "ratio": 1.597
+   },
+   "ext": "https://gcore.jsdelivr.net/gh/jinenge/tvbox@main/lib/兔小贝.js"
   }
  ]
 }
