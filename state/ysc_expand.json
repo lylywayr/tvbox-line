@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22 11:35:48",
+ "updated_at": "2026-12-22 12:44:04",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -1952,6 +1952,486 @@
    "ts": 1797939327.2474344,
    "checked": "2026-12-22",
    "fails": 1
+  },
+  "./js/678.js": {
+   "name": "闪雷 • MP4",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./py/零度影视.py": {
+   "name": "零度｜APP",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./js/DJ音乐.js": {
+   "name": "音频 • DJ音乐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://chigua.eu.org/py/网络直播.py": {
+   "name": "🌇｜网络｜直播",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/48e9d346cdf6da376c53136693bec95a.py": {
+   "name": "🌟丨七星丨短剧",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://chigua.eu.org/py/星芽短剧.py": {
+   "name": "🌟丨星芽丨短剧",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/js/哔站教育.js": {
+   "name": "🍬哔站教育",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/js/哔哩纪录片.js": {
+   "name": "🍬哔站记录片",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/raw.githubusercontent.com/zhoujck/config/main/js/豆瓣.js": {
+   "name": "🍬糖果影视🍬",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://chigua.eu.org/js/online/drpy2.min.js": {
+   "name": "🎇｜奇奇｜解析",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://raw.giteeusercontent.com/cttv8/ctyl/raw/master/ys/jar/drpy2.min.js": {
+   "name": "🎤酷奇┃MV",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js": {
+   "name": "🐟斗鱼┃直播",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./lib/drpy2.min.js": {
+   "name": "🐭┃贱贱┃P2P",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://bitbucket.org/guot55/ygbh/raw/main/pro/js/live2vod.js": {
+   "name": "🐼️电视┃直播",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://jihulab.com/yueer/yueera/-/raw/main/9.25/vip/drpy2.min.js": {
+   "name": "👂海洋听书",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/447cf39f4cb26681ecacfd7f29cd0029.py": {
+   "name": "👖裤佬丨2BT丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/40d30fe3d9671e0d700f1c272bb20aaa.js": {
+   "name": "👖裤佬丨Emby丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://tvbox.catvod.com/js/drpy2.min.js": {
+   "name": "👖裤佬丨MG丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/MiFunP动漫.py": {
+   "name": "👖裤佬丨MiFunP丨PY",
+   "ok": true,
+   "kbps": 14740,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/天天影视.py": {
+   "name": "👖裤佬丨云播丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/b1cdcf76574a0cb24d5b937d46458cdf.py": {
+   "name": "👖裤佬丨兄弟丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py": {
+   "name": "👖裤佬丨八戒丨PY",
+   "ok": true,
+   "kbps": 7957,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/JB.py": {
+   "name": "👖裤佬丨剧吧丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/%E5%8D%8E%E6%95%B0.py": {
+   "name": "👖裤佬丨华数丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://play.iptv365.org/%E5%A4%A9%E5%A4%A9%E5%BC%80%E5%BF%83/api/drpy2.min.js": {
+   "name": "👖裤佬丨博看丨听书",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/wawa.py": {
+   "name": "👖裤佬丨哇哇丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/cluntop/cluntop.github.io/refs/heads/main/py/哔哩视频.py": {
+   "name": "👖裤佬丨哔哩丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/skapp.py": {
+   "name": "👖裤佬丨嘶哩丨动漫",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/9a74bfc73bb24b1582d75d4fc1af6bee.py": {
+   "name": "👖裤佬丨威士丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/JS/快映.js": {
+   "name": "👖裤佬丨快映丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/JS/分享月光.js": {
+   "name": "👖裤佬丨月光丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/fy.py": {
+   "name": "👖裤佬丨枫叶丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/2090fedb67387ea1a1ad908a94eb0aa6.py": {
+   "name": "👖裤佬丨枫叶丨音乐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/0338609bd59d7b27226f5a269ec97936.js": {
+   "name": "👖裤佬丨永乐丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/f6690a283956c245aee15ef24411afde.js": {
+   "name": "👖裤佬丨海龟丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/tt/refs/heads/0/ppx.py": {
+   "name": "👖裤佬丨爱剧丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/b3284feb00815ddd5d7e71e1468d9cf1.py": {
+   "name": "👖裤佬丨爱听丨音乐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/fbe5493683cbef26437721513d495d7d.js": {
+   "name": "👖裤佬丨独播丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/60fab5ff33f0b0fd88f099ae3be708bf.py": {
+   "name": "👖裤佬丨猎手丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/AppToV5.py": {
+   "name": "👖裤佬丨看剧丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://pan.vma.cc/pan/down.php/ec67b9045d393737f073d2c9365533f0.js": {
+   "name": "👖裤佬丨看吧丨动漫",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/93e0decefe3a2ad8949c5fe389d6cab2.js": {
+   "name": "👖裤佬丨短剧丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/网易云音乐.py": {
+   "name": "👖裤佬丨网易丨音乐",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/%E7%BD%91%E7%BB%9C%E7%9B%B4%E6%92%AD.py": {
+   "name": "👖裤佬丨聚合丨备用",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/643d3f9a0b601f25d3e372eeb66e82a5.py": {
+   "name": "👖裤佬丨芒果丨PY",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://mpimg.cn/down.php/16ba56f7ddd38134bb0725ad63f1f72b.js": {
+   "name": "👖裤佬丨荐片丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/%E8%BF%BD%E5%89%A7.py": {
+   "name": "👖裤佬丨追剧丨影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://wget.la/https://raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js": {
+   "name": "👖裤佬丨酷六丨JS",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/MiFunP动漫.py": {
+   "name": "💖分享MiFunP",
+   "ok": true,
+   "kbps": 14995,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/七猫.py": {
+   "name": "💖分享七猫",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://d.kstore.dev/download/4127/PY/分享努努.py": {
+   "name": "💖分享努努",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py": {
+   "name": "💖分享在线",
+   "ok": true,
+   "kbps": 5319,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 0
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/国外剧APP.py": {
+   "name": "💖分享外剧",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/歪比.py": {
+   "name": "💖分享巴卜",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/直播平台.py": {
+   "name": "💖分享平台",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/mygoww/xoxo/main/libs/drpy2.min.js": {
+   "name": "💖分享年年",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/分享新河.py": {
+   "name": "💖分享新河",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "./PY/极速追剧.py": {
+   "name": "💖分享极速",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/枫叶音乐.py": {
+   "name": "💖分享枫叶",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/爱听音乐.py": {
+   "name": "💖分享爱听",
+   "ok": false,
+   "kbps": null,
+   "ts": 1797943413.417367,
+   "checked": "2026-12-22",
+   "fails": 1
   }
  },
  "accepted": [
@@ -2461,6 +2941,46 @@
     ]
    },
    "playerType": 2
+  },
+  {
+   "key": "xp_1e54c791",
+   "name": "👖裤佬丨MiFunP丨PY",
+   "type": 3,
+   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/PY/MiFunP动漫.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1
+  },
+  {
+   "key": "xp_69c6ebdb",
+   "name": "👖裤佬丨八戒丨PY",
+   "type": 3,
+   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "changeable": 0
+  },
+  {
+   "key": "xp_d43375d8",
+   "name": "💖分享MiFunP",
+   "type": 3,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/PY/MiFunP动漫.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1
+  },
+  {
+   "key": "xp_0531f01c",
+   "name": "💖分享在线",
+   "type": 3,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/八戒影视.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0,
+   "changeable": 0
   }
  ]
 }
