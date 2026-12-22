@@ -186,6 +186,16 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 旧的聚合体检面板挪到 `docs/dashboard.html`（`pipeline.py` 的 DASH_TPL 现在写 dashboard.html，不再覆盖首页）
 - 新增/改动 index.html 后 push → Pages 约 1 分钟自动重建。
 
+## 6.2 2026-12-22 晚：私有主仓 + 公开输出仓 + 治乱/清理（照主人 10 条）
+
+- **主仓 tvbox-auto 已改私有**；线路公开输出仓 **lylywayr/tvbox-line**（根目录= 原来 docs/ysc 内容 + index.html + README，Pages 也在这个仓：https://lylywayr.github.io/tvbox-line/）。PUBLIC_BASE 已改成 `https://gh-proxy.org/https://raw.githubusercontent.com/{{user}}/tvbox-line/main`。旧地址全部 404，影视仓里换成新地址。
+- workflow 新增 `Publish to public repo (tvbox-line)` 步骤：用 repo secret `PUB_PUSH_TOKEN`（就是用户的 GH_TOKEN）clone tvbox-line → 拷 docs/ysc 文件 → commit；`if: always()`。
+- **治乱**（build_ysc）：非豆瓣站按健康分(通过 1e9 + kbps)降序排序；同名去重、同品牌去重（curate.brand）；分组低于 5 个 → guard 报 quota 警。
+- **过期清理**（ysc_daily）：动态扩充站（state/ysc_expand.json accepted 的 xp_/xc_）连续失败且超过 30 天 → `retired`（state/ysc_retired.json，build_ysc 永久滤掉，7 天复检不再复活）；超 180 天从 health 删掉；tried 超 90 天删（可重试）；history 只留 120 行。**源站点（我们 52 + 他的 104 + 豆瓣）永不 retired**。
+- **邮箱推送**：ysc_guard 的 GitHub Issue 报警里 @owner + assignee=owner（GitHub 会给账号邮箱发通知）。
+- 扩量：ysc_expand --limit 120、csp candidates --limit 80（每周一次）。
+- 反代：gh-proxy 挂了可直连 GitHub Pages? 公开仓 raw/pages: https://{{user}}.github.io/tvbox-line/main.json（Pages 里有页面）或 raw.githubusercontent。
+
 ## 7. 本地环境备忘
 
 - **Minis 沙箱 shell**（跑 `shell_execute` 的地方）：`/opt/tvbox-auto`、`/root/drpy-node`、python3/curl/git；也有 crontab（`crontab -l` 看）。`/var/minis/workspace/tvbox-tv/` 存过程文件（截图/报告）。
