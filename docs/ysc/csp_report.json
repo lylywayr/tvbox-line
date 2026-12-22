@@ -4,42 +4,42 @@
   "api": "csp_Douban",
   "ok": true,
   "len": 12299,
-  "ms": 1519
+  "ms": 1413
  },
  {
   "name": "⚡ 智选多仓 · 更新公告",
   "api": "csp_Douban",
   "ok": true,
   "len": 12299,
-  "ms": 1336
+  "ms": 2073
  },
  {
   "name": "🐲玩偶｜4K弹幕",
   "api": "csp_Duopan",
   "ok": false,
   "err": "java.lang.NoSuchMethodError: 'org.json.JSONObject com.github.catvod.spider.merge.m.s.q(java.lang.String)'",
-  "ms": 6
+  "ms": 4
  },
  {
   "name": "❤八零｜4K弹幕",
   "api": "csp_PanWebShare",
   "ok": true,
   "len": 55790,
-  "ms": 485
+  "ms": 480
  },
  {
   "name": "💡热播｜影视",
   "api": "csp_AppRJ",
   "ok": false,
   "len": 0,
-  "ms": 1048
+  "ms": 892
  },
  {
   "name": "💡农民｜影视",
   "api": "csp_Wwys",
   "ok": true,
   "len": 3078,
-  "ms": 3614
+  "ms": 1761
  },
  {
   "name": "💡三六｜视频",
@@ -53,98 +53,98 @@
   "api": "csp_SaoHuo",
   "ok": true,
   "len": 2330,
-  "ms": 1022
+  "ms": 677
  },
  {
   "name": "💡金牌｜影视",
   "api": "csp_Jpys",
   "ok": true,
   "len": 144,
-  "ms": 4307
+  "ms": 4703
  },
  {
   "name": "💡瓜子｜影视",
   "api": "csp_Gz360",
   "ok": true,
   "len": 177,
-  "ms": 663
+  "ms": 401
  },
  {
   "name": "💡移动｜影视",
   "api": "csp_Yidong4K",
   "ok": false,
   "err": "java.lang.StackOverflowError",
-  "ms": 4
+  "ms": 3
  },
  {
   "name": "💡柠檬｜影视",
   "api": "csp_Nmvod",
   "ok": true,
   "len": 5491,
-  "ms": 1469
+  "ms": 1197
  },
  {
   "name": "💡一起┃影视",
   "api": "csp_AppYQK",
   "ok": false,
   "err": "org.json.JSONException: Value null at data of type org.json.JSONObject$1 cannot be converted to JSONObject",
-  "ms": 1206
+  "ms": 1028
  },
  {
   "name": "💡咕噜┃影视",
   "api": "csp_Gulu",
   "ok": true,
   "len": 7847,
-  "ms": 823
+  "ms": 803
  },
  {
   "name": "💡布布┃影视",
   "api": "csp_YunDuo",
   "ok": false,
   "len": 0,
-  "ms": 1909
+  "ms": 1825
  },
  {
   "name": "💡韩圈┃影视",
   "api": "csp_Hxq",
   "ok": true,
   "len": 4136,
-  "ms": 1380
+  "ms": 1106
  },
  {
   "name": "💡独播 ┃ 影视",
   "api": "csp_Duboku",
   "ok": true,
-  "len": 27902,
-  "ms": 370
+  "len": 27900,
+  "ms": 317
  },
  {
   "name": "💡快映┃影视",
   "api": "csp_AppFox",
   "ok": false,
   "len": 2,
-  "ms": 1925
+  "ms": 1674
  },
  {
   "name": "💡师兄┃影视",
   "api": "csp_AppV7",
   "ok": true,
   "len": 144,
-  "ms": 1
+  "ms": 2
  },
  {
   "name": "💡星辰丨影视",
   "api": "csp_XingChen",
   "ok": true,
   "len": 190,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "💡爱看丨影视",
   "api": "csp_Ikanbot",
   "ok": true,
   "len": 1804,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "💡1905丨影视",
@@ -158,182 +158,182 @@
   "api": "csp_AppQi",
   "ok": true,
   "len": 9971,
-  "ms": 4824
+  "ms": 4917
  },
  {
   "name": "💡厂长丨影视",
   "api": "csp_Czsapp",
   "ok": true,
   "len": 39,
-  "ms": 568
+  "ms": 438
  },
  {
   "name": "👑蓝鹰丨影视",
   "api": "csp_AppQi",
   "ok": true,
   "len": 52,
-  "ms": 538
+  "ms": 1193
  },
  {
   "name": "👑王子丨APP",
   "api": "csp_AppGet",
   "ok": true,
   "len": 7999,
-  "ms": 433
+  "ms": 248
  },
  {
   "name": "👑剧圈丨APP",
   "api": "csp_App99",
   "ok": true,
   "len": 819,
-  "ms": 1330
+  "ms": 1132
  },
  {
   "name": "👑茉莉丨APP",
   "api": "csp_AppGet",
   "ok": true,
   "len": 11610,
-  "ms": 3126
+  "ms": 2696
  },
  {
   "name": "🎃荐片┃磁力",
   "api": "csp_JianPian",
   "ok": true,
   "len": 178,
-  "ms": 12384
+  "ms": 2333
  },
  {
   "name": "🎃New6V｜磁力",
   "api": "csp_New6v",
   "ok": true,
   "len": 738,
-  "ms": 1396
+  "ms": 1175
  },
  {
   "name": "❤玩偶｜4K",
   "api": "csp_PanWebShare",
   "ok": true,
   "len": 55853,
-  "ms": 329
+  "ms": 411
  },
  {
   "name": "❤蜡笔｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 2889
+  "ms": 2863
  },
  {
   "name": "❤至臻｜4K",
   "api": "csp_PanWebShareHJ",
   "ok": true,
-  "len": 9345,
-  "ms": 1065
+  "len": 9035,
+  "ms": 1152
  },
  {
   "name": "❤多多｜4K",
   "api": "csp_PanWebShare",
   "ok": true,
-  "len": 47515,
-  "ms": 1481
+  "len": 47517,
+  "ms": 852
  },
  {
   "name": "❤木偶｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 7407
+  "ms": 7359
  },
  {
   "name": "❤虎斑｜4K",
   "api": "csp_PanWebShare",
   "ok": false,
   "err": "java.lang.NullPointerException: Cannot invoke \"String.startsWith(String)\" because \"<parameter1>\" is null",
-  "ms": 9409
+  "ms": 8014
  },
  {
   "name": "❤二小｜4K",
   "api": "csp_PanWebShare",
   "ok": true,
   "len": 6047,
-  "ms": 10330
+  "ms": 10633
  },
  {
   "name": "❤盘搜｜搜索",
   "api": "csp_PanSou",
   "ok": false,
   "err": "java.lang.StackOverflowError",
-  "ms": 10
+  "ms": 2
  },
  {
   "name": "❤我的｜阿离",
   "api": "csp_PanAli",
   "ok": true,
   "len": 105,
-  "ms": 4
+  "ms": 2
  },
  {
   "name": "❤我的｜夸父",
   "api": "csp_PanQuark",
   "ok": true,
   "len": 105,
-  "ms": 3
+  "ms": 2
  },
  {
   "name": "❤我的｜UC",
   "api": "csp_PanUC",
   "ok": true,
   "len": 105,
-  "ms": 3
+  "ms": 2
  },
  {
   "name": "❤我的｜肚盘",
   "api": "csp_PanBaidu",
   "ok": true,
   "len": 105,
-  "ms": 2
+  "ms": 1
  },
  {
   "name": "❤我的｜雷电",
   "api": "csp_PanXunlei",
   "ok": true,
   "len": 105,
-  "ms": 12
+  "ms": 4
  },
  {
   "name": "🧿养生｜知识",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 635,
-  "ms": 647
+  "ms": 741
  },
  {
   "name": "🧿面包｜影视",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 182,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🧿VIP｜影视",
   "api": "csp_XBPQ",
   "ok": false,
   "err": "java.lang.NoClassDefFoundError: com\/github\/catvod\/spider\/merge\/C0\/P\/g",
-  "ms": 178
+  "ms": 172
  },
  {
   "name": "🧿先生｜影视",
   "api": "csp_XBPQ",
   "ok": false,
   "err": "java.lang.NoClassDefFoundError: com\/github\/catvod\/spider\/merge\/C0\/P\/g",
-  "ms": 149
+  "ms": 160
  },
  {
   "name": "🧿韩剧｜影视",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 248,
-  "ms": 124
+  "ms": 61
  },
  {
   "name": "🚑急救｜教学",
@@ -347,35 +347,35 @@
   "api": "csp_Djuu",
   "ok": true,
   "len": 78,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🌸戏曲｜多多",
   "api": "csp_AppLY",
   "ok": true,
   "len": 3034,
-  "ms": 1567
+  "ms": 1339
  },
  {
   "name": "🌸蜻蜓丨FM",
   "api": "csp_QingtingFM",
   "ok": true,
   "len": 1569,
-  "ms": 3
+  "ms": 1
  },
  {
   "name": "🌸堇夏丨听书",
   "api": "csp_TingJinxia",
   "ok": true,
   "len": 457,
-  "ms": 1552
+  "ms": 3432
  },
  {
   "name": "🌸博看丨听书",
   "api": "csp_TingBokan",
   "ok": false,
   "len": 2,
-  "ms": 1
+  "ms": 0
  },
  {
   "name": "🌸听友┃听书",
@@ -389,21 +389,21 @@
   "api": "csp_Douyu",
   "ok": true,
   "len": 477,
-  "ms": 63
+  "ms": 31
  },
  {
   "name": "🅱️哔哩｜影视",
   "api": "csp_BiliYS",
   "ok": true,
   "len": 2176,
-  "ms": 575
+  "ms": 455
  },
  {
   "name": "🤣哆啦┃新番社",
   "api": "csp_XBPQ",
   "ok": true,
   "len": 352,
-  "ms": 149
+  "ms": 60
  },
  {
   "name": "🤣赏月┃动漫",
@@ -438,210 +438,189 @@
   "api": "csp_Bili",
   "ok": true,
   "len": 618,
-  "ms": 700
+  "ms": 444
  },
  {
   "name": "🅰学堂┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 89688,
-  "ms": 359
+  "ms": 249
  },
  {
   "name": "🅰少儿┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 10279,
-  "ms": 349
+  "ms": 252
  },
  {
   "name": "🅰️小学┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 8243,
-  "ms": 354
+  "ms": 242
  },
  {
   "name": "🅰️初中┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 36031,
-  "ms": 360
+  "ms": 243
  },
  {
   "name": "🅰️高中┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 36591,
-  "ms": 350
+  "ms": 245
  },
  {
   "name": "🧒口才┃儿童",
   "api": "csp_Bili",
   "ok": true,
   "len": 592,
-  "ms": 350
+  "ms": 258
  },
  {
   "name": "🧒拼音┃儿童",
   "api": "csp_Bili",
   "ok": true,
   "len": 462,
-  "ms": 350
+  "ms": 267
  },
  {
   "name": "🧒识字┃儿童",
   "api": "csp_Bili",
   "ok": true,
   "len": 356,
-  "ms": 360
+  "ms": 254
  },
  {
   "name": "🧒思维┃儿童",
   "api": "csp_Bili",
   "ok": true,
   "len": 371,
-  "ms": 373
+  "ms": 245
  },
  {
   "name": "🧒英语┃儿童",
   "api": "csp_Bili",
   "ok": true,
   "len": 318,
-  "ms": 352
+  "ms": 274
  },
  {
   "name": "🧒科学┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 6883,
-  "ms": 386
+  "ms": 252
  },
  {
   "name": "🧒国学┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 6882,
-  "ms": 518
+  "ms": 245
  },
  {
   "name": "🧒地理┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 6881,
-  "ms": 359
+  "ms": 245
  },
  {
   "name": "🧒编程┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 187,
-  "ms": 370
+  "ms": 262
  },
  {
   "name": "🧒武术┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 254,
-  "ms": 376
+  "ms": 244
  },
  {
   "name": "🅱️套餐┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 33761,
-  "ms": 347
+  "ms": 408
  },
  {
   "name": "🅱️套餐2┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 26271,
-  "ms": 351
+  "ms": 244
  },
  {
   "name": "🌈歌曲┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 32044,
-  "ms": 353
+  "ms": 246
  },
  {
   "name": "🌈美食┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 89667,
-  "ms": 361
+  "ms": 253
  },
  {
   "name": "⚽️球类┃合集",
   "api": "csp_Bili",
   "ok": true,
   "len": 26103,
-  "ms": 355
+  "ms": 246
  },
  {
   "name": "⚽️球星┃合集",
   "api": "csp_Bili",
   "ok": true,
   "len": 26228,
-  "ms": 349
+  "ms": 246
  },
  {
   "name": "🅰️演唱┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 32529,
-  "ms": 356
+  "ms": 252
  },
  {
   "name": "🅰️戏曲┃哔哩",
   "api": "csp_Bili",
   "ok": true,
   "len": 32323,
-  "ms": 350
+  "ms": 244
  },
  {
   "name": "🅰哔哩┃听书",
   "api": "csp_Bili",
   "ok": true,
   "len": 519,
-  "ms": 234
+  "ms": 191
  },
  {
   "name": "123 • 云盘",
   "api": "csp_Pan123",
   "ok": true,
   "len": 106,
-  "ms": 7
- },
- {
-  "name": "☀天堂🔹秒播",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 1266
- },
- {
-  "name": "七猫 • 短剧",
-  "api": "csp_ShortQimao",
-  "ok": false,
-  "len": 2,
-  "ms": 4374
+  "ms": 3
  },
  {
   "name": "光鸭 • 云盘",
   "api": "csp_PanGuangya",
   "ok": true,
   "len": 105,
-  "ms": 11
- },
- {
-  "name": "兔小贝 • 儿童",
-  "api": "csp_TuXiaoBei",
-  "ok": false,
-  "len": 2,
-  "ms": 1
+  "ms": 2
  },
  {
   "name": "养生 • 知识",
@@ -651,214 +630,81 @@
   "ms": 1
  },
  {
-  "name": "华谊 • APP",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 1870
- },
- {
-  "name": "卡卡 • 4K",
-  "api": "csp_KKPan",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 5
- },
- {
-  "name": "即刻 • 4K",
-  "api": "csp_Jike",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 5
- },
- {
-  "name": "双星 • 4K",
-  "api": "csp_ShuangXing",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 6
- },
- {
-  "name": "围观 • 短剧",
-  "api": "csp_ShortWeiguan",
-  "ok": false,
-  "len": 2,
-  "ms": 1710
- },
- {
-  "name": "大鹅┃1080P",
-  "api": "csp_App3Q",
-  "ok": false,
-  "err": "org.json.JSONException: End of input at character 0 of ",
-  "ms": 5
- },
- {
-  "name": "天堂 • APP",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.security.spec.InvalidKeySpecException: java.security.InvalidKeyException: Unable to decode key",
-  "ms": 311
- },
- {
-  "name": "天堂┃十八",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 312
- },
- {
-  "name": "天空影视〔APP〕",
-  "api": "csp_AppYsV2",
-  "ok": false,
-  "len": 0,
-  "ms": 869
- },
- {
   "name": "天翼 • 云盘",
   "api": "csp_PanTianyi",
   "ok": true,
   "len": 105,
-  "ms": 7
+  "ms": 1
  },
  {
   "name": "好看 • 短剧",
   "api": "csp_ShortHaokan",
   "ok": true,
   "len": 839,
-  "ms": 2464
- },
- {
-  "name": "小鸟动漫〔APP〕",
-  "api": "csp_AppYsV2",
-  "ok": false,
-  "len": 0,
-  "ms": 300
- },
- {
-  "name": "影乐园 | 免扫4K",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 307
+  "ms": 1970
  },
  {
   "name": "指南 • 4K",
   "api": "csp_4KZhinan",
   "ok": true,
   "len": 225,
-  "ms": 2
- },
- {
-  "name": "搬运 • 4K",
-  "api": "csp_BanYunDao",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 5
+  "ms": 1
  },
  {
   "name": "新片 • 预告",
   "api": "csp_YGP",
   "ok": true,
   "len": 65,
-  "ms": 285
- },
- {
-  "name": "橘汁 • APP",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.security.spec.InvalidKeySpecException: java.security.InvalidKeyException: Unable to decode key",
-  "ms": 1837
+  "ms": 249
  },
  {
   "name": "河马 • 短剧",
   "api": "csp_ShortHema",
   "ok": true,
-  "len": 4703,
-  "ms": 2428
+  "len": 4772,
+  "ms": 1835
  },
  {
   "name": "漫国 • 动漫",
   "api": "csp_AnimeGHG",
   "ok": true,
   "len": 326,
-  "ms": 6421
- },
- {
-  "name": "爱盼 • 4K",
-  "api": "csp_AiPan",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 5
- },
- {
-  "name": "百酷 • 搜索",
-  "api": "csp_Baiku",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 4
+  "ms": 1301
  },
  {
   "name": "看剧 • 影视",
   "api": "csp_KanJuAI",
   "ok": true,
   "len": 314,
-  "ms": 913
+  "ms": 519
  },
  {
   "name": "种子 • 4K",
   "api": "csp_SeedHub",
   "ok": true,
   "len": 5548,
-  "ms": 134
+  "ms": 148
  },
  {
   "name": "美剧迷 • 磁力",
   "api": "csp_MeijuMi",
   "ok": true,
   "len": 1295,
-  "ms": 1265
- },
- {
-  "name": "苹果 | 免扫",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 3044
- },
- {
-  "name": "苹果 • APP",
-  "api": "csp_AppDrama",
-  "ok": false,
-  "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 1012
+  "ms": 821
  },
  {
   "name": "茉莉 • 4K",
   "api": "csp_HDmoli",
   "ok": true,
   "len": 124,
-  "ms": 712
- },
- {
-  "name": "觅盘 • 搜索",
-  "api": "csp_MiPan",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 6
+  "ms": 514
  },
  {
   "name": "贝乐虎 • 儿童",
   "api": "csp_BeiLeHu",
   "ok": true,
   "len": 242,
-  "ms": 1537
- },
- {
-  "name": "趣盘 • 搜索",
-  "api": "csp_QuPanSo",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 5
+  "ms": 1154
  },
  {
   "name": "迅雷吧 • 磁力",
@@ -868,24 +714,80 @@
   "ms": 1
  },
  {
-  "name": "迷你库〔APP〕",
+  "name": "华谊 • APP",
+  "api": "csp_AppDrama",
+  "ok": false,
+  "err": "java.security.spec.InvalidKeySpecException: java.security.InvalidKeyException: Unable to decode key",
+  "ms": 3
+ },
+ {
+  "name": "橘汁 • APP",
+  "api": "csp_AppDrama",
+  "ok": false,
+  "err": "java.security.spec.InvalidKeySpecException: java.security.InvalidKeyException: Unable to decode key",
+  "ms": 0
+ },
+ {
+  "name": "童趣 • 儿童",
+  "api": "csp_TongQu",
+  "ok": true,
+  "len": 6018,
+  "ms": 1
+ },
+ {
+  "name": "飞娱 • 影视",
+  "api": "csp_Feiyu",
+  "ok": true,
+  "len": 25,
+  "ms": 373
+ },
+ {
+  "name": "马猴 • APP",
+  "api": "csp_App3Q",
+  "ok": true,
+  "len": 1091,
+  "ms": 232
+ },
+ {
+  "name": "鬼鬼 • 搜索",
+  "api": "csp_GuiGui",
+  "ok": false,
+  "err": "java.lang.StackOverflowError",
+  "ms": 1
+ },
+ {
+  "name": "🅰苹果",
+  "api": "csp_AppDrama",
+  "ok": false,
+  "err": "java.security.spec.InvalidKeySpecException: java.security.InvalidKeyException: Unable to decode key",
+  "ms": 1297
+ },
+ {
+  "name": "🌝┃益达┃App",
   "api": "csp_AppYsV2",
   "ok": false,
   "len": 0,
-  "ms": 477
+  "ms": 1054
  },
  {
-  "name": "酷乐 • 搜索",
-  "api": "csp_KuLe",
-  "ok": false,
-  "err": "java.lang.StackOverflowError",
-  "ms": 5
+  "name": "🍂┃懂片┃秒播",
+  "api": "csp_DongPian",
+  "ok": true,
+  "len": 314,
+  "ms": 507
  },
  {
-  "name": "青苹 | 免扫4K",
+  "name": "🍂┃苹果┃1080P",
   "api": "csp_AppDrama",
   "ok": false,
   "err": "java.lang.NoClassDefFoundError: com\/base\/model\/proto\/RSARequestProto$RSARequest",
-  "ms": 283
+  "ms": 267
+ },
+ {
+  "name": "🐾┃酷狗┃音乐",
+  "api": "csp_Kugou",
+  "ok": true,
+  "len": 153,
+  "ms": 1
  }
 ]
