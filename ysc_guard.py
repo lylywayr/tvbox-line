@@ -33,8 +33,8 @@ def load(p, default=None):
 
 
 def make_issue(title, body):
-    tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
-    repo = os.environ.get('GITHUB_REPOSITORY')
+    tok = os.environ.get('ALERT_TOKEN') or os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    repo = os.environ.get('ALERT_REPO') or os.environ.get('GITHUB_REPOSITORY')
     if not tok or not repo:
         print('[guard] 无 GITHUB_TOKEN / GITHUB_REPOSITORY，跳过 Issue')
         return
