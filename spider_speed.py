@@ -121,6 +121,10 @@ def process_drpy(site):
             res['note'] = 'ext 非 URL'; return res
         st, _, b = P.fetch(rule_url, timeout=12, max_bytes=600000)
         rule = b.decode('utf-8', 'ignore')
+        # cat.js 型 ES module（import ... assets://，影视仓 SpiderFm 用的）drpy-node 跑不了 → 跳过不算失败
+        head = rule.lstrip()[:400]
+        if head.startswith('import') or 'assets://' in rule[:2000]:
+            res['note'] = 'cat.js 型 JS（drpy-node 不支持）'; res['skip'] = True; return res
         if 'rule' not in rule[:3000] and 'export' not in rule[:2000] and 'function' not in rule[:2000]:
             res['note'] = 'ext 非 drpy 规则'; return res
         JSDIR.mkdir(parents=True, exist_ok=True)

@@ -135,6 +135,18 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 同日去重：`ysc_daily.py` 时间统一用 **UTC**（GitHub runner=UTC，本地 CST，口径一致）；同一站 `checked_at` 与今天同一天时失败不重复 +1。
 - 本地跑完 `docs/ysc/*` `state/*` 在工作树里是脏的（本地结果，不 push 正常）。
 
+## 5.2 生产级改造（2026-12-22）
+
+- **全 GitHub 跑**：本地 crontab 的 `ysc_local_daily` 已删；本地 8790 只留最后镜像不再每日同步。单写者 = GitHub Actions。
+- **分组仓自动切**：build_ysc 不再用 docs/pro-*.json，改为从主仓按名字关键词自动分 live/audio/kids/vod。
+- **软失败不计**（ysc_daily.py）：模拟器/夹具限制导致的失败不算站点坏：sim note 含 `ext 非 URL / cat.js / 解析网页型 / unknown url type / StackOverflow / 分片 http206`；csp err 含 `NoSuchMethodError / NoClassDefFoundError / StackOverflowError / NullPointerException / JSONException / cipherSuite`。
+- **7 天复检复活**：被排除(>2 天失败)超 7 天的站自动 fails→1 放回主仓重测。
+- **drpy-node 原仓库 404** → fork 到 lylywayr/drpy-node 并 pin commit `459afbd6970d329d87dd47be6b17970c2baaced9`（fallback zourjke/drpy-node）。
+- **sim drpy 修 .js**：ext=URL 优先（老写法）；否则 api 以 .js 结尾就用 api 当规则；cat.js 型（import/assets://）标记 skip。
+- **扩充提量**：ysc_expand 默认 --limit 60、workers 8、accepted 上限 200、retry-days 3、失败本轮再试一次。
+- **守门 ysc_guard.py**：写 state/ysc_status.json / ysc_history.jsonl / docs/ysc/status.html；异常（主仓骤减>25%、<80 站、通过率<25%、排除名单暴涨>30）→ git checkout 回滚 docs/ysc + 开 GitHub Issue 报警 + exit 1。
+- 2026-12-22 大修复：12-17~20 的自动跑把 46 个站误踢（`ext 非 URL`、csp 夹具错、GH 5xx 等）→ 已把 state fails 全部清零、excluded 清空，主仓恢复 183 站。
+
 ## 6. GitHub Actions
 
 - `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。

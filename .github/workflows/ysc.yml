@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: ysc-daily
@@ -41,8 +42,16 @@ jobs:
 
       - name: Install drpy-node simulator
         run: |
-          git clone --depth 1 https://github.com/Hululu007/drpy-node /tmp/drpy-node
-          cd /tmp/drpy-node && npm install --no-audit --no-fund --omit=dev
+          DRPY_SHA=459afbd6970d329d87dd47be6b17970c2baaced9
+          rm -rf /tmp/drpy-node && mkdir -p /tmp/drpy-node && cd /tmp/drpy-node
+          git init -q
+          for repo in lylywayr/drpy-node zourjke/drpy-node; do
+            git remote remove origin 2>/dev/null || true
+            git remote add origin "https://github.com/$repo.git"
+            if git fetch -q --depth 1 origin "$DRPY_SHA" 2>/dev/null || git fetch -q --depth 1 origin main 2>/dev/null; then echo "drpy source: $repo"; break; fi
+          done
+          git checkout -q FETCH_HEAD
+          npm install --no-audit --no-fund --omit=dev
           python3 -m pip install --quiet requests lxml beautifulsoup4 cryptography pycryptodome
 
       - name: Start drpy-node
@@ -77,12 +86,6 @@ jobs:
           done
           ls -la /tmp/sp/*.jar
 
-      - name: Debug java security
-        run: |
-          java -version 2>&1 | head -1 || true
-          ls /usr/lib/jvm/ | head
-          grep -n "jdk.tls.disabledAlgorithms" -A4 /usr/lib/jvm/java-21-openjdk-amd64/conf/security/java.security | head -20 || true
-
       - name: JVM csp health test
         run: |
           cp -r "$GITHUB_WORKSPACE/tools/spider-jvm" "$HOME/spider-jvm-test"
@@ -93,19 +96,22 @@ jobs:
       - name: Expand (new candidates from pool)
         env:
           DRPY_HOME: /tmp/drpy-node
-        run: python3 ysc_expand.py --limit 24
+        run: python3 ysc_expand.py --limit 60
 
       - name: Dynamic switch (health -> excluded -> rebuild)
         run: |
           python3 ysc_daily.py --sim docs/ysc_report.json --csp docs/ysc/csp_report.json
           python3 build_ysc.py
 
+      - name: Guard (status page / alerts / rollback)
+        run: python3 ysc_guard.py
+
       - name: Commit reports
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/ysc docs/ysc_report.json state/ysc_health.json state/ysc_excluded.json state/ysc_expand.json 2>/dev/null || true
+          git add docs/ysc docs/ysc_report.json state/ysc_health.json state/ysc_excluded.json state/ysc_expand.json state/ysc_status.json state/ysc_history.jsonl state/ysc_alert.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "auto: ysc health $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do

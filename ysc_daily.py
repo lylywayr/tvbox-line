@@ -24,6 +24,22 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 STATE = BASE / 'state'
 
+# 夹具/模拟环境层面的失败（不是站点真的坏）——不计入失败天数
+SOFT_SIM = ['ext 非 URL', 'ext 非 drpy 规则', 'cat.js', '解析/网页型地址', 'unknown url type',
+            '分片 http206', 'StackOverflow', 'dex 内置爬虫']
+SOFT_CSP = ['NoSuchMethodError', 'NoClassDefFoundError', 'StackOverflowError',
+            'NullPointerException', 'JSONException', 'cipherSuite']
+
+
+def _soft_sim(r):
+    note = r.get('note') or ''
+    return any(x in note for x in SOFT_SIM)
+
+
+def _soft_csp(r):
+    err = r.get('err') or ''
+    return any(x in err for x in SOFT_CSP)
+
 
 def load_json(p, default=None):
     try:
@@ -56,7 +72,7 @@ def main():
         if not nm:
             continue
         tested += 1
-        results[nm] = {'ok': bool(r.get('ok')), 'kbps': r.get('kbps'), 'src': 'sim'}
+        results[nm] = {'ok': bool(r.get('ok')), 'kbps': r.get('kbps'), 'src': 'sim', 'soft': _soft_sim(r)}
     for r in csp:
         if not isinstance(r, dict):
             continue
@@ -64,7 +80,7 @@ def main():
         if not nm:
             continue
         tested += 1
-        results[nm] = {'ok': bool(r.get('ok')), 'kbps': None, 'src': 'csp'}
+        results[nm] = {'ok': bool(r.get('ok')), 'kbps': None, 'src': 'csp', 'soft': _soft_csp(r)}
 
     okn = sum(1 for v in results.values() if v['ok'])
     ratio = (okn / tested) if tested else 0.0
@@ -86,6 +102,13 @@ def main():
             ent['ok'] = True
             if res.get('kbps') is not None:
                 ent['kbps'] = res.get('kbps')
+        elif res.get('soft'):
+            # 夹具/环境限制导致的失败：不算站点的锅，不改 fails
+            ent['checked_at'] = now
+            ent['src'] = res['src']
+            ent.pop('ok', None)
+            sites[nm] = ent
+            continue
         else:
             # 同一天多处（GitHub + 本地）跑体检不重复计数
             if not same_day:
@@ -94,6 +117,17 @@ def main():
         ent['checked_at'] = now
         ent['src'] = res['src']
         sites[nm] = ent
+
+    # 复检复活：被排除超过 7 天的站，放回主仓重新测（每 7 天一轮）
+    now_ts = time.time()
+    for nm, ent in sites.items():
+        if int(ent.get('fails') or 0) >= args.fail_days:
+            try:
+                ts = time.mktime(time.strptime(str(ent.get('checked_at') or ''), '%Y-%m-%d %H:%M:%S'))
+                if now_ts - ts > 7 * 86400:
+                    ent['fails'] = 1
+            except Exception:
+                pass
 
     excluded = sorted(nm for nm, ent in sites.items() if int(ent.get('fails') or 0) >= args.fail_days)
     st = {'updated_at': now, 'fail_days': args.fail_days, 'sites': sites}

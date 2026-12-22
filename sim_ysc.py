@@ -91,6 +91,8 @@ def run_site(s):
             r['note'] = f"type {s['type']} 无法在模拟环境运行"
             return r
         r.update({'ok': bool(x.get('ok')), 'kbps': x.get('kbps'), 'ttfb_ms': x.get('ttfb_ms'), 'note': x.get('note', '')})
+        if x.get('skip'):
+            r['skip'] = True
     except Exception as e:
         r['note'] = P.short(str(e), 70)
     return r
