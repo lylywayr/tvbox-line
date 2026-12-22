@@ -57,9 +57,9 @@ public class SpiderTest {
         if (good) {
           try {
             org.json.JSONObject jo = new org.json.JSONObject(res);
-            org.json.JSONArray cl = jo.optJSONArray("class");
-            if (cl != null && cl.length() > 0) {
-              org.json.JSONObject first = cl.optJSONObject(0);
+            org.json.JSONArray clz = jo.optJSONArray("class");
+            if (clz != null && clz.length() > 0) {
+              org.json.JSONObject first = clz.optJSONObject(0);
               String tid = first == null ? null : first.optString("type_id", null);
               if (tid != null && tid.length() > 0) {
                 Object catRes = c.getMethod("categoryContent", String.class, String.class, boolean.class, java.util.HashMap.class)
