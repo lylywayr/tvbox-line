@@ -16,6 +16,7 @@
   {"updated_at": "...", "excluded": ["<name>", ...]}
 """
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -39,6 +40,25 @@ def _soft_sim(r):
 def _soft_csp(r):
     err = r.get('err') or ''
     return any(x in err for x in SOFT_CSP)
+
+
+def site_id(api, ext=None):
+    """稳定 id：api + ext 的 md5 前 12 位（站改名不丢状态）"""
+    t = str(api or '').strip()
+    if ext not in (None, ''):
+        try:
+            t += '|' + json.dumps(ext, sort_keys=True, ensure_ascii=False)
+        except Exception:
+            t += '|' + str(ext)
+    return hashlib.md5(t.encode('utf-8')).hexdigest()[:12] if t else ''
+
+
+def load_name2id():
+    try:
+        m = json.loads((BASE / 'docs/ysc/main.json').read_text(encoding='utf-8'))
+        return {s.get('name'): site_id(s.get('api'), s.get('ext')) for s in (m.get('sites') or []) if s.get('name')}
+    except Exception:
+        return {}
 
 
 def load_json(p, default=None):
@@ -91,11 +111,22 @@ def main():
 
     st = load_json(args.state) or {}
     sites = st.get('sites') or {}
+    name2id = load_name2id()
+    # 迁移：旧版以 name 为 key → 迁到 site_id（entry 里保留 name 供排除名单用）
+    migrated = {}
+    for k, ent in sites.items():
+        nm = ent.get('name') or k
+        sid = name2id.get(nm) or (k if (len(k) == 12 and all(c in '0123456789abcdef' for c in k)) else '')
+        ent['name'] = nm
+        migrated[sid or k] = ent
+    sites = migrated
     now = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())  # 统一用 UTC（GitHub runner 是 UTC，本地是 CST，口径要一致）
 
     today = now[:10]
     for nm, res in results.items():
-        ent = sites.get(nm) or {'fails': 0}
+        _sid = name2id.get(nm) or nm
+        ent = sites.get(_sid) or {'fails': 0, 'name': nm}
+        ent['name'] = nm
         same_day = str(ent.get('checked_at') or '')[:10] == today
         if res['ok']:
             ent['fails'] = 0
@@ -107,7 +138,7 @@ def main():
             ent['checked_at'] = now
             ent['src'] = res['src']
             ent.pop('ok', None)
-            sites[nm] = ent
+            sites[_sid] = ent
             continue
         else:
             # 同一天多处（GitHub + 本地）跑体检不重复计数
@@ -116,7 +147,7 @@ def main():
             ent['ok'] = False
         ent['checked_at'] = now
         ent['src'] = res['src']
-        sites[nm] = ent
+        sites[_sid] = ent
 
     # 复检复活：被排除超过 7 天的站，放回主仓重新测（每 7 天一轮）
     now_ts = time.time()
@@ -129,7 +160,7 @@ def main():
             except Exception:
                 pass
 
-    excluded = sorted(nm for nm, ent in sites.items() if int(ent.get('fails') or 0) >= args.fail_days)
+    excluded = sorted({ent.get('name') or k for k, ent in sites.items() if int(ent.get('fails') or 0) >= args.fail_days})
     st = {'updated_at': now, 'fail_days': args.fail_days, 'sites': sites}
     Path(args.state).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding='utf-8')
     Path(args.excluded).write_text(json.dumps({'updated_at': now, 'excluded': excluded}, ensure_ascii=False, indent=1), encoding='utf-8')
