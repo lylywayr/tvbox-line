@@ -221,3 +221,11 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 2026-12-16 影视仓风格 v2：金字塔结构对齐、镜像 dex、gh-proxy 上线；品牌「⚡ 智选多仓」；加回 csp_Douban 两条主线路；repo.json（纯 urls）。
 - 2026-12-16 csp JVM 体检器跑通 77/87；tools/spider-jvm 入仓库。
 - 待接：每日动态开关 + ysc.yml 定时 + 本地线每日同步。
+
+## 6.3 私有化后的架构调整：公开仓当 runner（2026-12-22 深夜）
+
+- 私有仓（tvbox-auto）Actions 跑不了：免费私有仓 2000 分钟/月，本月已用 2121 → job 直接失败（"payments failed / spending limit"）。
+- 方案：**把 .github/workflows 搬到公开仓 tvbox-line**（公开仓 Actions 免费不限）；workflow 里用 `secrets.PRIV_TOKEN`（= GH_TOKEN）`actions/checkout@v4` 拉私有仓到 `src/`（job 级 defaults.run.working-directory: src），再 checkout 本仓到 `pub/` 做发布；commit/push 私有仓用 checkout 持久化的 token；guard 的 Issue 用 `ALERT_TOKEN`(PRIV_TOKEN)+`ALERT_REPO` 发回私有仓。
+- tvbox-auto 里的 .github/workflows 已删除（防止 1 号额度重置后两边都跑）。
+- 公开地址（旧 → 新）：tvbox-auto gh-proxy 旧地址 404；新 = https://gh-proxy.org/https://raw.githubusercontent.com/{{user}}/tvbox-line/main/{main,repo}.json ；Pages = https://{{user}}.github.io/tvbox-line/ 。
+- 已验证：tvbox-line 手动 dispatch ysc 成功（10.7 分钟）→ 私有仓 commit + 公开仓 auto commit 都到位（main 240, ok 182/239 76.2%, accepted 87）。
