@@ -2,7 +2,7 @@ name: ysc daily
 
 on:
   schedule:
-    - cron: '30 21 * * *'   # 北京时间 05:30（在 update.yml 04:15 聚合之后）
+    - cron: '30 21 * * 0'   # 北京时间 05:30（在 update.yml 04:15 聚合之后）   # 每周日 21:30 UTC = 北京时间周一 05:30（一周跑一次）
   workflow_dispatch: {}
 
 permissions:

@@ -171,6 +171,9 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 
 ## 6. GitHub Actions
 
+- **ysc.yml 定时 = 每周一次**（cron `30 21 * * 0`：周日 21:30 UTC / 北京周一 05:30）+ 可手动 workflow_dispatch（22 日 Ubuntu 本地跑通 → 手动触发验证通过后改为每周）。update.yml 聚合（源发现）仍是每天 20:15 UTC。
+
+
 - `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。
 - 手动触发：Actions 页 → Run workflow；或 API `POST /repos/lylywayr/tvbox-auto/actions/workflows/<file>/dispatches`（需要带 token）。
 - Push 触发：update.yml 在 push 改了 pipeline.py/sources.json/workflow 时触发；其余 push 不触发。
