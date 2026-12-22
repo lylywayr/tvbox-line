@@ -171,13 +171,22 @@ def main():
         retired = set((load_json(retired_f, {}) or {}).get('names') or [])
     except Exception:
         pass
+    # 只有「动态扩充出来的站」（accepted: xp_/xc_）才可以被 retired/清理；源站点（我们 52 + 他的 104 + 豆瓣）永远不 retired
+    try:
+        _acc = load_json(BASE / 'state/ysc_expand.json', {}) or {}
+        dynamic_names = {a.get('name') for a in (_acc.get('accepted') or []) if a.get('name')}
+    except Exception:
+        dynamic_names = set()
     for nm, ent in sites.items():
+        _name = ent.get('name') or nm
+        if _name not in dynamic_names:
+            continue
         if ent.get('retired') or int(ent.get('fails') or 0) >= args.fail_days:
             try:
                 ts = time.mktime(time.strptime(str(ent.get('checked_at') or ''), '%Y-%m-%d %H:%M:%S'))
                 if now_ts - ts > args.retire_days * 86400:
                     ent['retired'] = True
-                    retired.add(ent.get('name') or nm)
+                    retired.add(_name)
             except Exception:
                 pass
     # 过期清理：retired 超 purge-days(180) 的从状态里删掉；更早的 tried 过期删掉；history 只留最近 120 行
