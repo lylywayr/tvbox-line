@@ -12,7 +12,7 @@ dependencies {
   testImplementation "org.robolectric:robolectric:4.14.1"
 }
 test {
-  useJUnit(); jvmArgs "-noverify", "-XX:TieredStopAtLevel=1"
+  useJUnit(); jvmArgs "-noverify"
   systemProperty "robolectric.dependency.repo.url", "https://maven.aliyun.com/repository/public"
   systemProperty "robolectric.dependency.repo.id", "aliyun"
   testLogging { showStandardStreams = true; events "passed","failed" }

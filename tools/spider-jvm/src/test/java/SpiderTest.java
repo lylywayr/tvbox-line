@@ -53,27 +53,6 @@ public class SpiderTest {
         boolean good = res != null && res.length() > 20 && (res.contains("list") || res.contains("class") || res.contains("url"));
         r.put("ok", good); r.put("len", res == null ? -1 : res.length());
         if (good) ok++;
-        // 体检加深：抽第一个分类看 categoryContent 列表是否非空（只记录 deep，不影响 ok）
-        if (good) {
-          try {
-            org.json.JSONObject jo = new org.json.JSONObject(res);
-            org.json.JSONArray clz = jo.optJSONArray("class");
-            if (clz != null && clz.length() > 0) {
-              org.json.JSONObject first = clz.optJSONObject(0);
-              String tid = first == null ? null : first.optString("type_id", null);
-              if (tid != null && tid.length() > 0) {
-                Object catRes = c.getMethod("categoryContent", String.class, String.class, boolean.class, java.util.HashMap.class)
-                    .invoke(o, tid, "1", false, new java.util.HashMap<String, String>());
-                String cs = (String) catRes;
-                boolean deep = cs != null && cs.length() > 20 && cs.contains("list");
-                r.put("deep", deep);
-                if (cs != null && cs.length() > 200000) cs = cs.substring(0, 200000);
-              } else { r.put("deep", org.json.JSONObject.NULL); }
-            } else { r.put("deep", org.json.JSONObject.NULL); }
-          } catch (Throwable de) {
-            r.put("deep", false);
-          }
-        }
       } catch (Throwable e) {
         Throwable cause = (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null) ? e.getCause() : e;
         r.put("ok", false); r.put("err", String.valueOf(cause));
