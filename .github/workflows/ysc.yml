@@ -88,7 +88,7 @@ jobs:
 
       - name: CSP candidates from pool -> merge into JVM test
         run: |
-          python3 ysc_csp_candidates.py prepare --limit 40
+          python3 ysc_csp_candidates.py prepare --limit 80
           python3 - <<'PY'
           import json, os
           p = '/tmp/sp/csp_candidates.json'
@@ -114,7 +114,7 @@ jobs:
       - name: Expand (new candidates from pool)
         env:
           DRPY_HOME: /tmp/drpy-node
-        run: python3 ysc_expand.py --limit 60
+        run: python3 ysc_expand.py --limit 120
 
       - name: Dynamic switch (health -> excluded -> rebuild)
         run: |
@@ -123,6 +123,24 @@ jobs:
 
       - name: Guard (status page / alerts / rollback)
         run: python3 ysc_guard.py
+
+      - name: Publish to public repo (tvbox-line)
+        if: always()
+        env:
+          PUB_TOKEN: ${{ secrets.PUB_PUSH_TOKEN }}
+        run: |
+          if [ -z "$PUB_TOKEN" ]; then echo "PUB_PUSH_TOKEN not set, skip publish"; exit 0; fi
+          rm -rf /tmp/pub && git clone -q "https://x-access-token:${PUB_TOKEN}@github.com/lylywayr/tvbox-line.git" /tmp/pub
+          for f in main live audio kids vod repo multi structure_check; do cp "docs/ysc/$f.json" /tmp/pub/ 2>/dev/null || true; done
+          cp docs/ysc/spider.png docs/ysc/jar_*.png docs/ysc/logo.png docs/ysc/status.json docs/ysc/status.html /tmp/pub/ 2>/dev/null || true
+          cp docs/index.html /tmp/pub/index.html 2>/dev/null || true
+          cp README.md /tmp/pub/README.md 2>/dev/null || true
+          cd /tmp/pub
+          git add -A
+          if git diff --cached --quiet; then echo "pub: no changes"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "auto: line $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin main && { echo pub-pushed; exit 0; }; sleep 5; done
+          exit 1
 
       - name: Commit reports
         if: always()

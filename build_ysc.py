@@ -10,12 +10,13 @@
 - 公共的 app 本地协议字段 wallpaper / danmaku 保留影视仓的本地代理格式。
 """
 import json
+import hashlib
 import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / 'docs/ysc'
-PUBLIC_BASE = 'https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc'
+PUBLIC_BASE = 'https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-line/main'
 
 TOP_ORDER = ['logo', 'spider', 'warningText', 'wallpaper', 'danmaku', 'sites',
              'parses', 'flags', 'doh', 'rules', 'lives', 'ijk', 'ads']
@@ -254,6 +255,49 @@ def main():
                 c['key'] = k
             _used.add(k); _names.add(c['name'])
             all_sites.append(c); n_auto += 1
+    # —— 治乱：按健康分(通过+速度)排序，同名/同品牌去重 ——
+    try:
+        _h = json.loads((BASE / 'state/ysc_health.json').read_text(encoding='utf-8')).get('sites') or {}
+    except Exception:
+        _h = {}
+
+    def _sid(s):
+        t = str(s.get('api') or '').strip()
+        if s.get('ext') not in (None, ''):
+            try:
+                t += '|' + json.dumps(s.get('ext'), sort_keys=True, ensure_ascii=False)
+            except Exception:
+                t += '|' + str(s.get('ext'))
+        return hashlib.md5(t.encode('utf-8')).hexdigest()[:12] if t else ''
+
+    _db = [s for s in all_sites if str(s.get('key') or '').startswith('douban_')]
+    _rest = [s for s in all_sites if not str(s.get('key') or '').startswith('douban_')]
+
+    def _qscore(s):
+        e = _h.get(_sid(s))
+        if not e:
+            return -1
+        return (1 if e.get('ok') else 0) * 10 ** 9 + float(e.get('kbps') or 0)
+
+    _rest.sort(key=_qscore, reverse=True)
+    import curate as _C
+    _seen_names, _seen_brands, _keep = set(), set(), []
+    _dups = {'name': 0, 'brand': 0}
+    for s in _rest:
+        nm = (s.get('name') or '').strip()
+        if not nm:
+            continue
+        if nm in _seen_names:
+            _dups['name'] += 1
+            continue
+        br = _C.brand(nm)
+        if br and br in _seen_brands:
+            _dups['brand'] += 1
+            continue
+        _seen_names.add(nm); _seen_brands.add(br); _keep.append(s)
+    all_sites = _db + _keep
+    print('治乱: 按健康分排序 + 去重(同名 %d, 同品牌 %d) → %d 站' % (_dups['name'], _dups['brand'], len(all_sites)))
+
     tpl = {
         'logo': f'{PUBLIC_BASE}/logo.png',
         'spider': his_spider,
@@ -283,6 +327,15 @@ def main():
         pass
     if excluded:
         all_sites = [s for s in all_sites if s.get('name') not in excluded]
+    # retired（失效超 30 天，永不复活）
+    try:
+        _ret = set((json.loads((BASE / 'state/ysc_retired.json').read_text(encoding='utf-8')).get('names') or []))
+    except Exception:
+        _ret = set()
+    if _ret:
+        before = len(all_sites)
+        all_sites = [s for s in all_sites if s.get('name') not in _ret]
+        print('retired 过滤: %d -> %d' % (before, len(all_sites)))
 
     # 分组仓：从主仓按名字自动切（跟随主仓，不再用旧的 docs/pro-*.json）
     def _cls(n):

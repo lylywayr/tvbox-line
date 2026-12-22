@@ -38,7 +38,13 @@ def make_issue(title, body):
     if not tok or not repo:
         print('[guard] 无 GITHUB_TOKEN / GITHUB_REPOSITORY，跳过 Issue')
         return
-    data = json.dumps({'title': title, 'body': body}, ensure_ascii=False).encode('utf-8')
+    owner = repo.split('/')[0] if repo else ''
+    if owner:
+        body = '@' + owner + ' ' + body
+    payload = {'title': title, 'body': body}
+    if owner:
+        payload['assignees'] = [owner]
+    data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
     req = urllib.request.Request(
         f'https://api.github.com/repos/{repo}/issues', data=data,
         headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json',
@@ -78,6 +84,14 @@ def main():
             alerts.append(f'排除名单暴涨: +{d_ex}')
     if total < 80:
         alerts.append(f'主仓过小: {total}')
+    try:
+        chk = load(DOCS / 'ysc/structure_check.json', {}) or {}
+        grp = {g.get('slug'): g.get('sites') for g in (chk.get('groups') or [])}
+        for slug in ('live', 'audio', 'kids', 'vod'):
+            if int(grp.get(slug) or 0) < 5:
+                alerts.append(f'分组过少 quota: {slug}={grp.get(slug)}')
+    except Exception:
+        pass
     if tested >= 20 and ratio < 0.25:
         alerts.append(f'体检通过率过低: {ratio:.0%}')
 

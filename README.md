@@ -7,20 +7,20 @@
 **单仓（推荐，直接填接口）**
 
 ```
-https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/main.json
+https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-line/main/main.json
 ```
 
 **多仓（填「自用仓库」的仓库地址）**
 
 ```
-https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-auto/main/docs/ysc/repo.json
+https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-line/main/repo.json
 ```
 
 **备用地址（jsDelivr 镜像，gh-proxy 抽风时用）**
 
 ```
-https://cdn.jsdelivr.net/gh/lylywayr/tvbox-auto@main/docs/ysc/main.json
-https://cdn.jsdelivr.net/gh/lylywayr/tvbox-auto@main/docs/ysc/repo.json
+https://cdn.jsdelivr.net/gh/lylywayr/tvbox-line@main/main.json
+https://cdn.jsdelivr.net/gh/lylywayr/tvbox-line@main/repo.json
 ```
 
 ## 影视仓怎么用

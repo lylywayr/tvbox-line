@@ -76,6 +76,8 @@ def main():
     ap.add_argument('--excluded', default=str(STATE / 'ysc_excluded.json'))
     ap.add_argument('--fail-days', type=int, default=2)
     ap.add_argument('--min-ok-ratio', type=float, default=0.25)
+    ap.add_argument('--retire-days', type=float, default=30)
+    ap.add_argument('--purge-days', type=float, default=180)
     args = ap.parse_args()
 
     sim = load_json(args.sim) or {}
@@ -149,9 +151,11 @@ def main():
         ent['src'] = res['src']
         sites[_sid] = ent
 
-    # 复检复活：被排除超过 7 天的站，放回主仓重新测（每 7 天一轮）
+    # 复检复活：被排除超过 7 天的站，放回主仓重新测（每 7 天一轮）；retired 的不复活
     now_ts = time.time()
     for nm, ent in sites.items():
+        if ent.get('retired'):
+            continue
         if int(ent.get('fails') or 0) >= args.fail_days:
             try:
                 ts = time.mktime(time.strptime(str(ent.get('checked_at') or ''), '%Y-%m-%d %H:%M:%S'))
@@ -159,6 +163,52 @@ def main():
                     ent['fails'] = 1
             except Exception:
                 pass
+
+    # 失效超过 retire-days(30) 天 → retired（永不复活，记入 state/ysc_retired.json；build_ysc 也会滤掉）
+    retired_f = STATE / 'ysc_retired.json'
+    retired = set()
+    try:
+        retired = set((load_json(retired_f, {}) or {}).get('names') or [])
+    except Exception:
+        pass
+    for nm, ent in sites.items():
+        if ent.get('retired') or int(ent.get('fails') or 0) >= args.fail_days:
+            try:
+                ts = time.mktime(time.strptime(str(ent.get('checked_at') or ''), '%Y-%m-%d %H:%M:%S'))
+                if now_ts - ts > args.retire_days * 86400:
+                    ent['retired'] = True
+                    retired.add(ent.get('name') or nm)
+            except Exception:
+                pass
+    # 过期清理：retired 超 purge-days(180) 的从状态里删掉；更早的 tried 过期删掉；history 只留最近 120 行
+    for k in [k for k, ent in sites.items() if ent.get('retired')]:
+        try:
+            ts = time.mktime(time.strptime(str(sites[k].get('checked_at') or ''), '%Y-%m-%d %H:%M:%S'))
+            if now_ts - ts > args.purge_days * 86400:
+                sites.pop(k, None)
+        except Exception:
+            pass
+    try:
+        ef = BASE / 'state/ysc_expand.json'
+        ed = load_json(ef, {}) or {}
+        t = ed.get('tried') or {}
+        for k in [k for k, v in t.items() if now_ts - float(v.get('ts') or 0) > 90 * 86400]:
+            t.pop(k, None)
+        ed['tried'] = t
+        ef.write_text(json.dumps(ed, ensure_ascii=False, indent=1), encoding='utf-8')
+    except Exception:
+        pass
+    try:
+        hf = STATE / 'ysc_history.jsonl'
+        if hf.exists():
+            ls = [x for x in hf.read_text(encoding='utf-8').splitlines() if x.strip()][-120:]
+            hf.write_text('\n'.join(ls) + '\n', encoding='utf-8')
+    except Exception:
+        pass
+    try:
+        retired_f.write_text(json.dumps({'updated_at': now, 'names': sorted(retired)}, ensure_ascii=False, indent=1), encoding='utf-8')
+    except Exception:
+        pass
 
     excluded = sorted({ent.get('name') or k for k, ent in sites.items() if int(ent.get('fails') or 0) >= args.fail_days})
     st = {'updated_at': now, 'fail_days': args.fail_days, 'sites': sites}
