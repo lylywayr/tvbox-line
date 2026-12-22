@@ -147,6 +147,13 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - **守门 ysc_guard.py**：写 state/ysc_status.json / ysc_history.jsonl / docs/ysc/status.html；异常（主仓骤减>25%、<80 站、通过率<25%、排除名单暴涨>30）→ git checkout 回滚 docs/ysc + 开 GitHub Issue 报警 + exit 1。
 - 2026-12-22 大修复：12-17~20 的自动跑把 46 个站误踢（`ext 非 URL`、csp 夹具错、GH 5xx 等）→ 已把 state fails 全部清零、excluded 清空，主仓恢复 183 站。
 
+### 5.3 多源 csp 接入（ysc_csp_candidates.py，2026-12-22）
+
+- 来源=聚合池 docs/config.json 里全部 csp_* 站（674 个，294 个类，来自 60 个公开仓库 → 不止他一家）。
+- prepare：挑「类在镜像 spider dex（docs/ysc/spider.png）里」+ 非工具类（Push/Market/Config…）+ 过成人词 + 不与主仓重 api/重名 → 前 40 个写 /tmp/sp/csp_candidates.json（state/ysc_csp_expand.json 记 tried，失败 3 天后重试）。
+- workflow 把它们并进 /tmp/sp/main.json 一起过 JVM 体检；apply 把 ok 的写进 state/ysc_expand.json accepted[] → build_ysc 拼进主仓。
+- 目前池里符合条件候选 53 个（类在 dex 里的）。缺类的（PanSearch/XiaoZhiTiao/Mogg/... 约 60 个类）要补 dex 后才能测。
+
 ## 6. GitHub Actions
 
 - `.github/workflows/update.yml`：每天 `20:15 UTC`（04:15 北京）跑 `pipeline.py --out-dir docs --deadline 1500` → 提交 docs/state。
