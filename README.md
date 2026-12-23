@@ -16,6 +16,13 @@ https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-line/main/
 https://gh-proxy.org/https://raw.githubusercontent.com/lylywayr/tvbox-line/main/repo.json
 ```
 
+**国内线路（Gitee 直连，不用反代）**
+
+```
+https://gitee.com/lylywayr/tvbox-line/raw/main/main.json
+https://gitee.com/lylywayr/tvbox-line/raw/main/repo.json
+```
+
 **备用地址（jsDelivr 镜像，gh-proxy 抽风时用）**
 
 ```
