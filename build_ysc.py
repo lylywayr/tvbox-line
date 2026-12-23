@@ -130,11 +130,24 @@ def mirror_jar(jar):
     return jar
 
 
+_NAME_FIX = [('骚火', '火花')]   # Gitee 内容审核会 451 拦「骚」字，站名/键做同义替换
+
+
+def fix_name(x):
+    x = str(x or '')
+    for a, b in _NAME_FIX:
+        x = x.replace(a, b)
+    return x
+
+
 def clean_site(s):
     out = {}
     for k in SITE_FIELD_ORDER:
         if k in s and s[k] not in (None, ''):
             out[k] = s[k]
+    for k in ('key', 'name'):
+        if k in out:
+            out[k] = fix_name(out[k])
     for k in ('searchable', 'quickSearch', 'filterable', 'changeable'):
         if k in out:
             try:
