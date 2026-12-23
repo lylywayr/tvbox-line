@@ -229,3 +229,11 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - tvbox-auto 里的 .github/workflows 已删除（防止 1 号额度重置后两边都跑）。
 - 公开地址（旧 → 新）：tvbox-auto gh-proxy 旧地址 404；新 = https://gh-proxy.org/https://raw.githubusercontent.com/{{user}}/tvbox-line/main/{main,repo}.json ；Pages = https://{{user}}.github.io/tvbox-line/ 。
 - 已验证：tvbox-line 手动 dispatch ysc 成功（10.7 分钟）→ 私有仓 commit + 公开仓 auto commit 都到位（main 240, ok 182/239 76.2%, accepted 87）。
+
+## 6.4 Gitee 双仓库同步（2026-12-23）
+
+- Gitee 账号 = 同一个用户名（8 位）；两个仓：`gitee.com/{user}/tvbox-auto`（私有，源+状态），`gitee.com/{user}/tvbox-line`（公开，线路输出）。均建 via API。
+- 国内直连线路（无需反代）：`https://gitee.com/{user}/tvbox-line/raw/main/{main,repo}.json`（已验证 200）。
+- 同步：tvbox-line 的 workflows 末尾加 `Sync to Gitee (private + public)`（用 secret GITEE_TOKEN）：src → gitee/tvbox-auto HEAD:main --force；pub → gitee/tvbox-line。update.yml 末尾也有 `Sync to Gitee (private)`。**必须放在 Commit reports 之后**（第一次放错位置，private 少同步一条）。
+- Gitee 坑：推送被拒 “Push will publish a hidden email, make email public or abandon related commits”（因为历史 commit 用 user 的 GitHub noreply 邮箱，Gitee 认为是隐藏邮箱）。解法：`git filter-branch --env-filter` 把全量历史 author/committer email 改成 `zhexuan-bot@users.noreply.github.com`，force push GitHub + Gitee；本地 git config user.email/name 也设成 zhexuan-bot。GitHub Actions 的 commit 用 github-actions[bot] 邮箱不受影响。
+- 另：Gitee 新建仓库默认 private，要 PATCH /v5/repos/{owner}/{repo} {name, private:false} 才公开。
