@@ -8,3 +8,4 @@
 {"updated_at": "2026-12-22 15:12:23", "main_sites": 240, "tested": 239, "ok": 182, "ratio": 0.762, "excluded": 0, "accepted": 87, "tried": 429}
 {"updated_at": "2026-12-23 10:16:32", "main_sites": 211, "tested": 238, "ok": 181, "ratio": 0.761, "excluded": 29, "accepted": 87, "tried": 429}
 {"updated_at": "2026-12-23 10:25:35", "main_sites": 213, "tested": 219, "ok": 183, "ratio": 0.836, "excluded": 29, "accepted": 90, "tried": 436}
+{"updated_at": "2026-12-23 10:51:14", "main_sites": 212, "tested": 211, "ok": 186, "ratio": 0.882, "excluded": 29, "accepted": 89, "tried": 436}
