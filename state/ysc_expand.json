@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23 10:16:32",
+ "updated_at": "2026-12-23 10:25:35",
  "tried": {
   "https://api.yzzy-api.com/inc/apijson.php": {
    "name": "1080影院",
@@ -653,17 +653,17 @@
    "name": "❤无尽资源",
    "ok": false,
    "kbps": null,
-   "ts": 1797641646.9277503,
-   "checked": "2026-12-19",
-   "fails": 1
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 2
   },
   "https://api.wujinapi.com/api.php/provide/vod/": {
-   "name": "影视 • 无尽",
+   "name": "♾️┃无尽┃采集",
    "ok": false,
    "kbps": null,
-   "ts": 1797641646.9277503,
-   "checked": "2026-12-19",
-   "fails": 1
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 2
   },
   "https://api.wujinapi.net/api.php/provide/vod/": {
    "name": "无尽｜采集",
@@ -893,9 +893,9 @@
    "name": "🍀无尽NET",
    "ok": false,
    "kbps": null,
-   "ts": 1797724988.8329282,
-   "checked": "2026-12-20",
-   "fails": 1
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 2
   },
   "https://api.wujinapi.com/api.php/provide/vod": {
    "name": "🍀无尽资源",
@@ -3432,6 +3432,62 @@
    "ts": 1797952316.7852182,
    "checked": "2026-12-22",
    "fails": 1
+  },
+  "https://dd.jzcbed.xyz/api.php/provide/vod/": {
+   "name": "DD┃资源",
+   "ok": true,
+   "kbps": 8348,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 0
+  },
+  "./py/华数.py": {
+   "name": "华数 • 影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 1
+  },
+  "./py/华谊影视.py": {
+   "name": "华谊 • 影视",
+   "ok": false,
+   "kbps": null,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/央视.py": {
+   "name": "央视 | 栏目",
+   "ok": false,
+   "kbps": null,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 1
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/api/refs/heads/main/JS/drpy2.min.js": {
+   "name": "🅱️哔哩一集",
+   "ok": false,
+   "kbps": null,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 1
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/qist/tvbox/master/py/华谊影视.py": {
+   "name": "💝分享华谊",
+   "ok": false,
+   "kbps": null,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 1
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/refs/heads/main/PY/分享者小鹿.py": {
+   "name": "💝分享巨鹿",
+   "ok": false,
+   "kbps": null,
+   "ts": 1798021529.918396,
+   "checked": "2026-12-23",
+   "fails": 1
   }
  },
  "accepted": [
@@ -4353,6 +4409,38 @@
     "ratio": 1.597
    },
    "ext": "https://gcore.jsdelivr.net/gh/jinenge/tvbox@main/lib/兔小贝.js"
+  },
+  {
+   "key": "xc_63702922",
+   "name": "搜搜｜APP",
+   "type": 3,
+   "api": "csp_AppFox",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": "https://www.zjcvod.com",
+   "changeable": 1
+  },
+  {
+   "key": "xc_653448b1",
+   "name": "花柳｜APP",
+   "type": 3,
+   "api": "csp_AppFox",
+   "searchable": 1,
+   "quickSearch": 1,
+   "ext": {
+    "host": "http://nico.oiio.fun",
+    "ver": 2
+   },
+   "changeable": 1
+  },
+  {
+   "key": "xp_3d2eacf2",
+   "name": "DD┃资源",
+   "type": 1,
+   "api": "https://dd.jzcbed.xyz/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   }
  ]
 }

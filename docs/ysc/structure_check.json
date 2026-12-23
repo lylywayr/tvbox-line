@@ -32,8 +32,8 @@
  ],
  "sites_ours": 52,
  "sites_from_his": 104,
- "sites_auto": 87,
- "sites_total": 211,
+ "sites_auto": 90,
+ "sites_total": 213,
  "excluded": [
   "213ms我的 无尽CC",
   "[影视]糖豆",
@@ -101,33 +101,33 @@
  "groups": [
   {
    "slug": "main",
-   "label": "⚡ 智选多仓 · 主仓 · 211站",
-   "sites": 211,
-   "bytes": 198988
+   "label": "⚡ 智选多仓 · 主仓 · 213站",
+   "sites": 213,
+   "bytes": 198847
   },
   {
    "slug": "live",
    "label": "📺 直播·栏目 · 11站",
    "sites": 11,
-   "bytes": 153298
+   "bytes": 152844
   },
   {
    "slug": "audio",
    "label": "🎧 听书·音乐 · 13站",
    "sites": 13,
-   "bytes": 153411
+   "bytes": 152957
   },
   {
    "slug": "kids",
    "label": "🧒 少儿 · 12站",
    "sites": 12,
-   "bytes": 154148
+   "bytes": 153694
   },
   {
    "slug": "vod",
-   "label": "🎬 影视点播 · 173站",
-   "sites": 173,
-   "bytes": 190216
+   "label": "🎬 影视点播 · 175站",
+   "sites": 175,
+   "bytes": 190075
   }
  ]
 }

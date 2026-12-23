@@ -1,13 +1,13 @@
 {
  "current": {
-  "updated_at": "2026-12-23 10:16:32",
-  "main_sites": 211,
-  "tested": 238,
-  "ok": 181,
-  "ratio": 0.761,
+  "updated_at": "2026-12-23 10:25:35",
+  "main_sites": 213,
+  "tested": 219,
+  "ok": 183,
+  "ratio": 0.836,
   "excluded": 29,
-  "accepted": 87,
-  "tried": 429,
+  "accepted": 90,
+  "tried": 436,
   "alerts": []
  },
  "history": [
@@ -100,6 +100,16 @@
    "excluded": 29,
    "accepted": 87,
    "tried": 429
+  },
+  {
+   "updated_at": "2026-12-23 10:25:35",
+   "main_sites": 213,
+   "tested": 219,
+   "ok": 183,
+   "ratio": 0.836,
+   "excluded": 29,
+   "accepted": 90,
+   "tried": 436
   }
  ]
 }
