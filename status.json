@@ -1,0 +1,125 @@
+{
+ "current": {
+  "updated_at": "2026-12-23 10:51:14",
+  "main_sites": 212,
+  "tested": 211,
+  "ok": 186,
+  "ratio": 0.882,
+  "excluded": 29,
+  "accepted": 89,
+  "tried": 436,
+  "alerts": []
+ },
+ "history": [
+  {
+   "updated_at": "2026-12-22 10:31:19",
+   "main_sites": 186,
+   "tested": 181,
+   "ok": 129,
+   "ratio": 0.713,
+   "excluded": 0,
+   "accepted": 28,
+   "tried": 132
+  },
+  {
+   "updated_at": "2026-12-22 10:39:11",
+   "main_sites": 203,
+   "tested": 224,
+   "ok": 149,
+   "ratio": 0.665,
+   "excluded": 0,
+   "accepted": 45,
+   "tried": 188
+  },
+  {
+   "updated_at": "2026-12-22 11:35:49",
+   "main_sites": 208,
+   "tested": 212,
+   "ok": 155,
+   "ratio": 0.731,
+   "excluded": 0,
+   "accepted": 50,
+   "tried": 244
+  },
+  {
+   "updated_at": "2026-12-22 12:44:04",
+   "main_sites": 212,
+   "tested": 206,
+   "ok": 156,
+   "ratio": 0.757,
+   "excluded": 0,
+   "accepted": 54,
+   "tried": 304
+  },
+  {
+   "updated_at": "2026-12-22 13:16:05",
+   "main_sites": 238,
+   "tested": 250,
+   "ok": 178,
+   "ratio": 0.712,
+   "excluded": 0,
+   "accepted": 80,
+   "tried": 364
+  },
+  {
+   "updated_at": "2026-12-22 14:02:40",
+   "main_sites": 242,
+   "tested": 243,
+   "ok": 183,
+   "ratio": 0.753,
+   "excluded": 0,
+   "accepted": 84,
+   "tried": 409
+  },
+  {
+   "updated_at": "2026-12-22 14:47:52",
+   "main_sites": 237,
+   "tested": 237,
+   "ok": 180,
+   "ratio": 0.759,
+   "excluded": 0,
+   "accepted": 84,
+   "tried": 409
+  },
+  {
+   "updated_at": "2026-12-22 15:12:23",
+   "main_sites": 240,
+   "tested": 239,
+   "ok": 182,
+   "ratio": 0.762,
+   "excluded": 0,
+   "accepted": 87,
+   "tried": 429
+  },
+  {
+   "updated_at": "2026-12-23 10:16:32",
+   "main_sites": 211,
+   "tested": 238,
+   "ok": 181,
+   "ratio": 0.761,
+   "excluded": 29,
+   "accepted": 87,
+   "tried": 429
+  },
+  {
+   "updated_at": "2026-12-23 10:25:35",
+   "main_sites": 213,
+   "tested": 219,
+   "ok": 183,
+   "ratio": 0.836,
+   "excluded": 29,
+   "accepted": 90,
+   "tried": 436
+  },
+  {
+   "updated_at": "2026-12-23 10:51:14",
+   "main_sites": 212,
+   "tested": 211,
+   "ok": 186,
+   "ratio": 0.882,
+   "excluded": 29,
+   "accepted": 89,
+   "tried": 436
+  }
+ ]
+}

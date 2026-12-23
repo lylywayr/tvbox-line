@@ -249,3 +249,10 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 根因（二分探针定位到单站）：vod 里 `💡骚火｜影视`（key 骚火影视, api csp_SaoHuo）的**「骚」字**触发 Gitee 内容审核（延迟几分钟变 451）。同站改名为 `💡火花｜影视` 即 200；去掉 ext 没用。
 - 修复：build_ysc 加 `_NAME_FIX = [('骚火','火花')]`（对 key/name 一起替换）；同时把动态扩充里含「色逼」的站 `💕老色逼(直连)` 从 accepted/health 删除。重建后 Gitee main.json/vod.json = 200，稳定。
 - 以后若再 451：在 Gitee 公开仓上传分片 probes 二分（20/4/1 站），等 2-3 分钟后看谁 451 → 找词 → 加 NAME_FIX。
+
+## 6.5 单仓库合并（2026-12-23 晚，按主人要求）
+
+- 取消 tvbox-auto/tvbox-line 双仓：**只保留 tvbox-line 一个仓库（公开）**，GitHub 与 Gitee 同名同内容。
+- 布局：仓库根目录 = 线路输出（main.json/repo.json/分组/spider+jar/logo/status/index.html）+ 全部源码（docs/、state/、脚本、HANDOVER.md、README.md）。docs/ysc 仍是构建源，workflow 里 `Publish outputs to repo root` 把 docs/ysc 拷到根。
+- workflows 改单仓版：单 checkout；无 PRIV_TOKEN；guard 的 issue 发回本仓（默认 GITHUB_TOKEN/GITHUB_REPOSITORY）；末尾 Sync to Gitee 推 tvbox-line 单仓。
+- 旧 tvbox-auto（GitHub 私有 + Gitee 私有）已删；地址不变（tvbox-line 根）。

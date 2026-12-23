@@ -1,0 +1,133 @@
+{
+ "top_order_same": true,
+ "our_top_keys": [
+  "logo",
+  "spider",
+  "warningText",
+  "wallpaper",
+  "danmaku",
+  "sites",
+  "parses",
+  "flags",
+  "doh",
+  "rules",
+  "lives",
+  "ijk",
+  "ads"
+ ],
+ "his_top_keys": [
+  "logo",
+  "spider",
+  "warningText",
+  "wallpaper",
+  "danmaku",
+  "sites",
+  "parses",
+  "flags",
+  "doh",
+  "rules",
+  "lives",
+  "ijk",
+  "ads"
+ ],
+ "sites_ours": 52,
+ "sites_from_his": 104,
+ "sites_auto": 89,
+ "sites_total": 212,
+ "excluded": [
+  "213ms我的 无尽CC",
+  "[影视]糖豆",
+  "[影视]集百",
+  "♾️┃无尽┃采集",
+  "⚽聚合｜球赛",
+  "华谊 • 影视",
+  "央视 | 栏目",
+  "猫眼资源",
+  "🌸博看丨听书",
+  "🌸梨园丨戏曲",
+  "🍀无尽NET",
+  "👖裤佬丨飞牛丨影视",
+  "👶聚合丨儿童",
+  "👶聚合丨知识",
+  "💝分享华谊",
+  "💝分享巨鹿",
+  "💝分享猫眼",
+  "💡布布┃影视",
+  "💡快映┃影视",
+  "💡热播｜影视",
+  "💥dd影视💥",
+  "🤖爬虫┃龙门动漫",
+  "🥇剧踪丨影视",
+  "🥇华数｜影视",
+  "🥇多多丨影视",
+  "🥇文才｜影视",
+  "🥇枫叶丨影视",
+  "🥇爱云丨影视",
+  "🥇猎手丨影视"
+ ],
+ "site_fields_our": [
+  "api",
+  "changeable",
+  "ext",
+  "filterable",
+  "gridview",
+  "jar",
+  "key",
+  "name",
+  "playerType",
+  "quickSearch",
+  "searchable",
+  "style",
+  "timeout",
+  "type"
+ ],
+ "site_fields_extra": [],
+ "site_fields_not_used": [],
+ "content": {
+  "parses": 470,
+  "lives": 457,
+  "flags": 69,
+  "doh": 5,
+  "rules": 2,
+  "ads": 62,
+  "ijk_groups": 2
+ },
+ "his_content": {
+  "parses": 23,
+  "lives": 1,
+  "flags": 33,
+  "ads": 56
+ },
+ "groups": [
+  {
+   "slug": "main",
+   "label": "⚡ 智选多仓 · 主仓 · 212站",
+   "sites": 212,
+   "bytes": 198680
+  },
+  {
+   "slug": "live",
+   "label": "📺 直播·栏目 · 11站",
+   "sites": 11,
+   "bytes": 152844
+  },
+  {
+   "slug": "audio",
+   "label": "🎧 听书·音乐 · 13站",
+   "sites": 13,
+   "bytes": 152957
+  },
+  {
+   "slug": "kids",
+   "label": "🧒 少儿 · 12站",
+   "sites": 12,
+   "bytes": 153694
+  },
+  {
+   "slug": "vod",
+   "label": "🎬 影视点播 · 174站",
+   "sites": 174,
+   "bytes": 189908
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+name: ysc daily
+
+on:
+  schedule:
+    - cron: '30 21 * * 0'   # 每周日 21:30 UTC = 北京周一 05:30（一周一次；在 update.yml 04:15 聚合之后）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ysc-daily
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install OpenJDK 21 (Ubuntu build, 与本地一致)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq openjdk-21-jdk-headless
+          echo "JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64" >> $GITHUB_ENV
+          echo "PATH=/usr/lib/jvm/java-21-openjdk-amd64/bin:$PATH" >> $GITHUB_ENV
+          java -version 2>&1 | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Install drpy-node simulator
+        run: |
+          DRPY_SHA=459afbd6970d329d87dd47be6b17970c2baaced9
+          rm -rf /tmp/drpy-node && mkdir -p /tmp/drpy-node && cd /tmp/drpy-node
+          git init -q
+          for repo in lylywayr/drpy-node zourjke/drpy-node; do
+            git remote remove origin 2>/dev/null || true
+            git remote add origin "https://github.com/$repo.git"
+            if git fetch -q --depth 1 origin "$DRPY_SHA" 2>/dev/null || git fetch -q --depth 1 origin main 2>/dev/null; then echo "drpy source: $repo"; break; fi
+          done
+          git checkout -q FETCH_HEAD
+          npm install --no-audit --no-fund --omit=dev
+          python3 -m pip install --quiet requests lxml beautifulsoup4 cryptography pycryptodome
+
+      - name: Start drpy-node
+        run: |
+          cd /tmp/drpy-node
+          nohup node index.js > /tmp/drpynode.log 2>&1 &
+          ok=0
+          for i in $(seq 1 45); do sleep 2; if curl -fsS -m 2 http://127.0.0.1:5757/health >/dev/null 2>&1; then ok=1; break; fi; done
+          echo "drpy health=$ok"; tail -3 /tmp/drpynode.log || true; [ "$ok" = "1" ]
+
+      - name: Sim health test (our + .py/.js sites)
+        env:
+          DRPY_HOME: /tmp/drpy-node
+        run: python3 sim_ysc.py --multi docs/ysc/repo.json --no-push --workers 6
+
+      - name: Prepare dex jars for JVM tester
+        run: |
+          set -e
+          mkdir -p /tmp/sp
+          cp docs/ysc/spider.png /tmp/sp/spider.png
+          for i in 1 2 3 4 5; do cp docs/ysc/jar_$i.png /tmp/sp/jar_$i.png; done
+          cp docs/ysc/main.json /tmp/sp/main.json
+          curl -sSL -o /tmp/dex2jar.zip https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip
+          unzip -q -o /tmp/dex2jar.zip -d "$HOME/dex2jar"
+          D2J="$(find "$HOME/dex2jar" -name d2j-dex2jar.sh | head -1)"
+          chmod +x "$(dirname "$D2J")"/*.sh || true
+          cd /tmp/sp
+          for item in "spider.png:spider-jvm.jar" "jar_1.png:jar1-jvm.jar" "jar_2.png:jar2-jvm.jar" "jar_3.png:jar3-jvm.jar" "jar_4.png:jar4-jvm.jar" "jar_5.png:jar5-jvm.jar"; do
+            img="${item%%:*}"; out="${item##*:}"
+            rm -rf dx && mkdir dx && (cd dx && unzip -o -q "../$img" classes.dex)
+            bash "$D2J" -f -o "$out" dx/classes.dex > /dev/null
+          done
+          ls -la /tmp/sp/*.jar
+
+      - name: CSP candidates from pool -> merge into JVM test
+        run: |
+          python3 ysc_csp_candidates.py prepare --limit 80
+          python3 - <<'PY'
+          import json, os
+          p = '/tmp/sp/csp_candidates.json'
+          if os.path.exists(p):
+              m = json.load(open('/tmp/sp/main.json')); cs = json.load(open(p))
+              names = {s['name'] for s in m['sites']}
+              add = [s for s in cs if s['name'] not in names]
+              m['sites'] += add
+              json.dump(m, open('/tmp/sp/main.json', 'w'), ensure_ascii=False)
+              print('merged csp candidates:', len(add))
+          PY
+
+      - name: JVM csp health test
+        run: |
+          cp -r "$GITHUB_WORKSPACE/tools/spider-jvm" "$HOME/spider-jvm-test"
+          cd "$HOME/spider-jvm-test"
+          gradle --no-daemon cleanTest test --tests SpiderTest.testAll
+          cp /tmp/sp/csp_report.json "$GITHUB_WORKSPACE/docs/ysc/csp_report.json" || true
+
+      - name: CSP candidates apply
+        run: python3 ysc_csp_candidates.py apply
+
+      - name: Expand (new candidates from pool)
+        env:
+          DRPY_HOME: /tmp/drpy-node
+        run: python3 ysc_expand.py --limit 120
+
+      - name: Dynamic switch (health -> excluded -> rebuild)
+        run: |
+          python3 ysc_daily.py --sim docs/ysc_report.json --csp docs/ysc/csp_report.json
+          python3 build_ysc.py
+
+      - name: Guard (status page / alerts / rollback)
+        run: python3 ysc_guard.py
+
+      - name: Publish outputs to repo root
+        if: always()
+        run: |
+          for f in main live audio kids vod repo multi structure_check; do cp "docs/ysc/$f.json" "$f.json" 2>/dev/null || true; done
+          cp docs/ysc/spider.png docs/ysc/jar_*.png docs/ysc/logo.png docs/ysc/status.json docs/ysc/status.html . 2>/dev/null || true
+          cp docs/index.html index.html 2>/dev/null || true
+
+      - name: Commit reports
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "auto: ysc health $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin main && git push -q origin main; then echo pushed; exit 0; fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Sync to Gitee
+        if: always()
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -e
+          GU=lylywayr
+          if [ -z "$GITEE_TOKEN" ]; then echo "no GITEE_TOKEN, skip"; exit 0; fi
+          git remote remove gitee 2>/dev/null || true
+          git remote add gitee "https://$GU:$GITEE_TOKEN@gitee.com/$GU/tvbox-line.git"
+          git push -q -f gitee HEAD:main && echo gitee-pushed
