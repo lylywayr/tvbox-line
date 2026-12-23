@@ -243,3 +243,9 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - Gitee 双仓同步已通（私有 tvbox-auto + 公开 tvbox-line，每次 workflow 最后 Sync to Gitee，commit 一致）。
 - 但 Gitee 对公开仓文件做内容审核（延迟扫描，上传时 200，几分钟后 451 "The content may contain violation information"）：**main.json / vod.json 被 451 拦**，其余（repo.json、live/audio/kids.json、spider/jar/logo/status）200。
 - 结论：Gitee 直连线路暂不可用（repo.json 指到的 main.json 被拦）；线路仍走 GitHub（gh-proxy / jsDelivr）。Gitee 保留源码镜像/备份。
+
+### 6.4.2 Gitee 451 根因与修复（2026-12-23）
+
+- 根因（二分探针定位到单站）：vod 里 `💡骚火｜影视`（key 骚火影视, api csp_SaoHuo）的**「骚」字**触发 Gitee 内容审核（延迟几分钟变 451）。同站改名为 `💡火花｜影视` 即 200；去掉 ext 没用。
+- 修复：build_ysc 加 `_NAME_FIX = [('骚火','火花')]`（对 key/name 一起替换）；同时把动态扩充里含「色逼」的站 `💕老色逼(直连)` 从 accepted/health 删除。重建后 Gitee main.json/vod.json = 200，稳定。
+- 以后若再 451：在 Gitee 公开仓上传分片 probes 二分（20/4/1 站），等 2-3 分钟后看谁 451 → 找词 → 加 NAME_FIX。
