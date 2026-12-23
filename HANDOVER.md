@@ -237,3 +237,9 @@ docs/ysc/{main,live,audio,kids,vod,repo,multi}.json + spider.png + jar_1..4.png 
 - 同步：tvbox-line 的 workflows 末尾加 `Sync to Gitee (private + public)`（用 secret GITEE_TOKEN）：src → gitee/tvbox-auto HEAD:main --force；pub → gitee/tvbox-line。update.yml 末尾也有 `Sync to Gitee (private)`。**必须放在 Commit reports 之后**（第一次放错位置，private 少同步一条）。
 - Gitee 坑：推送被拒 “Push will publish a hidden email, make email public or abandon related commits”（因为历史 commit 用 user 的 GitHub noreply 邮箱，Gitee 认为是隐藏邮箱）。解法：`git filter-branch --env-filter` 把全量历史 author/committer email 改成 `zhexuan-bot@users.noreply.github.com`，force push GitHub + Gitee；本地 git config user.email/name 也设成 zhexuan-bot。GitHub Actions 的 commit 用 github-actions[bot] 邮箱不受影响。
 - 另：Gitee 新建仓库默认 private，要 PATCH /v5/repos/{owner}/{repo} {name, private:false} 才公开。
+
+### 6.4.1 Gitee 内容审核 451（2026-12-23 晚）
+
+- Gitee 双仓同步已通（私有 tvbox-auto + 公开 tvbox-line，每次 workflow 最后 Sync to Gitee，commit 一致）。
+- 但 Gitee 对公开仓文件做内容审核（延迟扫描，上传时 200，几分钟后 451 "The content may contain violation information"）：**main.json / vod.json 被 451 拦**，其余（repo.json、live/audio/kids.json、spider/jar/logo/status）200。
+- 结论：Gitee 直连线路暂不可用（repo.json 指到的 main.json 被拦）；线路仍走 GitHub（gh-proxy / jsDelivr）。Gitee 保留源码镜像/备份。
